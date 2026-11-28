@@ -1,128 +1,149 @@
-/* MathKids exercise engine — original, rule-generated content.
-   Curriculum reference: Italian primary grade 2. Advanced items are enrichment, not core targets. */
+/* MathKids exercise engine — contenuti originali, generati con regole e varianti.
+   Riferimento: quaderno operativo Matematica 2ª (Pianetabambini.it) e curricolo classe seconda.
+   Avanzato/Esperto includono ampliamenti, non obiettivi obbligatori. */
 (() => {
-  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-  const pick=a=>a[rnd(0,a.length-1)];
-  const base=(area,topic,skill,level,type,prompt,data,answer,steps,hint,explanation)=>({
-    id: area+"-"+topic+"-"+Math.random().toString(36).slice(2,9),
-    grade:"2 primaria",area,topic,skill,level,type,prompt,data,answer,solutionSteps:steps,hint,explanation,
-    sourceReference:"Progettazione originale ispirata agli obiettivi curricolari di matematica della classe seconda; nessun testo di esercizi copiato."
-  });
-  const choice=(area,topic,skill,L,prompt,answer,wrong,steps,hint,explanation)=>{
-    const correct=String(answer),options=[...new Set([correct,...wrong.map(String)])];
-    if(options.length<4&&Number.isFinite(Number(correct))&&correct.trim()!==""){
-      for(const delta of [1,-1,2,-2,5,-5]){const candidate=String(Number(correct)+delta);if(!options.includes(candidate))options.push(candidate);if(options.length===4)break;}
-    }
-    return base(area,topic,skill,L,"multiple-choice",prompt,{options:options.slice(0,4).sort(()=>Math.random()-.5)},correct,steps,hint,explanation);
-  };
-  const numeric=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"numeric-input",prompt,{},String(answer),steps,hint,explanation);
-  const gap=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"fill-gap",prompt,{},String(answer),steps,hint,explanation);
-  const order=(area,topic,skill,L,prompt,items,answer,steps,hint,explanation)=>base(area,topic,skill,L,"ordering",prompt,{items},answer.join("|"),steps,hint,explanation);
-  const truth=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"true-false",prompt,{},answer?"Vero":"Falso",steps,hint,explanation);
-  const problem=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"multi-step",prompt,{showSteps:true},String(answer),steps,hint,explanation);
-
-  function generate(area,L){
-    let a,b,c,n;
-    if(area==="calcolo"){
-      if(L===0){a=rnd(10,49);b=rnd(5,30);return pick([
-        choice(area,"addizione","Calcolare somme entro 100",L,"Quanto fa "+a+" + "+b+"?",a+b,[a+b+10,a-b,a+b-10],["Parti dalle decine e poi aggiungi le unità."],"Prova a scomporre il secondo addendo.","Puoi aggiungere prima le decine e poi le unità."),
-        gap(area,"scomposizione","Riconoscere decine e unità",L,"Completa: "+(a-a%10)+" + ___ = "+a,a%10,["Il numero è formato da decine e unità."],"Guarda quale parte manca per arrivare al numero.","La cifra delle unità completa la decina.")
-      ])}
-      if(L===1){a=rnd(20,89);b=rnd(10,99-a);return pick([
-        numeric(area,"addizione","Calcolare somme con cambio",L,"Calcola: "+a+" + "+b,a+b,["Somma le unità.","Se superi 9, componi una decina.","Somma le decine."],"Controlla se le unità formano una nuova decina.","Quando le unità superano 9, si cambia una decina."),
-        truth(area,"proprietà","Comprendere la proprietà commutativa",L,""+a+" + "+b+" dà lo stesso risultato di "+b+" + "+a+".",true,["Nell'addizione puoi cambiare l'ordine degli addendi."],"Prova a invertire i due numeri.","La somma non cambia se scambi l'ordine degli addendi.")
-      ])}
-      if(L===2){a=rnd(110,399);b=rnd(100,499);return pick([
-        problem(area,"calcolo-mentale","Collegare scomposizione e addizione",L,"Calcola "+a+" + "+b+". Scomponi mentalmente i numeri in centinaia, decine e unità.",a+b,["Somma le centinaia.","Somma le decine e le unità.","Unisci i risultati parziali."],"Raggruppa prima centinaia e decine.","La scomposizione rende più semplice controllare il calcolo."),
-        numeric(area,"sottrazione","Sottrarre entro 1.000",L,"Calcola: "+(a+b)+" − "+a,b,["Pensa all'addizione che completa "+a+" fino a "+(a+b)+".","Verifica il risultato con l'addizione."],"Quale numero aggiunto a "+a+" dà "+(a+b)+"?","La sottrazione è l'operazione inversa dell'addizione.")
-      ])}
-      a=rnd(120,450);b=rnd(20,Math.min(180,a-1));c=rnd(10,30);return problem(area,"strategie","Scegliere una strategia di calcolo",L,"In una raccolta ci sono "+a+" figurine. Se ne regalano "+b+" e poi se ne ricevono "+c+". Quante figurine ci sono alla fine?",a-b+c,["Sottrai le figurine regalate.","Aggiungi quelle ricevute."],"Risolvi in ordine le azioni.","Prima diminuiscono, poi aumentano.");
-    }
-    if(area==="tabelline"){
-      a=rnd(2,L===0?5:10);b=rnd(2,L===0?5:10);
-      if(L<2)return pick([
-        choice(area,"moltiplicazione","Raggruppare quantità uguali",L,"Ci sono "+a+" gruppi da "+b+". Quanti oggetti in tutto?",a*b,[a+b,a*b+a,a*b-b],["Conta "+b+" per "+a+" volte."],"Disegna gruppi uguali o usa l'addizione ripetuta.","Moltiplicare significa sommare più gruppi uguali."),
-        numeric(area,"divisione","Distribuire in parti uguali",L,""+(a*b)+" oggetti sono divisi in "+a+" gruppi uguali. Quanti oggetti in ogni gruppo?",b,["Cerca il numero che moltiplicato per "+a+" dà "+(a*b)+".","Controlla con la moltiplicazione."],"Quale tabellina contiene "+(a*b)+"?","La divisione distribuisce una quantità in gruppi uguali.")
-      ]);
-      a=rnd(3,12);b=rnd(3,10);return pick([
-        numeric(area,"tabelline","Usare le tabelline",L,"Calcola: "+a+" × "+b,a*b,["Scomponi uno dei fattori se ti aiuta.","Verifica con un'addizione ripetuta."],"Puoi usare una tabellina conosciuta come punto di partenza.","La moltiplicazione può essere verificata con la divisione."),
-        truth(area,"operazioni-inverse","Collegare moltiplicazione e divisione",L,"Se "+a+" × "+b+" = "+(a*b)+", allora "+(a*b)+" : "+a+" = "+b+".",true,["La divisione annulla la moltiplicazione."],"Usa la relazione tra le due operazioni.","L'affermazione è vera: sono operazioni inverse.")
-      ]);
-    }
-    if(area==="problemi"){
-      if(L===0){a=rnd(12,35);b=rnd(5,20);return problem(area,"additivo","Individuare dati e domanda",L,"Marta ha "+a+" adesivi e ne riceve altri "+b+". Quanti adesivi ha adesso?",a+b,["Individua la quantità iniziale.","Aggiungi gli adesivi ricevuti."],"La quantità aumenta: quale operazione puoi usare?","Quando una quantità aumenta, l'addizione aiuta a trovare il totale.")}
-      if(L===1){a=rnd(35,90);b=rnd(10,30);return numeric(area,"sottrattivo","Risolvere un problema di resto",L,"In biblioteca ci sono "+a+" libri. "+b+" sono in prestito. Quanti libri restano sugli scaffali?",a-b,["Parti dal numero totale.","Togli i libri in prestito."],"La domanda chiede quanti ne restano.","Per trovare il resto sottrai la parte che manca.")}
-      if(L===2){a=rnd(3,8);b=rnd(4,9);c=rnd(2,8);return problem(area,"due-passaggi","Risolvere un problema in due passaggi",L,"Una classe prepara "+a+" vassoi con "+b+" biscotti ciascuno. Durante la merenda ne mangiano "+c+". Quanti biscotti restano?",a*b-c,["Calcola quanti biscotti ci sono all'inizio: "+a+" × "+b+".","Sottrai i biscotti mangiati: "+(a*b)+" − "+c+"."],"Prima trova il totale, poi togli quelli mangiati.","Il problema richiede prima una moltiplicazione e poi una sottrazione.")}
-      a=rnd(4,8);b=rnd(3,8);c=rnd(2,5);return problem(area,"inverso","Ragionare sui dati e sull'operazione inversa",L,"Ci sono "+(a*b+c)+" matite. "+c+" sono rosse e le altre sono divise in "+a+" astucci con lo stesso numero. Quante matite ci sono in ogni astuccio?",b,["Togli le "+c+" matite rosse dal totale.","Dividi il risultato in "+a+" gruppi uguali."],"Prima isola le matite negli astucci, poi distribuiscile.","È un problema a due passaggi: sottrazione e divisione.");
-    }
-    if(area==="geometria"){
-      if(L===0){a=rnd(3,6);return pick([
-        choice(area,"figure-piane","Riconoscere figure piane",L,"Quale figura ha tre lati?","triangolo",["quadrato","rettangolo","cerchio"],["Conta i lati del contorno."],"Pensa alla figura con tre segmenti.","Il triangolo ha tre lati."),
-        choice(area,"contorni","Distinguere percorsi aperti e chiusi",L,"Quale percorso può racchiudere completamente uno spazio?","Un percorso chiuso senza interruzioni",["Un percorso con due estremità libere","Una linea spezzata che non si ricongiunge","Un tratto diritto"],["Un contorno deve ricongiungersi senza lasciare aperture."],"Immagina di seguire il bordo con il dito: riesci a tornare al punto di partenza?","Solo un percorso chiuso delimita completamente una parte interna."),
-        choice(area,"percorsi-aperti","Riconoscere percorsi aperti",L,"Quale descrizione identifica una linea aperta?","Ha due estremità che non si incontrano",["Forma un contorno senza interruzioni","Torna al punto da cui è partita","Non presenta un punto iniziale né uno finale"],["Controlla se il percorso si ricongiunge."],"Se puoi individuare due estremità distinte, la linea è aperta.","Una linea aperta ha un inizio e una fine che non coincidono."),
-        choice(area,"cerchio","Riconoscere forme negli oggetti",L,"Guardando un piatto dall'alto, quale forma geometrica ricorda il suo bordo?","cerchio",["triangolo","rettangolo","pentagono"],["Osserva il bordo: è tutto curvo e non ha vertici."],"Pensa a una forma senza angoli.","Il bordo del piatto ricorda una circonferenza; la regione interna è circolare."),
-        gap(area,"elementi-figure","Usare il linguaggio della geometria",L,"Il punto in cui si incontrano due lati di una figura si chiama ___.","vertice",["I lati sono i segmenti che formano il contorno."],"È un punto, non un segmento.","Il vertice è il punto d'incontro tra due lati."),
-        numeric(area,"poligoni-semplici","Contare lati e vertici",L,"Un "+({3:"triangolo",4:"quadrilatero",5:"pentagono",6:"esagono"}[a])+" ha quanti vertici?",a,["In un poligono ogni lato incontra il successivo in un vertice."],"Conta i punti d'incontro tra i lati.","In un poligono il numero dei vertici è uguale al numero dei lati.")
-      ]);}
-      if(L===1){a=rnd(5,8);return pick([
-        numeric(area,"poligoni","Contare lati e vertici",L,"Quanti vertici ha un esagono?",6,["Conta i punti in cui si incontrano due lati."],"Ogni lato incontra il successivo in un vertice.","Un esagono ha sei lati e sei vertici."),
-        truth(area,"quadrilateri","Riconoscere proprietà dei quadrilateri",L,"Un rettangolo ha quattro angoli retti.",true,["Ricorda la forma delle finestre o dei quaderni."],"Gli angoli del rettangolo sono tutti uguali.","Il rettangolo ha quattro angoli retti."),
-        choice(area,"quadrato","Confrontare le proprietà delle figure",L,"Quale caratteristica hanno in comune tutti i quadrati?","Quattro lati della stessa lunghezza",["Tre lati e tre vertici","Solo due angoli retti","Un lato curvo"],["Confronta la lunghezza dei quattro lati."],"Nel quadrato i lati sono tutti uguali e gli angoli sono retti.","Tutti i quadrati hanno quattro lati congruenti e quattro angoli retti."),
-        numeric(area,"lati","Associare nome e numero di lati",L,"Un pentagono ha quanti lati?",5,["Il prefisso penta- richiama il numero cinque."],"Conta i segmenti del contorno.","Un pentagono è un poligono con cinque lati."),
-        numeric(area,"poligoni","Collegare lati e vertici",L,"Un poligono ha "+a+" lati. Quanti vertici ha?",a,["Ogni lato incontra un altro lato in un vertice."],"Nei poligoni semplici lati e vertici sono in ugual numero.","Il poligono ha "+a+" lati e "+a+" vertici.")
-      ]);}
-      if(L===2){
-        a=rnd(3,12);b=rnd(2,9);
-        return pick([
-          numeric(area,"perimetro-rettangolo","Calcolare il perimetro di un rettangolo",L,"Un rettangolo ha i lati lunghi "+a+" cm e "+b+" cm. Quanto misura il suo perimetro?",2*(a+b),["Somma la lunghezza dei quattro lati.","Nel rettangolo i lati opposti sono uguali."],"Aggiungi due volte la lunghezza e due volte la larghezza.","Il perimetro è la misura del contorno: "+a+" + "+b+" + "+a+" + "+b+" = "+(2*(a+b))+" cm."),
-          numeric(area,"perimetro-quadrato","Calcolare il perimetro di un quadrato",L,"Un quadrato ha il lato di "+a+" cm. Quanti centimetri misura tutto il contorno?",4*a,["I quattro lati del quadrato hanno la stessa lunghezza.","Moltiplica la misura di un lato per quattro."],"Somma quattro volte "+a+".","Il perimetro del quadrato è 4 × "+a+" = "+(4*a)+" cm."),
-          choice(area,"figure-perimetri","Confrontare contorni",L,"Quale quadrato ha il perimetro maggiore?", "lato di "+(a+2)+" cm",["lato di "+a+" cm","lato di "+(a-1)+" cm","lato di "+(a+1)+" cm"],["I quadrati hanno quattro lati uguali.","Confronta la lunghezza di un lato: il maggiore produce il perimetro maggiore."],"Per confrontare i perimetri dei quadrati basta confrontare i lati.","A parità di forma, il quadrato con il lato più lungo ha anche il perimetro maggiore.")
-        ]);
-      }
-      const symmetricShape=pick([{name:"quadrato",axes:4},{name:"rettangolo non quadrato",axes:2},{name:"triangolo equilatero",axes:3}]);
-      return pick([
-        numeric(area,"assi-simmetria","Individuare assi di simmetria",L,"Quanti assi di simmetria ha un "+symmetricShape.name+"?",symmetricShape.axes,["Prova a piegare idealmente la figura in modi diversi."],"Un asse è una linea che divide la figura in due metà speculari.","Un "+symmetricShape.name+" ha "+symmetricShape.axes+" assi di simmetria."),
-        truth(area,"simmetria","Riconoscere la simmetria",L,"Se piegando una figura lungo una linea le due metà coincidono, quella linea è un asse di simmetria.",true,["Le due parti devono sovrapporsi perfettamente."],"Immagina di piegare la figura lungo la linea.","Un asse di simmetria divide una figura in due parti speculari."),
-        choice(area,"simmetria-oggetti","Riconoscere la simmetria nella realtà",L,"Quale oggetto, visto frontalmente, presenta più chiaramente una simmetria destra-sinistra?","Una farfalla con le ali aperte",["Una palla","Una matita vista dall'alto","Una nuvola irregolare"],["Immagina una linea verticale al centro dell'oggetto."],"Le due ali della farfalla hanno una forma simile, come in uno specchio.","La farfalla è un esempio intuitivo di simmetria bilaterale.")
-      ]);
-    }
-    if(area==="misure"){
-      if(L===0){a=rnd(2,8);return pick([
-        numeric(area,"lunghezze","Conoscere metro e centimetro",L,"Quanti centimetri ci sono in "+a+" metri?",a*100,["1 metro corrisponde a 100 centimetri.","Moltiplica il numero di metri per 100."],"Ogni metro contiene 100 centimetri.",""+a+" metri corrispondono a "+(a*100)+" centimetri."),
-        choice(area,"tempo","Leggere le unità di tempo",L,"Quanti minuti ci sono in un'ora?",60,[30,100,90],["Un'ora è composta da 60 minuti."],"Pensa al quadrante dell'orologio.","Un'ora contiene 60 minuti.")
-      ])}
-      if(L===1){a=rnd(2,7);return numeric(area,"misure","Comporre misure omogenee",L,"Quanti centimetri sono "+a+" metri e 25 centimetri?",a*100+25,["Trasforma i metri in centimetri.","Aggiungi i 25 centimetri."],"Prima trasforma i metri, poi somma i centimetri.","Un metro vale 100 centimetri.")}
-      if(L===2){a=rnd(2,8);return pick([
-        numeric(area,"durate","Calcolare durate",L,"Quanti minuti sono "+a+" quarti d'ora?",a*15,["Un quarto d'ora dura 15 minuti.","Moltiplica 15 per il numero di quarti."],"Un quarto d'ora è un quarto di 60 minuti.","Ogni quarto d'ora dura 15 minuti."),
-        problem(area,"denaro","Risolvere un problema con euro",L,"Un quaderno costa 2 €. Quanto costano 4 quaderni e una penna da 3 €?",11,["Calcola il costo dei quattro quaderni.","Aggiungi il costo della penna."],"Prima moltiplica il prezzo del quaderno per 4.","4 × 2 € = 8 €, poi 8 € + 3 € = 11 €.")
-      ])}
-      return pick([
-        truth(area,"stime","Valutare una misura plausibile",L,"Una matita è lunga circa 15 metri.",false,["Confronta la lunghezza con un oggetto che conosci."],"Una matita sta in una mano: 15 metri sarebbero enormi.","La frase è falsa: una matita misura circa 15 centimetri, non metri."),
-        truth(area,"stime","Valutare una misura plausibile",L,"Una porta è alta circa 2 metri.",true,["Confronta l'altezza con quella di una persona adulta."],"Una porta è poco più alta di una persona.","Due metri sono una stima ragionevole per l'altezza di una porta."),
-        choice(area,"stime","Stimare una lunghezza",L,"Quale misura è più plausibile per la lunghezza di un quaderno?", "30 cm",["30 m","3 cm","3 km"],["Confronta il quaderno con il palmo della tua mano."],"Un quaderno è più lungo di pochi centimetri, ma molto più corto di un metro.","Una lunghezza intorno ai 30 centimetri è plausibile per un quaderno."),
-        choice(area,"stime","Scegliere l'unità di misura",L,"Con quale unità misureresti la distanza tra due città?", "chilometri",["centimetri","millimetri","metri"],["Pensa a una distanza che richiede un viaggio in auto."],"Serve un'unità adatta a distanze lunghe.","Per la distanza tra città si usano normalmente i chilometri.")
-      ]);
-    }
-    if(area==="logica"){
-      if(L===0){a=rnd(1,9);b=rnd(2,5);return pick([
-        gap(area,"sequenze","Individuare una regola",L,"Completa la sequenza: "+a+", "+(a+b)+", "+(a+2*b)+", "+(a+3*b)+", ___",a+4*b,["Confronta ogni numero con quello che lo precede."],"Di quanto aumenta ogni volta?","La sequenza cresce sempre di "+b+"."),
-        choice(area,"sequenze","Riconoscere una regola numerica",L,"Quale numero continua la sequenza "+a+", "+(a+b)+", "+(a+2*b)+", "+(a+3*b)+"?",a+4*b,[a+3*b+1,a+4*b+2,a+5*b],["Individua la differenza tra due numeri vicini."],"La distanza tra un numero e il successivo resta uguale.","Ogni passaggio aggiunge "+b+".")
-      ])}
-      if(L===1){const values=[rnd(2,12),rnd(13,24),rnd(25,36),rnd(37,48)].map(String);const sorted=[...values].sort((x,y)=>Number(x)-Number(y));return pick([
-        order(area,"ordinamento","Ordinare numeri",L,"Metti questi numeri in ordine crescente: "+values.join(", ")+".",values,sorted,["Crescente significa dal più piccolo al più grande."],"Cerca prima il numero con il valore minore.","L'ordine crescente parte dal valore minore."),
-        order(area,"ordinamento","Ordinare numeri",L,"Riordina i numeri dal maggiore al minore.",values,[...sorted].reverse(),["Inizia dal numero più grande."],"Decrescente significa dal più grande al più piccolo.","L'ordine decrescente parte dal valore maggiore.")
-      ])}
-      if(L===2){a=rnd(3,8);b=rnd(2,5);return pick([
-        truth(area,"deduzione","Valutare un'affermazione logica",L,"Il numero "+(a*2)+" è pari e maggiore di "+(a*2-1)+".",true,["Un numero pari è divisibile in due gruppi uguali."],"Controlla entrambe le informazioni.","Entrambe le condizioni sono vere."),
-        truth(area,"deduzione","Individuare una contraddizione",L,"Il numero "+(a*2+1)+" è pari.",false,["Un numero pari si può dividere in due gruppi uguali senza resto."],"Osserva la cifra delle unità.","Un numero che termina con 1, 3, 5, 7 o 9 è dispari."),
-        choice(area,"deduzione","Applicare più indizi",L,"Penso a un numero maggiore di "+a+" e minore di "+(a+4)+". Quale potrebbe essere?",a+2,[a,a+4,a+5],["Il numero deve stare strettamente tra i due estremi."],"Escludi i due estremi: non sono né maggiori né minori nel modo richiesto.",""+(a+2)+" è compreso tra "+a+" e "+(a+4)+".")
-      ])}
-      n=rnd(2,6);return pick([
-        numeric(area,"pattern","Generalizzare una regola",L,"Completa la sequenza dei quadrati: "+(n*n)+", "+((n+1)*(n+1))+", "+((n+2)*(n+2))+", "+((n+3)*(n+3))+", ___",(n+4)*(n+4),["Ogni termine è un numero moltiplicato per sé stesso.","Il numero successivo è "+(n+4)+"×"+(n+4)+"."],"Individua i numeri che, moltiplicati per sé stessi, danno i termini della sequenza.","Il termine successivo è "+((n+4)*(n+4))+"."),
-        choice(area,"pattern","Riconoscere una regola",L,"Quale numero completa la sequenza: 3, 6, 12, 24, ___?",48,[36,30,42],["Ogni numero è il doppio del precedente."],"La regola non aggiunge sempre la stessa quantità: moltiplica per 2.","Il numero successivo è 24 × 2 = 48.")
-      ]);
-    }
-    return numeric("calcolo","somma","Calcolare",L,"Quanto fa 2 + 2?",4,["Aggiungi due unità."],"Conta sulle dita.","Il risultato è 4.");
+ const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)];
+ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+ const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,topic,skill,level:L,type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Progettazione originale ispirata alle tipologie didattiche del quaderno operativo Matematica 2ª (Pianetabambini.it) e ai contenuti curricolari; nessun esercizio copiato."});
+ const num=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"numeric-input",p,{},a,st,h,e);
+ const gap=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"fill-gap",p,{},a,st,h,e);
+ const tf=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"true-false",p,{},a?"Vero":"Falso",st,h,e);
+ const order=(ar,t,s,L,p,items,ans,st,h,e)=>base(ar,t,s,L,"ordering",p,{items},ans.join("|"),st,h,e);
+ const prob=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"multi-step",p,{showSteps:true},a,st,h,e);
+ const mc=(ar,t,s,L,p,a,wrong,st,h,e)=>{let opts=[String(a),...wrong.map(String).filter(x=>String(x)!==String(a))];if(opts.length<4&&/^-?\d+$/.test(String(a))){for(const d of [1,-1,2,-2,10,-10]){let v=String(Number(a)+d);if(!opts.includes(v))opts.push(v);if(opts.length===4)break}}while(opts.length<4){let v=pick(["Nessuna di queste","Non si può stabilire","Serve un altro dato","Tutte le precedenti"]);if(!opts.includes(v))opts.push(v)}return base(ar,t,s,L,"multiple-choice",p,{options:shuffle(opts).slice(0,4)},a,st,h,e)};
+ const names=["Luca","Marta","Sofia","Tommaso","Amina","Leo","Giulia","Nico"],things=["figurine","matite","adesivi","biglie","libri","conchiglie","costruzioni","cartoncini"],places=["biblioteca","classe","palestra","giardino","negozio"];
+ function generate(area,L){
+  let a,b,c,n;
+  if(area==="calcolo"){
+   if(L===0){a=rnd(11,69);b=rnd(2,20);let tens=a-a%10;return pick([
+    mc(area,"confronto","Confrontare numeri entro 100",L,"Quale numero è maggiore: "+a+" oppure "+(a+b)+"?",String(a+b),[String(a),String(a+10),String(a-1)],["Confronta prima le decine, poi le unità."],"Guarda quale numero ha più decine.","Se le decine sono uguali, confronta le unità."),
+    gap(area,"scomposizione","Scomporre decine e unità",L,"Completa: "+a+" = "+tens+" + ___",a-tens,["Individua le decine complete.","La parte mancante è formata dalle unità."],"Togli le decine dal numero.","Il numero è composto da decine e unità."),
+    gap(area,"precedente","Individuare il precedente",L,"Quale numero viene subito prima di "+a+"?",a-1,["Fai un passo indietro sulla linea dei numeri."],"Diminuisci di uno.","Il precedente si trova contando indietro di uno."),
+    gap(area,"successivo","Individuare il successivo",L,"Dopo "+a+" viene il numero ___",a+1,["Fai un passo avanti sulla linea dei numeri."],"Aggiungi uno.","Il successivo si trova contando avanti di uno."),
+    num(area,"addizione","Calcolare somme entro 100",L,"Calcola: "+a+" + "+b,a+b,["Scomponi il secondo addendo.","Aggiungi prima le decine, poi le unità."],"Procedi a piccoli passi.","La scomposizione aiuta a controllare il calcolo.")
+   ])}
+   if(L===1){a=rnd(21,69);b=rnd(11,Math.min(89,99-a));c=a+b;return pick([
+    num(area,"addizione-cambio","Calcolare addizioni con cambio",L,"Calcola in colonna: "+a+" + "+b,c,["Somma le unità.","Se superi 9, forma una decina.","Somma le decine."],"Controlla se le unità formano una nuova decina.","Quando le unità superano 9 si forma una decina da riportare."),
+    num(area,"sottrazione","Calcolare sottrazioni",L,"Calcola: "+c+" − "+a,b,["Parti dal numero più grande.","Puoi chiederti quanto manca da "+a+" a "+c+"."],"Usa l'addizione per controllare.","La sottrazione è corretta se "+a+" + "+b+" = "+c+"."),
+    gap(area,"addendo-mancante","Trovare l'addendo mancante",L,"Completa: "+a+" + ___ = "+c,b,["La somma è "+c+".","Togli "+a+" da "+c+"."],"Quale numero completa la somma?","L'addendo mancante si trova con la sottrazione."),
+    tf(area,"commutativa","Riconoscere la proprietà commutativa",L,a+" + "+b+" dà lo stesso risultato di "+b+" + "+a+".",true,["Prova a invertire l'ordine degli addendi."],"Nell'addizione l'ordine può cambiare.","La somma resta uguale scambiando gli addendi.")
+   ])}
+   if(L===2){a=rnd(110,480);b=rnd(100,Math.min(399,899-a));c=a+b;return pick([
+    num(area,"valore-posizionale","Leggere il valore posizionale",L,"Nel numero "+a+", quale cifra indica le decine?",Math.floor(a/10)%10,["Leggi le cifre da destra: unità, decine, centinaia."],"La cifra delle decine è la seconda da destra.","Il valore di una cifra dipende dalla sua posizione."),
+    gap(area,"sequenza-decine","Completare sequenze",L,"Completa: "+a+", "+(a+10)+", ___, "+(a+30),a+20,["Confronta due termini vicini."],"Qual è il salto costante?","La sequenza aumenta di dieci."),
+    prob(area,"calcolo-mentale","Scomporre per calcolare",L,"In una raccolta ci sono "+a+" figurine e ne arrivano altre "+b+". Quante sono in tutto?",c,["Somma separatamente centinaia, decine e unità.","Ricomponi il numero."],"Raggruppa prima le centinaia.","La scomposizione rende più leggibile la somma."),
+    num(area,"inversa","Usare operazioni inverse",L,"Da "+c+" togli "+a+". Quanto resta?",b,["Cerca il numero che aggiunto a "+a+" dà "+c+"."],"Completa: "+a+" + ___ = "+c,"Addizione e sottrazione sono operazioni inverse.")
+   ])}
+   a=rnd(150,650);b=rnd(20,Math.min(180,a-1));c=rnd(10,60);return prob(area,"variazioni-successive","Calcolare variazioni successive",L,"Un album contiene "+a+" figurine. Ne vengono regalate "+b+" e poi se ne aggiungono "+c+". Quante ne contiene ora?",a-b+c,["Sottrai le figurine regalate.","Aggiungi quelle ricevute."],"Segui le azioni nell'ordine in cui avvengono.","Prima la quantità diminuisce, poi aumenta.");
   }
-  window.MathKidsEngine={generate,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
+  if(area==="tabelline"){
+   a=rnd(2,L===0?5:10);b=rnd(2,L===0?5:10);c=a*b;
+   if(L===0)return pick([
+    mc(area,"gruppi-uguali","Rappresentare gruppi uguali",L,"Ci sono "+a+" sacchetti con "+b+" biglie ciascuno. Quante biglie in tutto?",c,[c+a,c-b,a+b],["Conta "+b+" per "+a+" volte.","Puoi scrivere un'addizione ripetuta."],"Quanti gruppi? Quanti oggetti per gruppo?","La moltiplicazione rappresenta gruppi con uguale quantità."),
+    num(area,"addizione-ripetuta","Passare dall'addizione alla moltiplicazione",L,Array(a).fill(b).join(" + ")+" = ?",c,["Conta gli addendi uguali.","Moltiplica il valore dell'addendo per quante volte compare."],"Quante volte compare "+b+"?","Sommare "+b+" per "+a+" volte equivale a moltiplicare."),
+    num(area,"ripartizione","Distribuire in parti uguali",L,c+" caramelle sono divise tra "+a+" bambini. Quante ne riceve ciascuno?",b,["Distribuisci una caramella per volta.","Controlla con la moltiplicazione."],"Dividi il totale in "+a+" gruppi uguali.",""+c+" : "+a+" = "+b+".")
+   ]);
+   a=rnd(3,12);b=rnd(3,10);c=a*b;
+   if(L===1)return pick([
+    num(area,"tabelline","Richiamare le tabelline",L,"Quanto fa "+a+" × "+b+"?",c,["Puoi partire da una tabellina conosciuta.","Scomponi uno dei fattori."],"Prova a usare una tabellina vicina.","La moltiplicazione conta gruppi uguali."),
+    tf(area,"commutativa","Applicare la proprietà commutativa",L,a+" × "+b+" dà lo stesso risultato di "+b+" × "+a+".",true,["Immagina righe e colonne di uno schieramento."],"Scambiare righe e colonne cambia il totale?","Invertire i fattori non cambia il prodotto."),
+    num(area,"contenenza","Risolvere una divisione per contenenza",L,"Quanti gruppi da "+b+" si formano con "+c+" oggetti?",a,["Forma gruppi di "+b+" oggetti.","Conta quanti gruppi ottieni."],"Stai cercando quante volte "+b+" è contenuto in "+c+".",""+c+" : "+b+" = "+a+".")
+   ]);
+   if(L===2)return pick([
+    gap(area,"fattore-mancante","Trovare un fattore mancante",L,"Completa: "+a+" × ___ = "+c,b,["Pensa alla tabellina del "+a+"."],"Quale fattore produce "+c+"?","Il fattore mancante si trova usando la divisione."),
+    num(area,"divisione","Collegare divisione e moltiplicazione",L,"Calcola: "+c+" : "+a,b,["Cerca il numero che moltiplicato per "+a+" dà "+c+"."],"Usa la tabellina del "+a+".","La divisione è l'operazione inversa della moltiplicazione."),
+    mc(area,"schieramenti","Interpretare uno schieramento",L,"Uno schieramento ha "+a+" righe di "+b+" elementi. Quale calcolo dà il totale?",a+" × "+b,[b+" + "+a,a+" + "+b,a+" × "+(b+1)],["Conta le righe.","Osserva quanti elementi ci sono in ogni riga."],"Righe per elementi in ogni riga.","Il totale si trova moltiplicando righe e colonne.")
+   ]);
+   a=rnd(4,9);b=rnd(3,8);c=rnd(1,5);return prob(area,"problema-moltiplicativo","Risolvere un problema con gruppi uguali",L,"Per una festa si preparano "+a+" tavoli con "+b+" sedie ciascuno. Arrivano altre "+c+" sedie. Quante sedie ci sono in tutto?",a*b+c,["Calcola le sedie già disposte.","Aggiungi quelle arrivate dopo."],"Prima calcola i gruppi uguali, poi aggiungi.","Il problema combina moltiplicazione e addizione.");
+  }
+  if(area==="problemi"){
+   const who=pick(names),thing=pick(things),place=pick(places);
+   if(L===0){a=rnd(12,39);b=rnd(4,20);return pick([
+    prob(area,"aumento","Riconoscere un aumento",L,who+" ha "+a+" "+thing+" e ne trova altri "+b+". Quanti ne ha adesso?",a+b,["Individua la quantità iniziale.","Aggiungi gli oggetti trovati."],"La quantità aumenta.","Quando una quantità aumenta puoi usare l'addizione."),
+    prob(area,"resto","Riconoscere una diminuzione",L,"Sul tavolo ci sono "+a+" "+thing+". "+b+" vengono messi via. Quanti ne restano?",a-b,["Parti dal totale.","Togli gli oggetti messi via."],"La quantità diminuisce.","Per trovare ciò che resta si usa la sottrazione."),
+    mc(area,"scelta-operazione","Scegliere l'operazione",L,who+" ha "+a+" "+thing+" e ne riceve altri "+b+". Quale operazione serve per trovare il totale?","addizione",["sottrazione","moltiplicazione","divisione"],["La quantità aumenta.","La domanda chiede il totale."],"Devi unire due quantità.","L'addizione permette di trovare il totale.")
+   ])}
+   if(L===1){a=rnd(35,90);b=rnd(8,Math.min(30,a-1));return pick([
+    prob(area,"resto","Calcolare una quantità che resta",L,"Nella "+place+" ci sono "+a+" "+thing+". "+b+" vengono utilizzati. Quanti ne restano?",a-b,["Individua il totale.","Sottrai la quantità utilizzata."],"La domanda chiede quanti ne restano.","Per trovare il resto si sottrae la parte utilizzata."),
+    gap(area,"parte-mancante","Trovare una parte conoscendo il totale",L,"In una scatola ci sono "+a+" "+thing+". "+b+" sono blu e gli altri rossi. Quanti sono rossi?",a-b,["Il totale comprende blu e rossi.","Togli quelli blu."],"Totale meno parte conosciuta.","La parte mancante si trova sottraendo dal totale la parte nota."),
+    prob(area,"differenza","Confrontare due quantità",L,who+" ha "+a+" "+thing+"; un altro bambino ne ha "+(a-b)+". Quanti "+thing+" in più ha "+who+"?",b,["Individua le due quantità.","Calcola la differenza."],"La domanda chiede quanti in più.","La differenza è la quantità maggiore meno la minore.")
+   ])}
+   if(L===2){a=rnd(3,8);b=rnd(4,9);c=rnd(2,8);return pick([
+    prob(area,"due-passaggi","Risolvere un problema in due passaggi",L,"La classe prepara "+a+" vassoi con "+b+" biscotti ciascuno. Durante la merenda ne mangia "+c+". Quanti biscotti restano?",a*b-c,["Trova il totale con una moltiplicazione.","Sottrai i biscotti mangiati."],"Prima calcola quanti biscotti ci sono.","Il problema richiede moltiplicazione e sottrazione."),
+    prob(area,"gruppi-e-aggiunta","Combinare moltiplicazione e addizione",L,"In palestra ci sono "+a+" squadre da "+b+" bambini. Arrivano altri "+c+" bambini. Quanti bambini ci sono ora?",a*b+c,["Calcola quanti bambini formano le squadre.","Aggiungi quelli arrivati dopo."],"Prima considera i gruppi uguali.","Il totale è dato dai gruppi più i bambini aggiunti.")
+   ])}
+   a=rnd(4,8);b=rnd(3,8);c=rnd(2,5);return prob(area,"divisione-e-dato-utile","Selezionare i dati utili",L,"Ci sono "+(a*b+c)+" matite: "+c+" sono rosse e le altre sono distribuite in "+a+" astucci uguali. Quante matite ci sono in ogni astuccio?",b,["Togli dal totale le matite rosse.","Dividi le matite rimaste in "+a+" gruppi."],"Le matite rosse vanno tolte prima di distribuire.","Prima si trova la quantità da distribuire, poi si divide.");
+  }
+  if(area==="geometria"){
+   if(L===0){a=rnd(3,6);const shapes={3:"triangolo",4:"quadrilatero",5:"pentagono",6:"esagono"};return pick([
+    mc(area,"figure-piane","Associare figura e numero di lati",L,"Quale figura ha "+a+" lati?",shapes[a],Object.values(shapes).filter(x=>x!==shapes[a]),["Conta i segmenti del contorno."],"Ogni lato è un segmento del bordo.","La figura con "+a+" lati si chiama "+shapes[a]+"."),
+    num(area,"vertici","Contare i vertici",L,"Un "+shapes[a]+" ha quanti vertici?",a,["Ogni lato incontra il successivo in un punto."],"Conta i punti d'incontro.","In un poligono semplice lati e vertici sono in ugual numero."),
+    mc(area,"linee","Distinguere linee aperte e chiuse",L,"Quale descrizione rappresenta una linea aperta?","Ha due estremità che non si incontrano",["Forma un contorno senza interruzioni","Torna al punto di partenza","Racchiude una regione"],["Controlla se il percorso si ricongiunge."],"Le due estremità restano separate.","Una linea aperta non racchiude una regione."),
+    gap(area,"lessico","Usare il lessico geometrico",L,"Il punto in cui si incontrano due lati si chiama ___.","vertice",["I lati sono segmenti del contorno."],"È un punto, non una linea.","Il vertice è il punto d'incontro tra due lati."),
+    mc(area,"solidi","Riconoscere solidi nella realtà",L,"Quale oggetto assomiglia a un cubo?","Un dado",["Una palla","Una lattina","Un cono gelato"],["Pensa alle facce quadrate."],"Un dado ha sei facce quadrate.","Il dado è un esempio di cubo.")
+   ])}
+   if(L===1){a=rnd(4,8);return pick([
+    tf(area,"rettangolo","Riconoscere proprietà del rettangolo",L,"Un rettangolo ha quattro angoli retti.",true,["Pensa alla forma di un quaderno."],"Tutti i suoi angoli sono retti.","Il rettangolo ha quattro angoli retti."),
+    mc(area,"quadrato","Riconoscere proprietà del quadrato",L,"Quale descrizione è corretta per un quadrato?","Quattro lati uguali e quattro angoli retti",["Solo due lati uguali","Tre angoli retti","Un lato curvo"],["Controlla lati e angoli."],"Nel quadrato tutte le lunghezze dei lati sono uguali.","Il quadrato ha quattro lati uguali e quattro angoli retti."),
+    num(area,"poligoni","Collegare lati e vertici",L,"Un poligono ha "+a+" lati. Quanti vertici ha?",a,["Ogni lato incontra il successivo in un vertice."],"Conta gli incontri tra i lati.","In un poligono semplice lati e vertici sono in ugual numero."),
+    mc(area,"piano-solido","Distinguere figure piane e solide",L,"Quale tra questi è un solido?","Cubo",["Quadrato","Triangolo","Cerchio"],["Un solido occupa spazio."],"Puoi tenerlo in mano e girarlo.","Il cubo è solido; quadrato, triangolo e cerchio sono figure piane.")
+   ])}
+   if(L===2){a=rnd(2,12);b=rnd(2,9);return pick([
+    num(area,"perimetro-rettangolo","Calcolare il perimetro",L,"Un rettangolo ha lati di "+a+" cm e "+b+" cm. Quanto misura il contorno?",2*(a+b),["Somma tutti e quattro i lati.","I lati opposti sono uguali."],"Somma due volte "+a+" e due volte "+b+".","Il perimetro è la somma delle lunghezze dei lati."),
+    num(area,"perimetro-quadrato","Calcolare il perimetro del quadrato",L,"Un quadrato ha il lato lungo "+a+" cm. Quanto misura il perimetro?",4*a,["Il quadrato ha quattro lati uguali."],"Moltiplica il lato per quattro.","Il perimetro del quadrato è quattro volte il lato."),
+    mc(area,"confronto-perimetri","Confrontare perimetri",L,"Quale quadrato ha il perimetro maggiore?","lato di "+(a+2)+" cm",["lato di "+a+" cm","lato di "+(a-1)+" cm","lato di "+(a+1)+" cm"],["I lati di ogni quadrato sono uguali."],"Confronta la misura del lato.","A parità di forma, un lato più lungo produce un perimetro maggiore.")
+   ])}
+   const sh=pick([{name:"quadrato",axes:4},{name:"rettangolo non quadrato",axes:2},{name:"triangolo equilatero",axes:3}]);return pick([
+    num(area,"simmetria","Contare assi di simmetria",L,"Quanti assi di simmetria ha un "+sh.name+"?",sh.axes,["Un asse divide la figura in due metà speculari."],"Immagina di piegare la figura lungo ogni possibile asse.","Un "+sh.name+" ha "+sh.axes+" assi di simmetria."),
+    tf(area,"simmetria","Riconoscere una proprietà",L,"Se le due metà coincidono piegando una figura lungo una linea, quella linea è un asse di simmetria.",true,["Le due parti devono sovrapporsi."],"Pensa a una piega a metà.","Un asse divide la figura in due parti speculari."),
+    mc(area,"solidi","Riconoscere un solido",L,"Quale solido ha due basi circolari e una superficie curva?","Cilindro",["Cubo","Piramide","Sfera"],["Pensa a una lattina."],"La lattina ha due basi rotonde.","Il cilindro ha due basi circolari parallele.")
+   ]);
+  }
+  if(area==="misure"){
+   if(L===0)return pick([
+    mc(area,"unita-lunghezza","Scegliere l'unità adatta",L,"Con quale unità misureresti una matita?","centimetri",["chilometri","litri","chilogrammi"],["Pensa alla dimensione dell'oggetto."],"Una matita è un oggetto piccolo.","Per una matita è adatto il centimetro."),
+    num(area,"tempo","Conoscere le unità di tempo",L,"Quanti minuti ci sono in un'ora?",60,["Un'ora è divisa in 60 minuti."],"Pensa al quadrante dell'orologio.","Un'ora contiene 60 minuti."),
+    mc(area,"massa","Distinguere massa e capacità",L,"Con quale unità misuri la massa di una mela?","grammi",["litri","metri","ore"],["La massa indica quanto è pesante un oggetto."],"Una mela si pesa in grammi.","I grammi sono un'unità di massa.")
+   ]);
+   if(L===1){a=rnd(2,8);b=rnd(10,90);c=rnd(2,8);return pick([
+    num(area,"conversione-lunghezze","Comporre metri e centimetri",L,"Quanti centimetri sono "+a+" metri e "+b+" centimetri?",a*100+b,["Trasforma i metri in centimetri.","Aggiungi i centimetri indicati."],"Un metro corrisponde a 100 centimetri.",""+a+" metri sono "+(a*100)+" centimetri."),
+    num(area,"denaro","Calcolare il resto",L,"Hai 10 €. Compri un oggetto che costa "+c+" €. Quanto ricevi di resto?",10-c,["Sottrai il prezzo dai soldi consegnati."],"Fai 10 meno il prezzo.","Il resto è la differenza tra quanto paghi e quanto spendi."),
+    mc(area,"capacita","Scegliere l'unità di capacità",L,"Quale unità useresti per misurare l'acqua in una bottiglia?","litri",["metri","chilogrammi","ore"],["Pensa a quanto liquido può contenere."],"La capacità riguarda i liquidi.","Il litro misura la capacità.")
+   ])}
+   if(L===2){a=rnd(1,5);b=rnd(1,4);c=rnd(2,8);return pick([
+    num(area,"durate","Calcolare una durata",L,"Un'attività inizia alle 9:00 e dura "+(a*15)+" minuti. A che ora termina? Scrivi HH:MM.", "09:"+String(a*15).padStart(2,"0"),["Parti dalle 9:00.","Aggiungi i minuti indicati."],"Ogni quarto d'ora aggiunge 15 minuti.","Termina alle 9 e "+(a*15)+" minuti."),
+    prob(area,"denaro","Calcolare una spesa composta",L,"Compri "+a+" quaderni da 2 € ciascuno e una gomma da "+b+" €. Quanto spendi?",a*2+b,["Calcola il costo dei quaderni.","Aggiungi il prezzo della gomma."],"Prima calcola il costo degli oggetti uguali.","La spesa totale è il costo dei quaderni più quello della gomma."),
+    mc(area,"stime","Valutare una misura plausibile",L,"Quale misura è plausibile per l'altezza di una porta?","2 m",["2 cm","20 m","200 km"],["Confronta la porta con l'altezza di una persona."],"Una porta è poco più alta di una persona.","Due metri sono una stima ragionevole.")
+   ])}
+   return pick([
+    tf(area,"stime","Valutare una stima",L,"Una matita è lunga circa 15 metri.",false,["Confronta la misura con un oggetto noto."],"Una matita sta in una mano.","15 metri sarebbero più lunghi di una stanza."),
+    mc(area,"unita-misura","Scegliere l'unità adeguata",L,"Quale unità useresti per la distanza tra due città?","chilometri",["centimetri","millimetri","grammi"],["La distanza è molto grande."],"Serve un'unità per distanze lunghe.","I chilometri sono adatti alle distanze tra città."),
+    num(area,"quarti-ora","Calcolare durate",L,"Quanti minuti sono "+a+" quarti d'ora?",a*15,["Un quarto d'ora dura 15 minuti."],"Moltiplica 15 per il numero di quarti.","Ogni quarto d'ora corrisponde a 15 minuti.")
+   ]);
+  }
+  if(area==="logica"){
+   if(L===0){a=rnd(1,15);b=rnd(2,5);return pick([
+    gap(area,"sequenze","Completare una sequenza",L,"Completa: "+a+", "+(a+b)+", "+(a+2*b)+", ___",a+3*b,["Confronta numeri vicini."],"Di quanto aumenta ogni volta?","La regola è aggiungere "+b+"."),
+    mc(area,"classificazione","Individuare l'elemento diverso",L,"Quale numero è dispari?",String(2*rnd(1,8)+1),[String(2*rnd(1,8)),String(2*rnd(2,9)),String(2*rnd(3,10))],["Un numero pari si divide in due gruppi uguali."],"Cerca quello che non è divisibile in due gruppi uguali.","I numeri dispari non si dividono in due gruppi uguali senza resto."),
+    tf(area,"possibile-impossibile","Distinguere possibile e impossibile",L,"Lanciando un dado normale può uscire il numero 8.",false,["Un dado normale ha sei facce numerate da 1 a 6."],"Controlla i numeri presenti sul dado.","È impossibile ottenere 8 con un dado a sei facce.")
+   ])}
+   if(L===1){const vals=shuffle([rnd(1,20),rnd(21,40),rnd(41,60),rnd(61,80)]).map(String),sorted=[...vals].sort((x,y)=>Number(x)-Number(y));return pick([
+    order(area,"ordinamento","Ordinare numeri",L,"Metti in ordine crescente: "+vals.join(", ")+".",vals,sorted,["Crescente significa dal più piccolo al più grande."],"Cerca prima il numero minore.","L'ordine crescente parte dal valore minore."),
+    order(area,"ordinamento","Ordinare numeri",L,"Metti in ordine decrescente: "+vals.join(", ")+".",vals,[...sorted].reverse(),["Decrescente significa dal più grande al più piccolo."],"Cerca prima il numero maggiore.","L'ordine decrescente parte dal valore maggiore."),
+    gap(area,"pattern","Scoprire una regola",L,"Completa la sequenza: 5, 10, 15, 20, ___",25,["La differenza è costante."],"Aggiungi sempre la stessa quantità.","La sequenza aumenta di 5.")
+   ])}
+   if(L===2){a=rnd(3,9);return pick([
+    tf(area,"deduzione","Valutare più indizi",L,"Il numero "+(a*2)+" è pari e maggiore di "+(a*2-1)+".",true,["Controlla separatamente le due condizioni."],"Verifica se è pari e se è maggiore.","Entrambe le condizioni sono vere."),
+    mc(area,"intervalli","Ragionare con intervalli",L,"Penso a un numero maggiore di "+a+" e minore di "+(a+4)+". Quale potrebbe essere?",String(a+2),[String(a),String(a+4),String(a+5)],["Escludi gli estremi."],"Deve essere strettamente compreso tra i due numeri.",""+(a+2)+" è compreso tra "+a+" e "+(a+4)+"."),
+    tf(area,"contraddizione","Riconoscere una contraddizione",L,"Il numero "+(a*2+1)+" è pari.",false,["Un numero pari si divide in due gruppi uguali."],"Osserva la cifra delle unità.","Un numero che termina con 1, 3, 5, 7 o 9 è dispari.")
+   ])}
+   n=rnd(2,7);return pick([
+    num(area,"pattern-quadrati","Generalizzare una regola",L,"Completa: "+(n*n)+", "+((n+1)*(n+1))+", "+((n+2)*(n+2))+", ___",(n+3)*(n+3),["Ogni termine è un numero moltiplicato per sé stesso."],"Individua il numero da elevare al quadrato.","Il termine successivo è "+(n+3)+" × "+(n+3)+"."),
+    mc(area,"probabilita","Valutare un evento casuale",L,"In un sacchetto ci sono 5 palline rosse e 1 blu. Quale colore è più probabile estrarre?","rosso",["blu","Hanno la stessa probabilità","È impossibile estrarre una pallina"],["Confronta quante palline ci sono per colore."],"Ci sono più palline rosse.","Con più palline rosse, è più probabile estrarne una rossa."),
+    tf(area,"dati","Interpretare dati",L,"Se 6 bambini scelgono mela e 2 scelgono pera, la mela è la scelta più frequente.",true,["Confronta le quantità."],"Quale numero è maggiore?","La mela è stata scelta più volte.")
+   ]);
+  }
+  return num("calcolo","somma","Calcolare",L,"Quanto fa 2 + 2?",4,["Aggiungi due unità."],"Conta sulle dita.","Il risultato è 4.");
+ }
+ window.MathKidsEngine={generate,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
