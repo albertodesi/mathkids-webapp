@@ -4,7 +4,7 @@
 (() => {
  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)];
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
- const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,topic,skill,level:L,type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Progettazione originale ispirata alle tipologie didattiche del quaderno operativo Matematica 2ª (Pianetabambini.it) e ai contenuti curricolari; nessun esercizio copiato."});
+ const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,topic,skill,level:L,type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Esercizio originale generato da regole; progettazione orientata alle competenze di classe seconda e alle tipologie della guida INVALSI Grado 2 (2025). Nessun quesito ufficiale o materiale editoriale è riprodotto."});
  const num=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"numeric-input",p,{},a,st,h,e);
  const gap=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"fill-gap",p,{},a,st,h,e);
  const tf=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"true-false",p,{},a?"Vero":"Falso",st,h,e);
@@ -143,6 +143,71 @@
     tf(area,"dati","Interpretare dati",L,"Se 6 bambini scelgono mela e 2 scelgono pera, la mela è la scelta più frequente.",true,["Confronta le quantità."],"Quale numero è maggiore?","La mela è stata scelta più volte.")
    ]);
   }
+
+  if(area==="dati"){
+   const categories=["mele","pere","banane","arance"];
+   if(L===0){
+    const counts=categories.map(()=>rnd(1,8)), max=Math.max(...counts), min=Math.min(...counts), imax=counts.indexOf(max), imin=counts.indexOf(min);
+    return pick([
+     mc(area,"lettura-tabella","Leggere una tabella di frequenza",L,"In una tabella delle preferenze: "+categories.map((x,i)=>x+" "+counts[i]).join("; ")+". Quale frutto è stato scelto più spesso?",categories[imax],categories.filter(x=>x!==categories[imax]),["Confronta i numeri associati a ogni frutto.","Cerca il valore più grande."],"La frequenza più alta indica la scelta più numerosa.","Il valore maggiore è "+max+": "+categories[imax]+" è la scelta più frequente."),
+     mc(area,"lettura-tabella","Confrontare quantità in una tabella",L,"Osserva i dati: "+categories.map((x,i)=>x+" "+counts[i]).join("; ")+". Quale frutto è stato scelto meno volte?",categories[imin],categories.filter(x=>x!==categories[imin]),["Confronta tutte le quantità.","Cerca il numero più piccolo."],"Individua la quantità minore.","Il valore minore è "+min+": "+categories[imin]+"."),
+     num(area,"totale-dati","Calcolare il totale dei dati",L,"Quanti bambini hanno espresso una preferenza? "+counts.join(" + "),counts.reduce((s,v)=>s+v,0),["Somma tutte le quantità della tabella.","Controlla di non saltare una categoria."],"Aggiungi i quattro valori.","Il totale si ottiene sommando tutte le frequenze.")
+    ]);
+   }
+   if(L===1){
+    const c1=rnd(2,8),c2=rnd(2,8),c3=rnd(2,8),c4=rnd(2,8),vals=[c1,c2,c3,c4],total=vals.reduce((s,v)=>s+v,0);
+    return pick([
+     prob(area,"grafico-a-tacche","Interpretare dati rappresentati",L,"Nel grafico delle attività preferite, ogni ★ vale un bambino: lettura "+ "★".repeat(c1)+", sport "+"★".repeat(c2)+", disegno "+"★".repeat(c3)+", musica "+"★".repeat(c4)+". Quanti bambini hanno scelto sport o disegno?",c2+c3,["Conta le stelle dello sport.","Aggiungi quelle del disegno."],"Considera insieme le due categorie richieste.","Sport e disegno rappresentano "+c2+" + "+c3+" bambini."),
+     mc(area,"confronto-dati","Confrontare frequenze",L,"Risultati di un sondaggio: lettura "+c1+", sport "+c2+", disegno "+c3+", musica "+c4+". Quali due attività hanno lo stesso numero di preferenze?",(vals.findIndex((v,i)=>vals.indexOf(v)!==i)>=0?categories[vals.findIndex((v,i)=>vals.indexOf(v)!==i)]+" e "+categories[vals.lastIndexOf(vals[vals.findIndex((v,i)=>vals.indexOf(v)!==i)])]:"Nessuna coppia"),["lettura e sport","sport e musica","disegno e lettura"],["Cerca due valori uguali.","Non basarti sul nome delle categorie."],"Confronta i numeri, non le parole.","Due categorie con la stessa frequenza hanno lo stesso valore."),
+     num(area,"totale-dati","Calcolare il totale da una tabella",L,"Quattro squadre hanno raccolto "+vals.join(", ")+" punti. Quanti punti hanno raccolto in tutto?",total,["Somma i punti delle quattro squadre."],"Aggiungi i quattro punteggi.","Il totale è la somma dei valori.")
+    ]);
+   }
+   if(L===2){
+    const days=["lunedì","martedì","mercoledì","giovedì","venerdì"],vals=days.map(()=>rnd(3,12)),sum=vals.reduce((s,v)=>s+v,0),hi=Math.max(...vals),lo=Math.min(...vals),ih=vals.indexOf(hi),il=vals.indexOf(lo);
+    return pick([
+     prob(area,"confronto-giorni","Ricavare informazioni da dati",L,"La biblioteca ha registrato questi prestiti: "+days.map((d,i)=>d+" "+vals[i]).join("; ")+". Quanti libri in più sono stati prestati "+days[ih]+" rispetto a "+days[il]+"?",hi-lo,["Individua il valore maggiore e quello minore.","Calcola la differenza."],"Confronta il giorno con più prestiti e quello con meno.","La differenza è "+hi+" − "+lo+" = "+(hi-lo)+"."),
+     mc(area,"evento-probabile","Confrontare eventi casuali",L,"In una scatola ci sono "+rnd(4,7)+" palline rosse, "+rnd(1,3)+" blu e "+rnd(1,3)+" verdi. Quale informazione permette di stabilire il colore più probabile?", "Contare quante palline ci sono per colore",["Sapere il peso delle palline","Conoscere il nome della scatola","Sapere chi ha preparato la scatola"],["La probabilità dipende da quanti casi favorevoli ci sono rispetto al totale."],"Servono le quantità dei diversi colori.","Per confrontare le possibilità bisogna conoscere quante palline ci sono per ogni colore."),
+     num(area,"media-non-formale","Confrontare e sommare dati",L,"In cinque giorni sono stati letti "+vals.join(", ")+" libri. Quanti libri sono stati letti complessivamente?",sum,["Somma i dati di tutti i giorni."],"Non calcolare la media: cerca il totale.","La domanda chiede il totale, quindi somma tutte le quantità.")
+    ]);
+   }
+   const a=rnd(2,8),b=rnd(2,8),c=rnd(2,8),d=rnd(2,8),total=a+b+c+d;
+   return pick([
+    mc(area,"dati-mancanti","Individuare un dato mancante",L,"Il totale dei voti è "+total+". Tre categorie hanno "+a+", "+b+" e "+c+" voti. Quanti voti ha la quarta categoria?",String(d),[String(d+1),String(Math.max(0,d-1)),String(total)],["Somma i dati conosciuti.","Sottrai la somma dal totale."],"Prima trova quanti voti sono già conteggiati.","Il dato mancante è il totale meno la somma dei dati noti."),
+    tf(area,"interpretazione","Valutare un'affermazione sui dati",L,"Se una categoria ha più preferenze di tutte le altre, è quella più frequente.",true,["Confronta la sua quantità con tutte le altre."],"Più frequente significa scelta più volte.","L'affermazione è vera per definizione di frequenza.")
+   ]);
+  }
+  if(area==="relazioni"){
+   if(L===0){
+    const start=rnd(1,15),step=rnd(2,5);
+    return pick([
+     gap(area,"regolarita-additiva","Completare una sequenza numerica",L,"Completa la sequenza: "+start+", "+(start+step)+", "+(start+2*step)+", ___",start+3*step,["Confronta due numeri consecutivi.","Individua di quanto aumenta."],"Il salto è sempre uguale.","Ogni termine aumenta di "+step+"."),
+     mc(area,"classificazione","Riconoscere una regola comune",L,"Quale numero completa il gruppo: 2, 4, 6, ___?", "8",["7","9","11"],["Osserva cosa hanno in comune i numeri."],"La sequenza procede con numeri pari.","Dopo 6 viene 8, mantenendo un aumento di 2."),
+     tf(area,"relazione","Riconoscere una relazione",L,"Se a ogni stella corrispondono 2 punti, 3 stelle valgono 6 punti.",true,["Aggiungi 2 punti per ogni stella."],"Calcola 2 + 2 + 2.","La relazione è 2 punti per ciascuna stella.")
+    ]);
+   }
+   if(L===1){
+    const factor=rnd(2,5),input=rnd(2,9),output=input*factor;
+    return pick([
+     gap(area,"macchina-operatrice","Completare una macchina di calcolo",L,"La macchina raddoppia ogni numero: entra 7, esce 14. Se entra "+input+", quale numero esce?",input*2,["La regola è moltiplicare per 2."],"Applica la stessa trasformazione a "+input+".","La macchina raddoppia: "+input+" × 2 = "+(input*2)+"."),
+     mc(area,"corrispondenze","Individuare una corrispondenza",L,"Ogni sacchetto contiene "+factor+" biglie. Quale quantità corrisponde a "+input+" sacchetti?",output,[output+factor,output-factor,input+factor],["Ogni sacchetto aggiunge sempre la stessa quantità."],"Conta "+factor+" biglie per ciascun sacchetto.","La corrispondenza è sacchetti × "+factor+"."),
+     order(area,"relazione-crescente","Ordinare coppie secondo una regola",L,"Ordina i risultati della regola × "+factor+" per i numeri 1, 2, 3 e 4.",[String(4*factor),String(2*factor),String(factor),String(3*factor)],[String(factor),String(2*factor),String(3*factor),String(4*factor)],["Calcola il risultato per ogni numero.","Disponi i risultati dal più piccolo al più grande."],"Applica la stessa regola a tutti i numeri.","I risultati aumentano mantenendo la relazione × "+factor+".")
+    ]);
+   }
+   if(L===2){
+    const x=rnd(3,9),y=x*2+1,z=x*2+3;
+    return pick([
+     gap(area,"numero-vincoli","Trovare un numero con più condizioni",L,"Trova il numero che è maggiore di "+(x*2)+" e minore di "+(x*2+4)+", ed è dispari.",z-2,["Escludi gli estremi.","Tra i due numeri considera quello dispari."],"Il numero deve rispettare entrambe le condizioni.","L'unico intero che soddisfa i vincoli è "+(x*2+1)+"."),
+     mc(area,"regola-inversa","Ricostruire una regola",L,"Una macchina trasforma 5 in 11 e 8 in 17. Quale regola può usare?", "Raddoppia e aggiungi 1",["Aggiungi 2","Moltiplica per 3","Sottrai 1"],["Verifica la regola su entrambi gli esempi."],"Prova a raddoppiare i numeri e poi confronta.","5 × 2 + 1 = 11 e 8 × 2 + 1 = 17."),
+     tf(area,"equivalenza","Riconoscere espressioni equivalenti",L,"Per ogni numero, aggiungere 3 e poi 2 dà lo stesso risultato che aggiungere 5.",true,["Prova con un numero qualsiasi."],"Le due aggiunte possono essere unite.","Aggiungere 3 e poi 2 equivale ad aggiungere 5.")
+    ]);
+   }
+   const n=rnd(3,8),m=rnd(2,5);
+   return pick([
+    prob(area,"relazione-a-due-passaggi","Applicare una regola in più passaggi",L,"Una macchina triplica un numero e poi sottrae 2. Che risultato produce se entra "+n+"?",n*3-2,["Moltiplica "+n+" per 3.","Sottrai 2 dal risultato."],"Applica le operazioni nell'ordine indicato.","Prima "+n+" × 3 = "+(n*3),", poi "+(n*3)+" − 2 = "+(n*3-2)+"."),
+    mc(area,"condizioni-multiple","Selezionare un numero che rispetta più vincoli",L,"Quale numero è maggiore di "+n+"; è pari; ed è minore di "+(n+8)+"?",String((n%2===0?n+2:n+1)),[String(n),String(n+8),String(n+9)],["Controlla tutte e tre le condizioni.","Non basta rispettarne soltanto una."],"Deve essere compreso nell'intervallo e pari.","Il numero corretto soddisfa contemporaneamente tutti i vincoli.")
+   ]);
+  }
+
   return num("calcolo","somma","Calcolare",L,"Quanto fa 2 + 2?",4,["Aggiungi due unità."],"Conta sulle dita.","Il risultato è 4.");
  }
  window.MathKidsEngine={generate,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
