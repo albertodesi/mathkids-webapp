@@ -390,7 +390,7 @@
   {id:"PRO-06",area:"problemi",topic:"scelta-domanda",skill:"Associare dati e domanda",levels:[0,1,2],build:(L)=>{const a=rnd(12,35),b=rnd(4,15);return mc("problemi","scelta-domanda","Associare dati e domanda",L,"Ci sono "+a+" libri sullo scaffale e "+b+" sul tavolo. Quale domanda richiede una sottrazione?","Quanti libri in più ci sono sullo scaffale?",["Quanti libri ci sono in tutto?","Quanti libri ci sono in due pile uguali?","Quanti libri ci sono in tutto se ne arrivano altri?"],["La sottrazione confronta o toglie quantità."],"Cerca una domanda che chieda una differenza.","La domanda sul confronto richiede di sottrarre le quantità.")}},
   {id:"GEO-01",area:"geometria",topic:"classificazione-lati",skill:"Classificare poligoni",levels:[0,1],build:(L)=>{const n=rnd(3,6),names={3:"triangolo",4:"quadrilatero",5:"pentagono",6:"esagono"};return mc("geometria","classificazione-lati","Classificare poligoni",L,"Come si chiama un poligono con "+n+" lati?",names[n],Object.values(names).filter(x=>x!==names[n]),["Conta i lati del contorno."],"Il nome dipende dal numero di lati.","Un poligono con "+n+" lati è un "+names[n]+".")}},
   {id:"GEO-02",area:"geometria",topic:"viste-solidi",skill:"Riconoscere solidi da oggetti",levels:[0,1],build:(L)=>{const opts=[["lattina","cilindro"],["dado","cubo"],["palla","sfera"],["cono gelato","cono"]],v=pick(opts);return mc("geometria","viste-solidi","Riconoscere solidi da oggetti",L,"Quale solido ricorda la forma di "+v[0]+"?",v[1],opts.filter(x=>x[1]!==v[1]).map(x=>x[1]),["Immagina l'oggetto nello spazio.","Osserva le superfici."],"Pensa alla forma dell'oggetto.","Gli oggetti quotidiani possono essere associati a solidi geometrici.")}},
-  {id:"GEO-03",area:"geometria",topic:"percorso-griglia",skill:"Seguire spostamenti su griglia",levels:[0,1,2],build:(L)=>{const x=rnd(1,5),y=rnd(1,5),r=rnd(1,3),u=rnd(1,3);return num("geometria","percorso-griglia","Seguire spostamenti su griglia",L,"Parti dalla casella ("+x+"; "+y+"). Vai "+r+" caselle a destra e "+u+" in alto. Qual è la nuova coordinata x+y?",x+r+y+u,["Aumenta la prima coordinata andando a destra.","Aumenta la seconda andando in alto."],"Somma le coordinate dopo gli spostamenti.","Ogni spostamento modifica una coordinata della posizione.")}},
+  {id:"GEO-03",area:"geometria",topic:"percorso-griglia",skill:"Seguire spostamenti su griglia",levels:[0,1,2],build:(L)=>{const r=rnd(1,4),u=rnd(1,4);return num("geometria","percorso-griglia","Seguire spostamenti su griglia",L,"Su una griglia parti da una casella. Vai "+r+" caselle a destra e poi "+u+" caselle in alto. Quanti spostamenti fai in tutto?",r+u,["Conta i passi verso destra.","Aggiungi i passi verso l'alto."],"Somma i due tratti del percorso.","Il numero totale dei passi è la somma dei due spostamenti.");}},
   {id:"GEO-04",area:"geometria",topic:"composizione-figure",skill:"Comporre figure",levels:[1,2,3],build:(L)=>{const n=rnd(2,5);return num("geometria","composizione-figure","Comporre figure",L,"Un disegno è formato da "+n+" quadrati uguali. Quanti lati di quadrato hanno in totale prima di unirli?",n*4,["Ogni quadrato ha quattro lati.","Considera i lati prima di accostare le figure."],"Calcola quattro lati per ogni quadrato.","La domanda conta i lati delle singole figure prima dell'unione.")}},
   {id:"GEO-05",area:"geometria",topic:"orientamento",skill:"Descrivere posizioni e direzioni",levels:[0,1,2],build:(L)=>{const d=pick(["destra","sinistra","alto","basso"]),opp={destra:"sinistra",sinistra:"destra",alto:"basso",basso:"alto"};return mc("geometria","orientamento","Descrivere posizioni e direzioni",L,"Se ti sposti verso "+d+", quale direzione ti riporta al punto di partenza?",opp[d],[d,pick(["alto","basso"]),pick(["destra","sinistra"])].filter(x=>x!==opp[d]),["Pensa alla direzione opposta."],"Devi invertire il movimento.","La direzione opposta annulla lo spostamento.")}},
   {id:"GEO-06",area:"geometria",topic:"sviluppo-solido",skill:"Collegare facce e solidi",levels:[2,3],build:(L)=>{return mc("geometria","sviluppo-solido","Collegare facce e solidi",L,"Quale solido può avere sei facce quadrate uguali?","Cubo",["Sfera","Cilindro","Cono"],["Immagina di piegare sei quadrati.","Le facce diventano le superfici del solido."],"Un dado è un esempio.","Il cubo ha sei facce quadrate congruenti.")}},
@@ -480,15 +480,16 @@
   }
  }
  for(const spec of extraSpecs){
-  taskModels.push({id:spec[0],area:spec[1],topic:spec[2],skill:spec[3],levels:spec[4],build:L=>{const meta={id:spec[0],area:spec[1],topic:spec[2],skill:spec[3],kind:spec[5]};const q=buildExtraModel(meta,L);if(q){q.modelId=spec[0];q.taskFamily=spec[0];q.topic=spec[2];q.skill=spec[3];}return q;}});
+  taskModels.push({id:spec[0],area:spec[1],topic:spec[2],skill:spec[3],levels:spec[4],build:L=>{const meta={id:spec[0],area:spec[1],topic:spec[2],skill:spec[3],kind:spec[5]};const q=buildExtraModel(meta,L);if(q){q.modelId=spec[0];q.taskFamily=spec[0];q.topic=spec[2];q.skill=spec[3];q.curricularBand=spec[4].some(L=>L<=1)?"fondamentale-e-consolidamento":"ampliamento";}return q;}});
  }
+ for(const m of taskModels){m.curricularBand=m.levels.some(L=>L<=1)?"fondamentale-e-consolidamento":"ampliamento";m.reviewStatus="reviewed-structural";}
  const modelById=Object.fromEntries(taskModels.map(m=>[m.id,m]));
  function generateFromCatalog(area,L){
   const candidates=taskModels.filter(m=>m.area===area&&m.levels.includes(L));
   if(!candidates.length)return null;
   const model=pick(candidates),q=model.build(L);
   if(!q)return null;
-  q.modelId=model.id;q.taskFamily=model.id;q.skill=model.skill;q.topic=model.topic;
+  q.modelId=model.id;q.taskFamily=model.id;q.skill=model.skill;q.topic=model.topic;q.curricularBand=model.curricularBand;
   return q;
  }
  function generate(area,L){
@@ -533,5 +534,5 @@
   for(const q of bank)distribution[q.area+"|"+q.level]=(distribution[q.area+"|"+q.level]||0)+1;
   return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count,distribution};
  }
- window.MathKidsEngine={generate,generateSet,taskModels:taskModels.map(({id,area,topic,skill,levels})=>({id,area,topic,skill,levels})),levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
+ window.MathKidsEngine={generate,generateSet,taskModels:taskModels.map(({id,area,topic,skill,levels,curricularBand,reviewStatus})=>({id,area,topic,skill,levels,curricularBand,reviewStatus})),levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
