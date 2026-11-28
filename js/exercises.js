@@ -1,10 +1,10 @@
 /* MathKids exercise engine — contenuti originali, generati con regole e varianti.
-   Riferimento: quaderno operativo Matematica 2ª (Pianetabambini.it) e curricolo classe seconda.
+   Riferimento metodologico: guida INVALSI Grado 2 (2025) e curricolo della primaria.
    Avanzato/Esperto includono ampliamenti, non obiettivi obbligatori. */
 (() => {
  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)];
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
- const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,topic,skill,level:L,type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Esercizio originale generato da regole; progettazione orientata alle competenze di classe seconda e alle tipologie della guida INVALSI Grado 2 (2025). Nessun quesito ufficiale o materiale editoriale è riprodotto."});
+ const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,domain:({calcolo:"Numeri",tabelline:"Numeri",problemi:"Numeri",geometria:"Spazio e figure",misure:"Grandezza e misura",logica:"Relazioni e funzioni",dati:"Dati e previsioni",relazioni:"Relazioni e funzioni"})[ar]||ar,topic,skill,level:L,type,taskFamily:type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Esercizio originale generato da regole; progettazione orientata alle competenze di classe seconda e alle tipologie della guida INVALSI Grado 2 (2025). Nessun quesito ufficiale o materiale editoriale è riprodotto."});
  const num=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"numeric-input",p,{},a,st,h,e);
  const gap=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"fill-gap",p,{},a,st,h,e);
  const tf=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"true-false",p,{},a?"Vero":"Falso",st,h,e);
