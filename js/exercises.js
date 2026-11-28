@@ -12,7 +12,7 @@
  const prob=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"multi-step",p,{showSteps:true},a,st,h,e);
  const mc=(ar,t,s,L,p,a,wrong,st,h,e)=>{let opts=[...new Set([String(a),...wrong.map(String)])];if(opts.length<4&&/^-?\d+$/.test(String(a))){for(const d of [1,-1,2,-2,10,-10]){let v=String(Number(a)+d);if(!opts.includes(v))opts.push(v);if(opts.length===4)break}}while(opts.length<4){let v=pick(["Nessuna di queste","Non si può stabilire","Serve un altro dato","Tutte le precedenti"]);if(!opts.includes(v))opts.push(v)}return base(ar,t,s,L,"multiple-choice",p,{options:shuffle(opts).slice(0,4)},a,st,h,e)};
  const names=["Luca","Marta","Sofia","Tommaso","Amina","Leo","Giulia","Nico"],things=["figurine","matite","adesivi","biglie","libri","conchiglie","costruzioni","cartoncini"],places=["biblioteca","classe","palestra","giardino","negozio"];
- function generate(area,L){
+ function generateCore(area,L){
   let a,b,c,n;
   if(area==="calcolo"){
    if(L===0){a=rnd(11,69);b=rnd(2,20);let tens=a-a%10;return pick([
@@ -212,5 +212,171 @@
 
   return num("calcolo","somma","Calcolare",L,"Quanto fa 2 + 2?",4,["Aggiungi due unità."],"Conta sulle dita.","Il risultato è 4.");
  }
- window.MathKidsEngine={generate,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
+
+ function generateExpanded(area,L){
+  let a,b,c,d;
+  if(area==="geometria"){
+   if(L===0){
+    a=rnd(3,6);const labels={3:"triangolo",4:"quadrato",5:"pentagono",6:"esagono"};
+    return pick([
+     mc(area,"lati-figura","Collegare una figura al numero di lati",L,"Una figura ha "+a+" lati. Come si chiama?",labels[a],Object.values(labels).filter(v=>v!==labels[a]),["Conta i segmenti del contorno.","Non confondere lati e vertici."],"Ogni segmento del bordo è un lato.","Una figura con "+a+" lati si chiama "+labels[a]+"."),
+     gap(area,"vertici-figura","Individuare i vertici di una figura",L,"Una figura con "+a+" lati ha ___ vertici.",a,["I vertici sono gli angoli della figura."],"A ogni lato corrisponde un vertice del poligono.","In un poligono semplice il numero di lati e vertici coincide."),
+     mc(area,"oggetti-solidi","Associare oggetti e solidi",L,"Quale oggetto ha la forma più simile a una sfera?","Una palla",["Una scatola","Una lattina","Un dado"],["Pensa a un oggetto senza spigoli."],"Può rotolare in ogni direzione.","La palla ha una forma simile a una sfera."),
+     tf(area,"linea-chiusa","Riconoscere una linea chiusa",L,"Una linea è chiusa quando il suo punto finale coincide con quello iniziale.",true,["Immagina di seguire il percorso con una matita."],"Il tratto torna al punto da cui è partito.","Una linea chiusa si ricongiunge al punto iniziale."),
+     mc(area,"confini","Riconoscere il contorno",L,"Cammini lungo il bordo di un foglio rettangolare. Che cosa stai seguendo?","Il contorno",["La diagonale","Il centro","Una linea aperta"],["Pensa al bordo esterno del foglio."],"Il contorno delimita la figura.","Il contorno è la linea che delimita una figura."),
+     mc(area,"figure-piane","Distinguere figure piane",L,"Quale figura non ha lati rettilinei?","Cerchio",["Triangolo","Rettangolo","Pentagono"],["Osserva se il bordo è curvo o formato da segmenti."],"Il suo contorno è curvo.","Il cerchio non ha lati rettilinei.")
+    ]);
+   }
+   if(L===1){
+    a=rnd(3,8);b=rnd(3,8);
+    return pick([
+     mc(area,"angoli-retti","Riconoscere gli angoli retti",L,"Quale oggetto presenta normalmente quattro angoli retti?","Una finestra rettangolare",["Una palla","Un cono","Una ruota"],["Pensa agli angoli di una cornice."],"Gli angoli della cornice sono come quelli di un rettangolo.","Una finestra rettangolare presenta quattro angoli retti."),
+     num(area,"lati-vertici","Collegare lati e vertici",L,"Un poligono ha "+a+" lati. Quanti vertici possiede?",a,["Ogni coppia di lati consecutivi si incontra in un vertice."],"Conta gli angoli del poligono.","Il numero di vertici coincide con quello dei lati."),
+     tf(area,"quadrilateri","Classificare i quadrilateri",L,"Un quadrilatero è una figura con quattro lati.",true,["Il prefisso quadri richiama il numero quattro."],"Conta i lati della figura.","Un quadrilatero ha quattro lati."),
+     mc(area,"solidi-facce","Riconoscere le facce di un solido",L,"Quale solido ha tutte le facce quadrate?","Cubo",["Cilindro","Sfera","Cono"],["Pensa a un dado."],"Un dado è formato da facce quadrate.","Il cubo ha sei facce quadrate."),
+     mc(area,"classifica-figure","Classificare figure in base ai lati",L,"Quale figura appartiene al gruppo dei triangoli?","Una figura con 3 lati",["Una figura con 4 lati","Una figura con 5 lati","Una figura con 6 lati"],["Il nome triangolo contiene un indizio."],"Tri significa tre.","Un triangolo è un poligono con tre lati."),
+     tf(area,"lati-uguali","Riconoscere proprietà del quadrato",L,"In un quadrato i quattro lati hanno la stessa lunghezza.",true,["Confronta i lati del quadrato."],"Il quadrato ha tutti i lati congruenti.","I quattro lati del quadrato sono uguali.")
+    ]);
+   }
+   if(L===2){
+    a=rnd(2,15);b=rnd(2,12);c=rnd(1,8);
+    return pick([
+     num(area,"lato-mancante","Ricavare un lato dal perimetro",L,"Un rettangolo ha perimetro "+(2*(a+b))+" cm e un lato misura "+a+" cm. Quanto misura l'altro lato?",b,["Dividi il perimetro per due per ottenere la somma dei due lati diversi.","Sottrai il lato conosciuto."],"Metà perimetro meno il lato noto.","La metà del perimetro è "+(a+b)+" cm; "+(a+b)+" − "+a+" = "+b+"."),
+     mc(area,"area-griglia","Confrontare superfici su una griglia",L,"Un rettangolo occupa "+(a*b)+" quadretti. Quale altro rettangolo può avere la stessa area?",(a*b)+" quadretti",[""+(a*b+1)+" quadretti",""+(a*b-1)+" quadretti",""+(a+b)+" quadretti"],["L'area conta i quadretti interni."],"Confronta il numero totale di quadretti.","Due figure possono avere forme diverse ma la stessa area."),
+     tf(area,"perimetro","Distinguere perimetro e superficie",L,"Il perimetro misura la lunghezza del contorno di una figura.",true,["Pensa al bordo di una figura."],"Non misura lo spazio interno.","Il perimetro è la misura del contorno."),
+     num(area,"perimetro-poligono","Calcolare il contorno di un poligono",L,"Un triangolo ha lati di "+a+" cm, "+b+" cm e "+c+" cm. Quanto misura il perimetro?",a+b+c,["Somma la lunghezza di tutti i lati."],"Nessun lato va dimenticato.","Il perimetro è "+a+" + "+b+" + "+c+"."),
+     mc(area,"dimensioni","Confrontare figure con stessa area",L,"Un rettangolo misura "+a+" quadretti per "+b+" quadretti. Quanti quadretti copre?",a*b,[a+b,a*b+2,a*b-1],["Moltiplica righe per colonne."],"Conta i quadretti in una riga e ripeti per ogni riga.","L'area è "+a+" × "+b+" = "+(a*b)+" quadretti.")
+    ]);
+   }
+   a=rnd(2,8);b=rnd(2,8);
+   return pick([
+    mc(area,"solidi-proprieta","Confrontare proprietà dei solidi",L,"Quale solido ha una sola base circolare e un vertice appuntito?","Cono",["Cilindro","Cubo","Sfera"],["Pensa alla forma di un cono gelato."],"Ha una base rotonda e una punta.","Il cono ha una base circolare e un vertice."),
+    num(area,"facce-cubo","Contare le facce di un solido",L,"Quante facce ha un cubo?",6,["Immagina un dado e conta tutte le sue facce."],"Anche quella sotto va contata.","Un cubo ha sei facce."),
+    tf(area,"simmetria-assi","Riconoscere la simmetria",L,"Un asse di simmetria divide una figura in due parti che si sovrappongono perfettamente.",true,["Immagina di piegare la figura lungo l'asse."],"Le due metà devono coincidere.","Le due parti speculari coincidono se piegate lungo l'asse."),
+    mc(area,"orientamento","Ragionare sulla posizione",L,"Se ruoti un quadrato di un quarto di giro, quale figura ottieni?","Ancora un quadrato",["Un triangolo","Un cerchio","Un rettangolo con più lati"],["La rotazione cambia la posizione, non la forma."],"I lati e gli angoli restano gli stessi.","Una rotazione conserva la forma del quadrato."),
+    mc(area,"sviluppo-solido","Collegare una rete a un solido",L,"Una rete formata da sei quadrati uguali può costruire quale solido?","Cubo",["Sfera","Cono","Cilindro"],["Pensa alle sei facce di un dado."],"Ogni quadrato diventa una faccia.","Sei quadrati possono formare le sei facce di un cubo.")
+   ]);
+  }
+  if(area==="misure"){
+   if(L===0){
+    a=rnd(5,30);b=rnd(1,5);
+    return pick([
+     mc(area,"stima-lunghezza","Stimare una lunghezza",L,"Quale misura è più plausibile per la lunghezza di un banco?","120 cm",["12 cm","12 m","120 km"],["Confronta il banco con un righello e con una persona."],"È lungo più di un quaderno, ma meno di una stanza.","Circa 120 centimetri è una misura plausibile."),
+     mc(area,"unita-capacita","Scegliere un'unità di capacità",L,"Con quale unità si misura l'acqua contenuta in una bottiglia?","Litri",["Metri","Chilogrammi","Ore"],["Pensa a quanto liquido può contenere."],"La capacità riguarda i liquidi.","Il litro è un'unità di capacità."),
+     mc(area,"unita-massa","Scegliere un'unità di massa",L,"Con quale unità si può pesare una mela?","Grammi",["Litri","Metri","Minuti"],["Pensa alla bilancia della cucina."],"La massa si misura con grammi o chilogrammi.","I grammi sono adatti alla massa di una mela."),
+     num(area,"settimana","Usare il calendario",L,"Quanti giorni ci sono in "+b+" settimane?",b*7,["Una settimana contiene sette giorni."],"Moltiplica il numero di settimane per 7.",""+b+" settimane corrispondono a "+(b*7)+" giorni."),
+     mc(area,"monete","Comporre una somma di denaro",L,"Quali monete formano esattamente 1 euro?","Due monete da 50 centesimi",["Una moneta da 20 centesimi","Tre monete da 20 centesimi","Una moneta da 10 centesimi"],["Ricorda che 100 centesimi formano un euro."],"50 + 50 = 100 centesimi.","Due monete da 50 centesimi valgono un euro.")
+    ]);
+   }
+   if(L===2){
+    a=rnd(1,4);b=rnd(1,5);c=rnd(10,50);
+    return pick([
+     num(area,"orario-durata","Calcolare un orario di fine",L,"Un film inizia alle 14:00 e dura "+(a*15)+" minuti. A che ora termina? Scrivi HH:MM.",String(14+Math.floor(a*15/60)).padStart(2,"0")+":"+String((a*15)%60).padStart(2,"0"),["Parti dalle 14:00.","Aggiungi i minuti senza superare 60 alla volta."],"Ogni quarto d'ora aggiunge 15 minuti.","Il film termina all'orario iniziale più la durata."),
+     num(area,"conversione-centimetri","Convertire metri in centimetri",L,"Quanti centimetri sono "+a+" m e "+c+" cm?",a*100+c,["Un metro equivale a 100 centimetri.","Aggiungi i centimetri rimasti."],"Trasforma prima i metri.",""+a+" m equivalgono a "+(a*100)+" cm."),
+     num(area,"resto-denaro","Calcolare il resto",L,"Paghi con 10 euro un oggetto che costa "+(b+1)+" euro. Quanto ricevi?",10-(b+1),["Sottrai il prezzo dai 10 euro."],"10 meno il costo.","Il resto è la differenza tra somma pagata e prezzo."),
+     mc(area,"durata","Confrontare durate",L,"Quale durata è più lunga?","90 minuti",["30 minuti","45 minuti","60 minuti"],["Confronta i numeri espressi nella stessa unità."],"Un'ora è 60 minuti.","90 minuti sono più di tutte le altre durate."),
+     tf(area,"equivalenza-tempo","Riconoscere equivalenze di tempo",L,"Due quarti d'ora formano mezz'ora.",true,["Un quarto d'ora dura 15 minuti."],"15 + 15 = 30.","Due quarti d'ora corrispondono a 30 minuti.")
+    ]);
+   }
+   if(L===3){
+    a=rnd(2,6);b=rnd(10,50);c=rnd(2,8);
+    return pick([
+     num(area,"durata-composta","Calcolare una durata composta",L,"Un laboratorio inizia alle 9:00, dura "+a+" ore e altri "+b+" minuti. A che ora termina? Scrivi HH:MM.",String(9+a+Math.floor(b/60)).padStart(2,"0")+":"+String(b%60).padStart(2,"0"),["Aggiungi prima le ore.","Poi aggiungi i minuti."],"Somma separatamente ore e minuti.","L'orario finale si ottiene aggiungendo la durata all'orario iniziale."),
+     num(area,"misure-miste","Comporre misure",L,"Quanti centimetri sono "+a+" metri e "+b+" centimetri?",a*100+b,["Ogni metro contiene 100 centimetri."],"Trasforma i metri e poi somma.",""+a+" m = "+(a*100)+" cm; aggiungi "+b+"."),
+     mc(area,"stima-coerenza","Valutare una misura plausibile",L,"Quale misura è plausibile per la massa di uno zaino pieno?","3 kg",["3 g","30 kg","300 kg"],["Confronta con il peso che puoi sollevare."],"È più pesante di un quaderno, ma non quanto una persona.","Alcuni chilogrammi sono una stima ragionevole."),
+     num(area,"settimane-giorni","Convertire settimane e giorni",L,"Quanti giorni sono "+a+" settimane e "+c+" giorni?",a*7+c,["Trasforma ogni settimana in 7 giorni.","Aggiungi i giorni extra."],"Calcola "+a+" × 7 e poi aggiungi "+c+".","Il totale è "+(a*7)+" + "+c+"."),
+     tf(area,"stima-lunghezza","Valutare una stima",L,"Una strada tra due città può essere lunga 25 centimetri.",false,["Confronta la distanza con quella tra due luoghi."],"I centimetri sono adatti a oggetti piccoli.","Per una strada si usano chilometri, non centimetri.")
+    ]);
+   }
+  }
+  if(area==="logica"){
+   if(L===0){
+    a=rnd(1,9);b=rnd(2,5);
+    return pick([
+     gap(area,"sequenza-crescente","Completare una regolarità",L,"Completa: "+a+", "+(a+b)+", "+(a+2*b)+", ___",a+3*b,["Confronta i salti tra i numeri."],"Aggiungi sempre "+b+".","La regola è aggiungere "+b+" a ogni passaggio."),
+     mc(area,"intruso","Individuare l'intruso",L,"Quale numero non appartiene al gruppo: 2, 4, 6, 9?", "9",["2","4","6"],["Tre numeri sono pari."],"Controlla quali numeri si dividono in due gruppi uguali.","9 è dispari, gli altri sono pari."),
+     tf(area,"deduzione-pari","Usare una proprietà per dedurre",L,"Se un numero termina con 0, è sicuramente pari.",true,["Osserva la cifra delle unità."],"I numeri che terminano con 0 sono divisibili per 2.","L'affermazione è vera."),
+     mc(area,"ordine-posizioni","Ragionare su posizioni",L,"In una fila, Anna è prima di Luca e Luca è prima di Mia. Chi è ultimo tra i tre?","Mia",["Anna","Luca","Non si può sapere"],["Metti in ordine le tre persone."],"Anna viene prima di Luca, che viene prima di Mia.","Mia è dopo gli altri due."),
+     gap(area,"numero-mancante","Trovare un numero mancante",L,"Quale numero manca? 10, 20, ___, 40.",30,["La distanza tra i numeri è costante."],"Conta per decine.","La sequenza cresce di 10.")
+    ]);
+   }
+   if(L===2){
+    a=rnd(2,8);b=rnd(2,8);
+    return pick([
+     mc(area,"vincoli-numero","Trovare un numero che rispetta vincoli",L,"Quale numero è pari, maggiore di "+(a*2)+" e minore di "+(a*2+8)+"?",String(a*2+2),[String(a*2),String(a*2+9),String(a*2+1)],["Verifica una condizione alla volta."],"Deve essere pari e stare tra i due estremi.",""+(a*2+2)+" rispetta tutte le condizioni."),
+     tf(area,"deduzione-logica","Valutare una deduzione",L,"Se tutti i gatti di una stanza sono neri e Micio è un gatto in quella stanza, allora Micio è nero.",true,["Applica la regola al caso specifico."],"Micio appartiene al gruppo descritto.","La conclusione segue dalle premesse."),
+     mc(area,"sequenza-doppia","Riconoscere una sequenza",L,"Completa: 2, 4, 8, 16, ___", "32",["18","24","30"],["Osserva se si aggiunge o si moltiplica."],"Ogni numero è il doppio del precedente.","Il termine successivo è 16 × 2 = 32."),
+     gap(area,"ordine-inverso","Completare un ordine decrescente",L,"Completa: 45, 40, 35, ___",30,["Osserva quanto diminuisce ogni volta."],"Sottrai 5.","La sequenza diminuisce di 5."),
+     mc(area,"combinazioni","Contare combinazioni semplici",L,"Hai 2 magliette e 3 pantaloni. Quanti abbinamenti diversi puoi creare?",6,[5,4,8],["Per ogni maglietta puoi scegliere ciascun pantalone."],"Conta 3 abbinamenti per ogni maglietta.","2 × 3 = 6 abbinamenti.")
+    ]);
+   }
+   a=rnd(3,9);b=rnd(2,6);
+   return pick([
+    mc(area,"sequenza-alternata","Riconoscere una regola alternata",L,"Completa: 2, 5, 3, 6, 4, 7, ___","5",["8","6","9"],["Osserva separatamente le posizioni dispari e pari."],"Una serie aumenta di 1, l'altra anche.","Dopo 2, 3, 4 viene 5."),
+    num(area,"combinazioni","Calcolare combinazioni",L,"Ci sono "+a+" gusti di gelato e "+b+" tipi di cono. Quante scelte diverse puoi fare scegliendo un gusto e un cono?",a*b,["Ogni gusto può essere abbinato a ciascun cono."],"Moltiplica le possibilità delle due scelte.","Il numero di combinazioni è "+a+" × "+b+"."),
+    mc(area,"deduzione-catena","Seguire una catena di indizi",L,"Tutti i quadrati sono rettangoli. Questa figura è un quadrato. Che cosa puoi concludere?","È anche un rettangolo",["Non ha angoli retti","Ha tre lati","È un cerchio"],["Applica la prima informazione alla figura."],"La figura appartiene anche al gruppo dei rettangoli.","Ogni quadrato è un particolare rettangolo."),
+    tf(area,"condizione","Ragionare su una condizione",L,"Se oggi è martedì, tra due giorni sarà giovedì.",true,["Conta due giorni dopo martedì."],"Mercoledì è il primo giorno dopo.","La condizione porta a giovedì.")
+   ]);
+  }
+  if(area==="relazioni"){
+   a=rnd(1,15);b=rnd(2,6);c=rnd(2,9);
+   if(L===0)return pick([
+    gap(area,"regola-addizione","Applicare una regola",L,"La regola è aggiungere "+b+". Completa: "+a+" → ___",a+b,["Aggiungi il numero indicato."],"Calcola "+a+" + "+b+".","Il risultato è "+(a+b)+"."),
+    mc(area,"coppie","Riconoscere una coppia corretta",L,"La regola è raddoppiare. Quale coppia è corretta?","4 → 8",["3 → 8","5 → 8","6 → 10"],["Il secondo numero deve essere il doppio del primo."],"Moltiplica il numero iniziale per 2.","4 raddoppiato dà 8."),
+    gap(area,"tabella-input-output","Completare una corrispondenza",L,"Regola: aggiungi 3. Se entra 5, esce ___",8,["Aggiungi 3 al numero in ingresso."],"5 + 3 = ?","L'uscita è 8."),
+    tf(area,"relazione-costante","Riconoscere una regola costante",L,"Se a ogni stella corrispondono 2 punti, 4 stelle valgono 8 punti.",true,["Aggiungi 2 per ogni stella."],"2 + 2 + 2 + 2 = 8.","La relazione è corretta."),
+    mc(area,"classi","Riconoscere elementi con una proprietà",L,"Quale numero appartiene al gruppo dei multipli di 5?","20",["22","23","27"],["I multipli di 5 terminano con 0 o 5."],"Controlla la cifra delle unità.","20 è divisibile per 5.")
+   ]);
+   if(L===1)return pick([
+    gap(area,"macchina-calcolo","Completare una macchina di calcolo",L,"La macchina moltiplica per "+b+". Se entra "+a+", esce ___",a*b,["Applica la moltiplicazione indicata."],"Calcola "+a+" × "+b+".","L'uscita è "+(a*b)+"."),
+    mc(area,"regola-tabella","Individuare la regola di una tabella",L,"Una tabella associa 2 a 6, 3 a 9 e 4 a 12. Qual è la regola?","Moltiplica per 3",["Aggiungi 3","Moltiplica per 2","Aggiungi 4"],["Verifica la stessa operazione su tutte le coppie."],"2 × 3 = 6; 3 × 3 = 9.","La regola è moltiplicare per 3."),
+    order(area,"ordina-uscite","Ordinare risultati di una regola",L,"Applica la regola × "+b+" ai numeri 1, 2, 3 e 4. Metti le uscite in ordine crescente.",[String(b),String(2*b),String(3*b),String(4*b)],[String(b),String(2*b),String(3*b),String(4*b)],["Calcola ogni prodotto."],"Ordina dal più piccolo al più grande.","Le uscite aumentano con i numeri di ingresso."),
+    tf(area,"relazione-doppia","Riconoscere una relazione",L,"Se una macchina raddoppia e poi aggiunge 1, con ingresso 4 produce 9.",true,["Calcola prima il doppio."],"4 × 2 + 1 = ?","Il risultato è 9.")
+   ]);
+   if(L===2)return pick([
+    gap(area,"regola-inversa","Ricostruire il valore iniziale",L,"Una macchina aggiunge "+b+". In uscita leggi "+(a+b)+". Quale numero era entrato?",a,["Annulla l'operazione eseguendo quella inversa."],"Sottrai "+b+" dal risultato.","L'ingresso era "+a+"."),
+    mc(area,"regola-composta","Individuare una regola composta",L,"La macchina raddoppia e poi aggiunge 3. Cosa esce se entra "+a+"?",a*2+3,[a+3,a*2,a*3],["Segui le operazioni nell'ordine indicato."],"Prima moltiplica per 2, poi aggiungi 3.",""+a+" × 2 + 3 = "+(a*2+3)+"."),
+    tf(area,"invariante","Riconoscere una proprietà che resta",L,"Se aggiungi 2 a un numero pari, ottieni ancora un numero pari.",true,["Prova con un numero pari."],"La somma di due numeri pari è pari.","La proprietà è sempre vera."),
+    mc(area,"vincoli-relazione","Scegliere una coppia che rispetta una regola",L,"Quale coppia segue la regola: il secondo numero è 3 in più del primo?","5 → 8",["5 → 9","6 → 8","7 → 11"],["Calcola la differenza tra uscita e ingresso."],"La differenza deve essere sempre 3.","8 − 5 = 3.")
+   ]);
+   return pick([
+    mc(area,"regola-multipla","Individuare una regola da più esempi",L,"Una macchina trasforma 3 in 7 e 5 in 11. Quale regola usa?","Raddoppia e aggiungi 1",["Aggiungi 4","Moltiplica per 3","Raddoppia e sottrai 1"],["Verifica la regola su entrambi gli esempi."],"3 × 2 + 1 = 7 e 5 × 2 + 1 = 11.","La regola è raddoppiare e aggiungere 1."),
+    num(area,"regola-due-passaggi","Applicare una relazione a due passaggi",L,"Una macchina triplica il numero in ingresso e poi sottrae "+b+". Se entra "+a+", quale numero esce?",a*3-b,["Moltiplica per 3.","Sottrai il valore indicato."],"Esegui le operazioni nell'ordine.","Il risultato è "+(a*3-b)+"."),
+    tf(area,"generalizzazione","Valutare una regola generale",L,"Se a ogni numero aggiungi 0, il numero non cambia.",true,["Prova con un numero qualsiasi."],"Lo zero non aggiunge quantità.","La regola vale per tutti i numeri.")
+   ]);
+  }
+  return null;
+ }
+ function generate(area,L){
+  const rich=["geometria","misure","logica","relazioni"].includes(area) ||
+    (area==="tabelline"&&L===0);
+  if(rich && Math.random()<0.78){const q=generateExpanded(area,L);if(q)return q;}
+  return generateCore(area,L);
+ }
+ function generateSet(count=1000){
+  const areas=["calcolo","tabelline","problemi","geometria","misure","logica","dati","relazioni"];
+  const levels=[0,1,2,3], bank=[],seen=new Set(),familyCount={};
+  const targets=areas.map(area=>({area,remaining:Math.floor(count/areas.length)}));
+  for(let i=0;i<count%areas.length;i++)targets[i].remaining++;
+  let attempts=0,stalled=0;
+  while(bank.length<count && attempts<count*300){
+   attempts++;
+   const candidates=targets.filter(x=>x.remaining>0);
+   if(!candidates.length)break;
+   const target=candidates[Math.floor(Math.random()*candidates.length)];
+   const level=levels[(Math.floor((count-target.remaining)/(Math.ceil(count/areas.length)/4)))%4];
+   const q=generate(target.area,level);
+   const signature=target.area+"|"+level+"|"+q.prompt.toLowerCase().replace(/\s+/g," ").trim();
+   const family=target.area+"|"+level+"|"+q.topic;
+   const cap=18;
+   if(!seen.has(signature)&&(familyCount[family]||0)<cap){
+    seen.add(signature);familyCount[family]=(familyCount[family]||0)+1;
+    q.bankIndex=bank.length+1;q.bankId="MK-"+String(bank.length+1).padStart(4,"0");
+    bank.push(q);target.remaining--;stalled=0;
+   }else stalled++;
+   if(stalled>count*10)break;
+  }
+  return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count};
+ }
+\n window.MathKidsEngine={generate,generateSet,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
