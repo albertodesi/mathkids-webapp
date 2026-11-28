@@ -1,0 +1,73 @@
+# Verifica pedagogica del catalogo MathKids
+
+**Data:** 28 novembre 2026  
+**Destinazione:** esercitazione autonoma, prevalentemente per la classe seconda primaria.  
+**Esito:** revisione progettuale e controllo automatico superati con riserve; non è una certificazione pedagogica né una validazione sperimentale.
+
+## 1. Riferimenti adottati
+
+- [INVALSI – Guida alla lettura Matematica Grado 2, a.s. 2024/25](https://www.invalsi.it/wp-content/uploads/2025/09/Guida_MAT_G02_MS2025.pdf). La prova distribuisce i quesiti tra Numeri, Spazio e figure, Dati e previsioni, Relazioni e funzioni e distingue Conoscere, Risolvere problemi e Argomentare.
+- [INVALSI – esempi di prove Grado 2](https://www.invalsi.it/rilevazioni-nazionali/prove-invalsi-esempi/).
+- [Indicazioni nazionali 2012 – riferimento per le classi intermedie](https://www.gazzettaufficiale.it/eli/id/2013/02/05/13G00034/sg), mantenute in applicazione transitoria alle classi già funzionanti nel 2025/26.
+- [D.M. 9 dicembre 2025, n. 221 – Normattiva](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=26G00021&atto.dataPubblicazioneGazzetta=2026-01-27). Le nuove Indicazioni si applicano dal 2026/27 a partire dalle classi prime; le classi intermedie proseguono con le Indicazioni 2012 fino al completamento del corso.
+
+**Conseguenza didattica:** per un alunno che frequenta la seconda primaria nel 2026/27, il riferimento curricolare principale resta il quadro 2012. Le nuove Indicazioni sono considerate come prospettiva di continuità, non come sostituzione retroattiva.
+
+## 2. Copertura del catalogo
+
+Il motore contiene **104 modelli identificati**, 13 per ciascuna area:
+- Numeri e calcolo
+- Tabelline e divisioni
+- Problemi
+- Geometria
+- Misure e tempo
+- Logica
+- Dati e previsioni
+- Relazioni
+
+Ogni modello espone identificativo stabile, area, argomento, abilità e livelli ammessi. Gli esercizi generati espongono anche l'identificativo del modello e la fascia curricolare.
+
+## 3. Criteri di revisione
+
+Sono stati considerati:
+1. Coerenza tra consegna, abilità dichiarata e risposta attesa.
+2. Chiarezza linguistica e carico di lettura contenuto.
+3. Coerenza numerica e assenza di risultati impossibili.
+4. Distrattori distinti e plausibili, senza duplicati e con una sola risposta corretta.
+5. Suggerimenti che orientano il procedimento senza rivelare immediatamente la risposta.
+6. Progressione: prerequisiti e attività concrete nei livelli iniziali; generalizzazione e trasferimento nei livelli superiori.
+7. Distinzione tra contenuti fondamentali e ampliamenti.
+
+## 4. Risultati dei controlli automatici
+
+Cinque generazioni indipendenti da 1.000 esercizi ciascuna sono state eseguite sul motore:
+- 5/5 banche complete da 1.000 esercizi.
+- 1.000 consegne testuali distinte in ciascuna banca.
+- 104/104 identificativi di modello effettivamente comparsi nel campione aggregato.
+- 8/8 aree rappresentate in ogni banca.
+- Tutti i 32 abbinamenti area/livello rappresentati in ogni banca.
+- Nessuna risposta vuota, undefined o NaN rilevata.
+- Nessun item a scelta multipla con meno di quattro opzioni distinte o senza la risposta corretta.
+
+Questi controlli dimostrano coerenza tecnica su campioni generati, non la correttezza pedagogica di ogni possibile variante.
+
+## 5. Decisioni didattiche e limiti
+
+- Le attività di lettura di dati, classificazione, percorsi, regolarità e problemi sono coerenti con gli ambiti e le dimensioni osservati nelle prove INVALSI di Grado 2.
+- Le attività su area/perimetro, coordinate, regole composte, probabilità più formalizzata, divisione con resto e generalizzazioni sono da proporre come ampliamento o consolidamento avanzato quando coerenti con il percorso effettivamente svolto in classe.
+- La fascia "fondamentale e consolidamento" indica che il modello è disponibile almeno in un livello iniziale/intermedio; non certifica che ogni variante sia adatta a ogni bambino.
+- Alcuni modelli sono generatori parametrizzati: cambiano numeri e contesti ma mantengono la medesima struttura cognitiva. 104 modelli non significano 104 competenze indipendenti né 104.000 esercizi pedagogicamente diversi.
+- Il catalogo non è ancora sottoposto a revisione indipendente da parte di insegnanti, né a test di leggibilità, tempi, difficoltà empirica o analisi degli errori degli alunni.
+- I livelli "Avanzato" ed "Esperto" sono etichette interne di difficoltà, non livelli ministeriali.
+
+## 6. Miglioramenti raccomandati prima di una validazione didattica piena
+
+1. Revisione umana modello per modello, con almeno due docenti di primaria.
+2. Verifica dei distrattori rispetto agli errori tipici (valore posizionale, inversione delle operazioni, confusione tra ripartizione e contenenza).
+3. Aggiunta di rappresentazioni visive manipolabili per geometria, schieramenti, misure e dati.
+4. Calibrazione della difficoltà tramite prove pilota, non solo tramite intervalli numerici.
+5. Registrazione degli esiti per abilità, non soltanto per area e livello, per distinguere errore occasionale da difficoltà persistente.
+
+## 7. Giudizio conclusivo
+
+**Esito: idoneo come prototipo di allenamento autonomo con supervisione adulta; non ancora validato come strumento didattico completo o sostitutivo del lavoro in classe.** Il catalogo è più ampio e tracciabile, ma la qualità finale richiede revisione professionale e osservazione in uso reale.
