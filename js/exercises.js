@@ -8,7 +8,13 @@
     grade:"2 primaria",area,topic,skill,level,type,prompt,data,answer,solutionSteps:steps,hint,explanation,
     sourceReference:"Progettazione originale ispirata agli obiettivi curricolari di matematica della classe seconda; nessun testo di esercizi copiato."
   });
-  const choice=(area,topic,skill,L,prompt,answer,wrong,steps,hint,explanation)=>base(area,topic,skill,L,"multiple-choice",prompt,{options:[...new Set([String(answer),...wrong.map(String)])].slice(0,4).sort(()=>Math.random()-.5)},String(answer),steps,hint,explanation);
+  const choice=(area,topic,skill,L,prompt,answer,wrong,steps,hint,explanation)=>{
+    const correct=String(answer),options=[...new Set([correct,...wrong.map(String)])];
+    if(options.length<4&&Number.isFinite(Number(correct))&&correct.trim()!==""){
+      for(const delta of [1,-1,2,-2,5,-5]){const candidate=String(Number(correct)+delta);if(!options.includes(candidate))options.push(candidate);if(options.length===4)break;}
+    }
+    return base(area,topic,skill,L,"multiple-choice",prompt,{options:options.slice(0,4).sort(()=>Math.random()-.5)},correct,steps,hint,explanation);
+  };
   const numeric=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"numeric-input",prompt,{},String(answer),steps,hint,explanation);
   const gap=(area,topic,skill,L,prompt,answer,steps,hint,explanation)=>base(area,topic,skill,L,"fill-gap",prompt,{},String(answer),steps,hint,explanation);
   const order=(area,topic,skill,L,prompt,items,answer,steps,hint,explanation)=>base(area,topic,skill,L,"ordering",prompt,{items},answer.join("|"),steps,hint,explanation);
@@ -88,13 +94,31 @@
         numeric(area,"durate","Calcolare durate",L,"Quanti minuti sono "+a+" quarti d'ora?",a*15,["Un quarto d'ora dura 15 minuti.","Moltiplica 15 per il numero di quarti."],"Un quarto d'ora è un quarto di 60 minuti.","Ogni quarto d'ora dura 15 minuti."),
         problem(area,"denaro","Risolvere un problema con euro",L,"Un quaderno costa 2 €. Quanto costano 4 quaderni e una penna da 3 €?",11,["Calcola il costo dei quattro quaderni.","Aggiungi il costo della penna."],"Prima moltiplica il prezzo del quaderno per 4.","4 × 2 € = 8 €, poi 8 € + 3 € = 11 €.")
       ])}
-      a=rnd(2,5);return truth(area,"stime","Valutare una misura plausibile",L,"Una matita è lunga circa 15 metri.",false,["Confronta la lunghezza con un oggetto che conosci."],"Una matita sta in una mano: 15 metri sarebbero enormi.","La frase è falsa: una matita misura circa 15 centimetri, non metri.");
+      return pick([
+        truth(area,"stime","Valutare una misura plausibile",L,"Una matita è lunga circa 15 metri.",false,["Confronta la lunghezza con un oggetto che conosci."],"Una matita sta in una mano: 15 metri sarebbero enormi.","La frase è falsa: una matita misura circa 15 centimetri, non metri."),
+        truth(area,"stime","Valutare una misura plausibile",L,"Una porta è alta circa 2 metri.",true,["Confronta l'altezza con quella di una persona adulta."],"Una porta è poco più alta di una persona.","Due metri sono una stima ragionevole per l'altezza di una porta."),
+        choice(area,"stime","Stimare una lunghezza",L,"Quale misura è più plausibile per la lunghezza di un quaderno?", "30 cm",["30 m","3 cm","3 km"],["Confronta il quaderno con il palmo della tua mano."],"Un quaderno è più lungo di pochi centimetri, ma molto più corto di un metro.","Una lunghezza intorno ai 30 centimetri è plausibile per un quaderno."),
+        choice(area,"stime","Scegliere l'unità di misura",L,"Con quale unità misureresti la distanza tra due città?", "chilometri",["centimetri","millimetri","metri"],["Pensa a una distanza che richiede un viaggio in auto."],"Serve un'unità adatta a distanze lunghe.","Per la distanza tra città si usano normalmente i chilometri.")
+      ]);
     }
     if(area==="logica"){
-      if(L===0){a=rnd(2,8);return gap(area,"sequenze","Individuare una regola",L,"Completa la sequenza: 2, 4, 6, 8, ___",10,["La sequenza aumenta sempre di 2."],"Aggiungi 2 al numero precedente.","La regola è +2.")}
-      if(L===1)return order(area,"ordinamento","Ordinare numeri",L,"Metti i numeri in ordine crescente.",["18","7","25","12"],["7","12","18","25"],["Parti dal numero con meno decine."],"Crescente significa dal più piccolo al più grande.","L'ordine crescente parte dal valore minore.")
-      if(L===2){a=rnd(3,8);return truth(area,"deduzione","Valutare un'affermazione logica",L,"Il numero "+(a*2)+" è pari e maggiore di "+(a*2-1)+".",true,["Un numero pari è divisibile in due gruppi uguali."],"Controlla entrambe le informazioni.","Entrambe le condizioni sono vere.")}
-      return numeric(area,"pattern","Generalizzare una regola",L,"Completa la sequenza: 1, 4, 9, 16, ___",25,["Sono quadrati: 1×1, 2×2, 3×3, 4×4.","Il successivo è 5×5."],"Osserva 1, 4, 9 e 16 come prodotti di un numero per sé stesso.","Il numero successivo è 25, cioè 5×5.");
+      if(L===0){a=rnd(1,9);b=rnd(2,5);return pick([
+        gap(area,"sequenze","Individuare una regola",L,"Completa la sequenza: "+a+", "+(a+b)+", "+(a+2*b)+", "+(a+3*b)+", ___",a+4*b,["Confronta ogni numero con quello che lo precede."],"Di quanto aumenta ogni volta?","La sequenza cresce sempre di "+b+"."),
+        choice(area,"sequenze","Riconoscere una regola numerica",L,"Quale numero continua la sequenza "+a+", "+(a+b)+", "+(a+2*b)+", "+(a+3*b)+"?",a+4*b,[a+3*b+1,a+4*b+2,a+5*b],["Individua la differenza tra due numeri vicini."],"La distanza tra un numero e il successivo resta uguale.","Ogni passaggio aggiunge "+b+".")
+      ])}
+      if(L===1){const values=[rnd(2,12),rnd(13,24),rnd(25,36),rnd(37,48)].map(String);const sorted=[...values].sort((x,y)=>Number(x)-Number(y));return pick([
+        order(area,"ordinamento","Ordinare numeri",L,"Metti questi numeri in ordine crescente: "+values.join(", ")+".",values,sorted,["Crescente significa dal più piccolo al più grande."],"Cerca prima il numero con il valore minore.","L'ordine crescente parte dal valore minore."),
+        order(area,"ordinamento","Ordinare numeri",L,"Riordina i numeri dal maggiore al minore.",values,[...sorted].reverse(),["Inizia dal numero più grande."],"Decrescente significa dal più grande al più piccolo.","L'ordine decrescente parte dal valore maggiore.")
+      ])}
+      if(L===2){a=rnd(3,8);b=rnd(2,5);return pick([
+        truth(area,"deduzione","Valutare un'affermazione logica",L,"Il numero "+(a*2)+" è pari e maggiore di "+(a*2-1)+".",true,["Un numero pari è divisibile in due gruppi uguali."],"Controlla entrambe le informazioni.","Entrambe le condizioni sono vere."),
+        truth(area,"deduzione","Individuare una contraddizione",L,"Il numero "+(a*2+1)+" è pari.",false,["Un numero pari si può dividere in due gruppi uguali senza resto."],"Osserva la cifra delle unità.","Un numero che termina con 1, 3, 5, 7 o 9 è dispari."),
+        choice(area,"deduzione","Applicare più indizi",L,"Penso a un numero maggiore di "+a+" e minore di "+(a+4)+". Quale potrebbe essere?",a+2,[a,a+4,a+5],["Il numero deve stare strettamente tra i due estremi."],"Escludi i due estremi: non sono né maggiori né minori nel modo richiesto.",""+(a+2)+" è compreso tra "+a+" e "+(a+4)+".")
+      ])}
+      n=rnd(4,8);return pick([
+        numeric(area,"pattern","Generalizzare una regola",L,"Completa la sequenza dei quadrati: 1, 4, 9, 16, "+(n*n)+", ___",(n+1)*(n+1),["Sono quadrati: 1×1, 2×2, 3×3 e così via.","Il numero successivo è "+(n+1)+"×"+(n+1)+"."],"Ogni termine è un numero moltiplicato per sé stesso.","Il termine successivo è "+((n+1)*(n+1))+"."),
+        choice(area,"pattern","Riconoscere una regola",L,"Quale numero completa la sequenza: 3, 6, 12, 24, ___?",48,[36,30,42],["Ogni numero è il doppio del precedente."],"La regola non aggiunge sempre la stessa quantità: moltiplica per 2.","Il numero successivo è 24 × 2 = 48.")
+      ]);
     }
     return numeric("calcolo","somma","Calcolare",L,"Quanto fa 2 + 2?",4,["Aggiungi due unità."],"Conta sulle dita.","Il risultato è 4.");
   }
