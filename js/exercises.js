@@ -115,8 +115,8 @@
         truth(area,"deduzione","Individuare una contraddizione",L,"Il numero "+(a*2+1)+" è pari.",false,["Un numero pari si può dividere in due gruppi uguali senza resto."],"Osserva la cifra delle unità.","Un numero che termina con 1, 3, 5, 7 o 9 è dispari."),
         choice(area,"deduzione","Applicare più indizi",L,"Penso a un numero maggiore di "+a+" e minore di "+(a+4)+". Quale potrebbe essere?",a+2,[a,a+4,a+5],["Il numero deve stare strettamente tra i due estremi."],"Escludi i due estremi: non sono né maggiori né minori nel modo richiesto.",""+(a+2)+" è compreso tra "+a+" e "+(a+4)+".")
       ])}
-      n=rnd(4,8);return pick([
-        numeric(area,"pattern","Generalizzare una regola",L,"Completa la sequenza dei quadrati: 1, 4, 9, 16, "+(n*n)+", ___",(n+1)*(n+1),["Sono quadrati: 1×1, 2×2, 3×3 e così via.","Il numero successivo è "+(n+1)+"×"+(n+1)+"."],"Ogni termine è un numero moltiplicato per sé stesso.","Il termine successivo è "+((n+1)*(n+1))+"."),
+      n=rnd(2,6);return pick([
+        numeric(area,"pattern","Generalizzare una regola",L,"Completa la sequenza dei quadrati: "+(n*n)+", "+((n+1)*(n+1))+", "+((n+2)*(n+2))+", "+((n+3)*(n+3))+", ___",(n+4)*(n+4),["Ogni termine è un numero moltiplicato per sé stesso.","Il numero successivo è "+(n+4)+"×"+(n+4)+"."],"Individua i numeri che, moltiplicati per sé stessi, danno i termini della sequenza.","Il termine successivo è "+((n+4)*(n+4))+"."),
         choice(area,"pattern","Riconoscere una regola",L,"Quale numero completa la sequenza: 3, 6, 12, 24, ___?",48,[36,30,42],["Ogni numero è il doppio del precedente."],"La regola non aggiunge sempre la stessa quantità: moltiplica per 2.","Il numero successivo è 24 × 2 = 48.")
       ]);
     }
