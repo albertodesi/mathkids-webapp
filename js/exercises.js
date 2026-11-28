@@ -156,9 +156,11 @@
    }
    if(L===1){
     const c1=rnd(2,8),c2=rnd(2,8),c3=rnd(2,8),c4=rnd(2,8),vals=[c1,c2,c3,c4],total=vals.reduce((s,v)=>s+v,0);
+    const pair=rnd(2,7),other1=pair===2?4:2,other2=pair===3?5:3;
+    const equalVals=[pair,other1,pair,other2];
     return pick([
-     prob(area,"grafico-a-tacche","Interpretare dati rappresentati",L,"Nel grafico delle attività preferite, ogni ★ vale un bambino: lettura "+ "★".repeat(c1)+", sport "+"★".repeat(c2)+", disegno "+"★".repeat(c3)+", musica "+"★".repeat(c4)+". Quanti bambini hanno scelto sport o disegno?",c2+c3,["Conta le stelle dello sport.","Aggiungi quelle del disegno."],"Considera insieme le due categorie richieste.","Sport e disegno rappresentano "+c2+" + "+c3+" bambini."),
-     mc(area,"confronto-dati","Confrontare frequenze",L,"Risultati di un sondaggio: lettura "+c1+", sport "+c2+", disegno "+c3+", musica "+c4+". Quali due attività hanno lo stesso numero di preferenze?",(vals.findIndex((v,i)=>vals.indexOf(v)!==i)>=0?categories[vals.findIndex((v,i)=>vals.indexOf(v)!==i)]+" e "+categories[vals.lastIndexOf(vals[vals.findIndex((v,i)=>vals.indexOf(v)!==i)])]:"Nessuna coppia"),["lettura e sport","sport e musica","disegno e lettura"],["Cerca due valori uguali.","Non basarti sul nome delle categorie."],"Confronta i numeri, non le parole.","Due categorie con la stessa frequenza hanno lo stesso valore."),
+     prob(area,"grafico-a-tacche","Interpretare dati rappresentati",L,"Nel grafico delle attività preferite, ogni ★ vale un bambino: lettura "+"★".repeat(c1)+", sport "+"★".repeat(c2)+", disegno "+"★".repeat(c3)+", musica "+"★".repeat(c4)+". Quanti bambini hanno scelto sport o disegno?",c2+c3,["Conta le stelle dello sport.","Aggiungi quelle del disegno."],"Considera insieme le due categorie richieste.","Sport e disegno rappresentano "+c2+" + "+c3+" bambini."),
+     mc(area,"confronto-dati","Confrontare frequenze",L,"Risultati di un sondaggio: lettura "+equalVals[0]+", sport "+equalVals[1]+", disegno "+equalVals[2]+", musica "+equalVals[3]+". Quali due attività hanno lo stesso numero di preferenze?","lettura e disegno",["sport e musica","lettura e sport","disegno e musica"],["Cerca due valori uguali.","Non basarti sul nome delle categorie."],"Confronta i numeri, non le parole.","Lettura e disegno hanno entrambi "+pair+" preferenze."),
      num(area,"totale-dati","Calcolare il totale da una tabella",L,"Quattro squadre hanno raccolto "+vals.join(", ")+" punti. Quanti punti hanno raccolto in tutto?",total,["Somma i punti delle quattro squadre."],"Aggiungi i quattro punteggi.","Il totale è la somma dei valori.")
     ]);
    }
@@ -166,7 +168,7 @@
     const days=["lunedì","martedì","mercoledì","giovedì","venerdì"],vals=days.map(()=>rnd(3,12)),sum=vals.reduce((s,v)=>s+v,0),hi=Math.max(...vals),lo=Math.min(...vals),ih=vals.indexOf(hi),il=vals.indexOf(lo);
     return pick([
      prob(area,"confronto-giorni","Ricavare informazioni da dati",L,"La biblioteca ha registrato questi prestiti: "+days.map((d,i)=>d+" "+vals[i]).join("; ")+". Quanti libri in più sono stati prestati "+days[ih]+" rispetto a "+days[il]+"?",hi-lo,["Individua il valore maggiore e quello minore.","Calcola la differenza."],"Confronta il giorno con più prestiti e quello con meno.","La differenza è "+hi+" − "+lo+" = "+(hi-lo)+"."),
-     mc(area,"evento-probabile","Confrontare eventi casuali",L,"In una scatola ci sono "+rnd(4,7)+" palline rosse, "+rnd(1,3)+" blu e "+rnd(1,3)+" verdi. Quale informazione permette di stabilire il colore più probabile?", "Contare quante palline ci sono per colore",["Sapere il peso delle palline","Conoscere il nome della scatola","Sapere chi ha preparato la scatola"],["La probabilità dipende da quanti casi favorevoli ci sono rispetto al totale."],"Servono le quantità dei diversi colori.","Per confrontare le possibilità bisogna conoscere quante palline ci sono per ogni colore."),
+     mc(area,"evento-probabile","Confrontare eventi casuali",L,(()=>{const r=rnd(4,7),b=rnd(1,3),v=rnd(1,3);return "In una scatola ci sono "+r+" palline rosse, "+b+" blu e "+v+" verdi. Quale colore è più probabile estrarre?"})(),"rosso",["blu","verde","Hanno tutte la stessa probabilità"],["Confronta il numero di palline di ogni colore."],"Cerca il colore presente in quantità maggiore.","Ci sono più palline rosse, quindi è più probabile estrarne una rossa."),
      num(area,"media-non-formale","Confrontare e sommare dati",L,"In cinque giorni sono stati letti "+vals.join(", ")+" libri. Quanti libri sono stati letti complessivamente?",sum,["Somma i dati di tutti i giorni."],"Non calcolare la media: cerca il totale.","La domanda chiede il totale, quindi somma tutte le quantità.")
     ]);
    }
@@ -203,7 +205,7 @@
    }
    const n=rnd(3,8),m=rnd(2,5);
    return pick([
-    prob(area,"relazione-a-due-passaggi","Applicare una regola in più passaggi",L,"Una macchina triplica un numero e poi sottrae 2. Che risultato produce se entra "+n+"?",n*3-2,["Moltiplica "+n+" per 3.","Sottrai 2 dal risultato."],"Applica le operazioni nell'ordine indicato.","Prima "+n+" × 3 = "+(n*3),", poi "+(n*3)+" − 2 = "+(n*3-2)+"."),
+    prob(area,"relazione-a-due-passaggi","Applicare una regola in più passaggi",L,"Una macchina triplica un numero e poi sottrae 2. Che risultato produce se entra "+n+"?",n*3-2,["Moltiplica "+n+" per 3.","Sottrai 2 dal risultato."],"Applica le operazioni nell'ordine indicato.","Prima "+n+" × 3 = "+(n*3)+", poi sottrai 2."),
     mc(area,"condizioni-multiple","Selezionare un numero che rispetta più vincoli",L,"Quale numero è maggiore di "+n+"; è pari; ed è minore di "+(n+8)+"?",String((n%2===0?n+2:n+1)),[String(n),String(n+8),String(n+9)],["Controlla tutte e tre le condizioni.","Non basta rispettarne soltanto una."],"Deve essere compreso nell'intervallo e pari.","Il numero corretto soddisfa contemporaneamente tutti i vincoli.")
    ]);
   }
