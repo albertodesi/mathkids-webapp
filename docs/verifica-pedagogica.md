@@ -71,3 +71,16 @@ Questi controlli dimostrano coerenza tecnica su campioni generati, non la corret
 ## 7. Giudizio conclusivo
 
 **Esito: idoneo come prototipo di allenamento autonomo con supervisione adulta; non ancora validato come strumento didattico completo o sostitutivo del lavoro in classe.** Il catalogo è più ampio e tracciabile, ma la qualità finale richiede revisione professionale e osservazione in uso reale.
+
+
+## 8. Rappresentazioni visive introdotte
+
+È stata aggiunta una prima serie di rappresentazioni generate insieme al quesito:
+- schieramenti a righe e colonne per moltiplicazione e divisione;
+- percorsi su griglia con spostamenti orizzontali e verticali;
+- grafici a barre per confronti e lettura di frequenze;
+- righelli graduati per introdurre il confronto di lunghezze;
+- poligoni per riconoscimento e conteggio di elementi;
+- quadranti di orologio per attività che espongono un orario.
+
+Le rappresentazioni sono di supporto alla consegna e non sostituiscono ancora manipolazione libera o strumenti di disegno. In particolare, alcuni grafici sono schemi illustrativi generati dai dati presenti nel testo: la loro adeguatezza va verificata modello per modello.
