@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed"><meta name="description" content="MathKids: allenamento di matematica per la scuola primaria.">
+<link rel="manifest" href="manifest.json">
+<title>MathKids — Allena la mente</title>
+<style>
+:root{--bg:#f5f3ed;--paper:#fff;--ink:#20231f;--muted:#73776f;--line:#e7e5dc;--orange:#ff7548;--blue:#dcecff;--green:#dff2df;--yellow:#fff0c8;--shadow:0 12px 35px #2830200d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0} .wrap{max-width:1040px;margin:auto;padding:24px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--orange)}.pill{background:#ebe9e0;border-radius:99px;padding:8px 13px;font-size:13px;color:var(--muted)}h1{font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-2px;margin:8px 0 12px}h2{font-size:23px;letter-spacing:-.7px;margin:0 0 15px}h3{font-size:18px;margin:0 0 7px}.muted{color:var(--muted)}.hero{display:flex;gap:22px;align-items:center;justify-content:space-between;margin-bottom:28px}.hero p{margin:0;color:var(--muted);max-width:520px}.hero-art{font-size:64px;transform:rotate(-7deg);background:var(--yellow);width:112px;height:112px;border-radius:30px;display:grid;place-items:center;flex:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 30px}.stat,.panel,.tile{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.stat strong{font-size:26px;display:block}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{text-align:left;min-height:148px;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-3px);border-color:var(--orange)}.tile .emoji{font-size:29px;display:block;margin-bottom:12px}.tile p{margin:0;color:var(--muted);font-size:13px}.tile b{font-size:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.choice{background:white;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:13px}.choice.active{background:var(--ink);color:white;border-color:var(--ink)}.hidden{display:none!important}.screen{max-width:760px;margin:0 auto}.back{background:transparent;color:var(--muted);padding:8px 0;margin-bottom:14px}.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.progress{height:8px;background:#e8e6dd;border-radius:99px;overflow:hidden;margin-bottom:24px}.progress i{height:100%;display:block;background:var(--orange);width:0;transition:width .2s}.question{font-size:clamp(25px,5vw,38px);font-weight:850;letter-spacing:-1px;line-height:1.2;margin:18px 0 25px}.answer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.answer{background:white;border:2px solid var(--line);border-radius:16px;padding:17px;font-weight:750;font-size:20px;min-height:68px}.answer:hover{border-color:var(--orange)}.answer.correct{background:var(--green);border-color:#76b879}.answer.wrong{background:#ffe4dc;border-color:#ef987e}.answer:disabled{cursor:default}.feedback{padding:15px 17px;border-radius:15px;margin-top:17px;background:var(--blue)}.feedback.good{background:var(--green)}.feedback p{margin:5px 0 0}.primary{background:var(--orange);color:#231d19;border-radius:14px;padding:13px 19px;font-weight:850}.primary:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}.result{text-align:center;padding:32px 18px}.result .big{font-size:65px}.result h2{font-size:30px}.levelnote{font-size:12px;color:var(--muted);margin-top:8px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:42px}@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}.stats{gap:8px}.stat{padding:13px}.hero-art{width:82px;height:82px;font-size:46px}.wrap{padding:18px 15px 45px}}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tile{padding:13px;min-height:138px}.answer{font-size:18px;padding:13px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">math<span>kids</span> ✳</div><div class="pill" id="dateLabel">Un passo alla volta</div></header>
+<section id="home">
+<div class="hero"><div><div class="pill">PICCOLI PASSI, GRANDI IDEE</div><h1>La matematica<br>è una bella sfida.</h1><p>Allenati, prova strategie diverse e scopri quanto sai fare. Scegli un argomento e parti!</p></div><div class="hero-art">🧠</div></div>
+<div class="stats"><div class="stat"><strong id="totalDone">0</strong><span>ESERCIZI COMPLETATI</span></div><div class="stat"><strong id="accuracy">—</strong><span>RISPOSTE CORRETTE</span></div><div class="stat"><strong id="activeDays">0</strong><span>GIORNI DI ALLENAMENTO</span></div></div>
+<div class="section-head"><div><h2>Scegli un allenamento</h2><div class="small">Sei aree, quattro livelli di difficoltà.</div></div></div>
+<div class="toolbar" id="levels">
+<button class="choice active" data-level="0">Facile</button><button class="choice" data-level="1">Intermedio</button><button class="choice" data-level="2">Avanzato</button><button class="choice" data-level="3">Esperto</button>
+</div>
+<div class="grid" id="areas">
+<button class="tile" data-area="calcolo"><span class="emoji">🔢</span><b>Numeri e calcolo</b><p>Operazioni, confronti e numeri</p></button>
+<button class="tile" data-area="tabelline"><span class="emoji">✖️</span><b>Tabelline e divisioni</b><p>Moltiplica, dividi e ragiona</p></button>
+<button class="tile" data-area="problemi"><span class="emoji">🧩</span><b>Problemi</b><p>Leggi, scegli e risolvi</p></button>
+<button class="tile" data-area="geometria"><span class="emoji">📐</span><b>Geometria</b><p>Figure, lati e forme</p></button>
+<button class="tile" data-area="misure"><span class="emoji">⏰</span><b>Misure e tempo</b><p>Lunghezze, euro e orologio</p></button>
+<button class="tile" data-area="logica"><span class="emoji">💡</span><b>Logica</b><p>Sequenze e pensiero laterale</p></button>
+</div>
+<div class="panel" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px"><div><h3>🌟 Sfida quotidiana</h3><div class="small">10 esercizi misti. Quanto riesci a fare?</div></div><button class="primary" id="dailyBtn">Inizia</button></div>
+</section>
+<section id="quiz" class="screen hidden">
+<button class="back" id="backBtn">← Torna agli argomenti</button>
+<div class="quiz-head"><div><div class="small" id="quizArea">ALLENAMENTO</div><b id="quizLevel">Livello facile</b></div><div class="pill" id="counter">1 / 10</div></div>
+<div class="progress"><i id="progressBar"></i></div>
+<div class="small" id="questionTag">ESERCIZIO 1</div><div class="question" id="question"></div>
+<div id="answers" class="answer-grid"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions"><span class="small" id="scoreLive">Punteggio: 0</span><button class="primary" id="nextBtn" disabled>Avanti →</button></div>
+</section>
+<section id="results" class="screen hidden"><div class="panel result"><div class="big" id="resultEmoji">🏆</div><div class="pill">ALLENAMENTO COMPLETATO</div><h2 id="resultTitle">Ottimo lavoro!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="resultScore">0/10</strong><span>RISPOSTE CORRETTE</span></div><div class="stat"><strong id="resultPercent">0%</strong><span>PRECISIONE</span></div><div class="stat"><strong id="resultLevel">Facile</strong><span>LIVELLO</span></div></div><button class="primary" id="againBtn">Un altro allenamento</button> <button class="choice" id="homeBtn">Torna alla home</button></div></section>
+<footer>MathKids · Allenamento di matematica · I progressi restano su questo dispositivo</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const levelNames=['Facile','Intermedio','Avanzato','Esperto'];
+let level=0, questions=[], index=0, score=0, selectedArea='calcolo', isDaily=false, answered=false;
+const storeKey='mathkids-progress-v1';
+function readStats(){try{return JSON.parse(localStorage.getItem(storeKey))||{done:0,correct:0,days:[]}}catch{return{done:0,correct:0,days:[]}}}
+function saveStats(n){const s=readStats();s.done+=n;s.correct+=score;const d=new Date().toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);localStorage.setItem(storeKey,JSON.stringify(s));renderStats()}
+function renderStats(){const s=readStats();$('#totalDone').textContent=s.done;$('#accuracy').textContent=s.done?Math.round(s.correct/s.done*100)+'%':'—';$('#activeDays').textContent=s.days.length}
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)];
+function q(text,correct,wrong,explain){let opts=[...new Set([String(correct),...wrong.map(String)])];while(opts.length<4){let n=String(Number(correct)+rnd(1,9));if(!opts.includes(n))opts.push(n)}opts=opts.slice(0,4).sort(()=>Math.random()-.5);return{text,opts,correct:String(correct),explain}}
+function gen(area,L){
+let a,b,n,ans;
+if(area==='calcolo'){
+ if(L===0){a=rnd(1,50);b=rnd(1,30);return pick([q('Quanto fa '+a+' + '+b+'?',a+b,[a+b+2,Math.abs(a-b),a+b-3],'Puoi partire dal numero più grande e aggiungere le unità.'),q('Quanto fa '+Math.max(a,b)+' − '+Math.min(a,b)+'?',Math.abs(a-b),[a+b,Math.abs(a-b)+2,Math.max(a,b)],'Nella sottrazione puoi contare all’indietro.')])}
+ if(L===1){a=rnd(20,99);b=rnd(10,80);return pick([q(a+' + '+b+' = ?',a+b,[a+b+10,a+b-10,a*b],'Somma prima le unità e poi le decine.'),q(Math.max(a,b)+' − '+Math.min(a,b)+' = ?',Math.abs(a-b),[Math.abs(a-b)+10,a+b,Math.abs(a-b)-1],'Controlla la sottrazione con l’addizione.')])}
+ if(L===2){a=rnd(100,499);b=rnd(100,399);return q(a+' + '+b+' = ?',a+b,[a+b+100,a+b-100,a+b+10],'Fai attenzione ai riporti tra unità, decine e centinaia.')}
+ a=rnd(120,699);b=rnd(20,Math.min(299,a));return pick([q(a+' − '+b+' = ?',a-b,[a-b+100,a-b-10,a+b],'Scomponi le centinaia, le decine e le unità.'),q('Quale numero completa: '+a+' + □ = '+(a+b)+'?',b,[b+10,b-10,a+b],'La casella è la differenza tra il totale e il numero conosciuto.')]);
+}
+if(area==='tabelline'){
+ const max=L===0?5:L===1?10:12; a=rnd(2,max);b=rnd(2,max);
+ if(L<3)return pick([q(a+' × '+b+' = ?',a*b,[a*b+a,a*b-b,a+b],'La moltiplicazione è un’addizione ripetuta.'),q((a*b)+' : '+a+' = ?',b,[b+1,a,a*b],'Pensa: quale numero moltiplicato per '+a+' dà '+(a*b)+'?')]);
+ a=rnd(12,20);b=rnd(2,9);return pick([q(a+' × '+b+' = ?',a*b,[a*b+ b,a*b- a,a+b],'Scomponi il numero: per esempio 12 × 4 = 10 × 4 + 2 × 4.'),q((a*b)+' : '+b+' = ?',a,[a+2,b,a*b],'La divisione è l’operazione inversa della moltiplicazione.')]);
+}
+if(area==='problemi'){
+ const names=['Luca','Marta','Sara','Tommaso','Nina'];
+ if(L===0){a=rnd(12,35);b=rnd(5,20);return q(pick(names)+' ha '+a+' figurine e ne riceve altre '+b+'. Quante ne ha ora?',a+b,[a-b,a+b+5,b],'Quando la quantità aumenta, puoi usare l’addizione.')}
+ if(L===1){a=rnd(35,80);b=rnd(10,30);return q('In biblioteca ci sono '+a+' libri. '+b+' sono in prestito. Quanti restano?',a-b,[a+b,b,a-b+10],'I libri in prestito vanno tolti dal totale.')}
+ if(L===2){a=rnd(3,8);b=rnd(4,9);return q('Ci sono '+a+' scatole con '+b+' matite ciascuna. Quante matite in tutto?',a*b,[a+b,a*b+a,a*b-b],'Gruppi uguali: puoi moltiplicare il numero di gruppi per gli oggetti in ogni gruppo.')}
+ a=rnd(4,8);b=rnd(3,8);n=a*b;return q('Si distribuiscono '+n+' biscotti in parti uguali tra '+a+' bambini. Quanti biscotti riceve ciascuno?',b,[b+1,a,n],'Una distribuzione in parti uguali si risolve con una divisione: '+n+' : '+a+'.');
+}
+if(area==='geometria'){
+ const data=L===0?[['triangolo',3,3],['quadrato',4,4],['rettangolo',4,4]]:L===1?[['pentagono',5,5],['esagono',6,6],['triangolo',3,3]]:[['esagono',6,6],['pentagono',5,5],['ottagono',8,8]];
+ let item=pick(data);if(L===3)return pick([q('Quanti lati ha un esagono?',6,[5,7,8],'Esagono: il prefisso esa- indica sei.'),q('Un quadrato ha lati tutti…', 'uguali',['diversi','curvi','tre'],'Il quadrato ha quattro lati della stessa lunghezza e quattro angoli retti.'),q('Quanti vertici ha un pentagono?',5,[4,6,7],'I vertici sono i punti in cui si incontrano due lati.')]);
+ return pick([q('Quanti lati ha un '+item[0]+'?',item[1],[item[1]+1,item[1]-1,4],'Conta i segmenti che formano il contorno.'),q('Quanti vertici ha un '+item[0]+'?',item[2],[item[2]+1,item[2]-1,3],'I vertici sono gli “spigoli” della figura.')]);
+}
+if(area==='misure'){
+ if(L===0){a=rnd(2,9);return pick([q('Quanti centimetri ci sono in '+a+' metri?',a*100,[a*10,a*1000,a+100],'Un metro corrisponde a 100 centimetri.'),q('Quanti minuti ci sono in un’ora?',60,[30,100,avi=90],'Un’ora è formata da 60 minuti.')])}
+ if(L===1){a=rnd(2,8);return pick([q('Quanti centimetri sono '+a+' metri e 25 cm?',a*100+25,[a*10+25,a*100+5,a*100+50],'Ogni metro contiene 100 centimetri.'),q('Sono le 14:00. Che ora sarà tra 3 ore?',17,[16,18,15],'Aggiungi tre ore mantenendo i minuti.')])}
+ if(L===2){a=rnd(2,9);return pick([q('Quanti minuti sono '+a+' quarti d’ora?',a*15,[a*10,a*5,a*20],'Un quarto d’ora dura 15 minuti.'),q('Un quaderno costa 2 €. Quanto costano 4 quaderni?',8,[6,10,12],'Puoi sommare 2 euro quattro volte.')])}
+ a=rnd(2,6);return pick([q('Quanti minuti sono '+a+' ore e 20 minuti?',a*60+20,[a*60+10,a*100+20,a*60-20],'Trasforma prima le ore in minuti: ogni ora vale 60 minuti.'),q('Hai 10 €. Spendendo 3,70 €, quanto resta?',6.3,[7.3,6.7,5.3],'Calcola 10,00 − 3,70. Le cifre decimali indicano gli euro e i centesimi.')]);
+}
+if(area==='logica'){
+ if(L===0){a=rnd(2,8);return q('Completa la sequenza: 2, 4, 6, 8, …',10,[9,11,12],'La sequenza aumenta sempre di 2.')}
+ if(L===1){a=rnd(3,8);return q('Completa: 5, 10, 15, 20, …',25,[22,24,30],'Ogni volta aggiungi 5.')}
+ if(L===2)return pick([q('Quale numero manca? 3, 6, 12, 24, …',48,[36,30,42],'Ogni numero è il doppio del precedente.'),q('Trova il numero: è pari, maggiore di 20 e minore di 30, e termina con 6.',26,[24,28,16],'Tra 20 e 30, i numeri pari sono 22, 24, 26 e 28.')]);
+ return pick([q('Completa: 1, 4, 9, 16, …',25,[20,24,36],'Sono i quadrati: 1×1, 2×2, 3×3, 4×4, 5×5.'),q('Se oggi è martedì, che giorno sarà tra 10 giorni?','venerdì',['giovedì','sabato','domenica'],'Sette giorni dopo è ancora martedì; altri tre giorni portano a venerdì.')]);
+}
+return q('Quanto fa 2 + 2?',4,[3,5,6],'Prova ancora!');
+}
+function build(area,count=10){return Array.from({length:count},()=>gen(area,level))}
+function start(area,daily=false){selectedArea=area;isDaily=daily;questions=daily?['calcolo','tabelline','problemi','geometria','misure','logica'].flatMap(a=>[gen(a,level),gen(a,level)]).slice(0,10):build(area);index=0;score=0;show('quiz');$('#quizArea').textContent=daily?'SFIDA QUOTIDIANA':({calcolo:'NUMERI E CALCOLO',tabelline:'TABELLINE E DIVISIONI',problemi:'PROBLEMI',geometria:'GEOMETRIA',misure:'MISURE E TEMPO',logica:'LOGICA'})[area];$('#quizLevel').textContent='Livello '+levelNames[level].toLowerCase();renderQuestion()}
+function show(id){['home','quiz','results'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id))}
+function renderQuestion(){const item=questions[index];answered=false;$('#counter').textContent=(index+1)+' / '+questions.length;$('#progressBar').style.width=(index/questions.length*100)+'%';$('#questionTag').textContent='ESERCIZIO '+(index+1);$('#question').textContent=item.text;$('#feedback').classList.add('hidden');$('#nextBtn').disabled=true;$('#nextBtn').textContent=index===questions.length-1?'Vedi il risultato':'Avanti →';$('#scoreLive').textContent='Punteggio: '+score;$('#answers').innerHTML='';item.opts.forEach(opt=>{const btn=document.createElement('button');btn.className='answer';btn.textContent=opt;btn.addEventListener('click',()=>answer(opt,btn));$('#answers').append(btn)})}
+function answer(opt,btn){if(answered)return;answered=true;const item=questions[index],ok=opt===item.correct;if(ok)score++;$$('.answer').forEach(b=>{b.disabled=true;if(b.textContent===item.correct)b.classList.add('correct')});if(!ok)btn.classList.add('wrong');$('#feedback').className='feedback '+(ok?'good':'');$('#feedback').innerHTML='<b>'+(ok?'Esatto! 🎉':'Quasi! 💪')+'</b><p>'+item.explain+'</p><p>Risposta corretta: <b>'+item.correct+'</b></p>';$('#nextBtn').disabled=false;$('#scoreLive').textContent='Punteggio: '+score}
+function finish(){saveStats(questions.length);show('results');$('#progressBar').style.width='100%';$('#resultScore').textContent=score+'/'+questions.length;$('#resultPercent').textContent=Math.round(score/questions.length*100)+'%';$('#resultLevel').textContent=levelNames[level];const p=score/questions.length;$('#resultEmoji').textContent=p>=.8?'🏆':p>=.5?'⭐':'🌱';$('#resultTitle').textContent=p>=.8?'Grandissimo lavoro!':p>=.5?'Bel lavoro!':'Continua ad allenarti!';$('#resultText').textContent=p>=.8?'Hai dimostrato attenzione e ottime strategie.':p>=.5?'Stai facendo progressi: riprova per migliorare ancora.':'Gli errori aiutano a imparare. Riprova con calma!'}
+$('#nextBtn').addEventListener('click',()=>{if(index<questions.length-1){index++;renderQuestion()}else finish()});
+$('#backBtn').addEventListener('click',()=>show('home'));$('#homeBtn').addEventListener('click',()=>show('home'));$('#againBtn').addEventListener('click',()=>start(selectedArea,isDaily));$('#dailyBtn').addEventListener('click',()=>start('daily',true));
+$$('[data-level]').forEach(b=>b.addEventListener('click',()=>{level=Number(b.dataset.level);$$('[data-level]').forEach(x=>x.classList.toggle('active',x===b))}));
+$$('[data-area]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.area)));
+$('#dateLabel').textContent=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long'}).format(new Date());renderStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
