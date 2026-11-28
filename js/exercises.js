@@ -374,28 +374,38 @@
  }
  function generateSet(count=1000){
   const areas=["calcolo","tabelline","problemi","geometria","misure","logica","dati","relazioni"];
-  const levels=[0,1,2,3], bank=[],seen=new Set(),familyCount={};
-  const targets=areas.map((area,i)=>{const total=Math.floor(count/areas.length)+(i<count%areas.length?1:0);return {area,total,remaining:total};});
+  const bank=[],seen=new Set(),familyCount={},levelCount={},bucketFails={},disabled=new Set();
+  const targets=areas.map((area,i)=>({area,total:Math.floor(count/areas.length)+(i<count%areas.length?1:0),remaining:Math.floor(count/areas.length)+(i<count%areas.length?1:0)}));
   let attempts=0,stalled=0;
-  while(bank.length<count && attempts<count*300){
+  while(bank.length<count && attempts<count*600){
    attempts++;
    const candidates=targets.filter(x=>x.remaining>0);
    if(!candidates.length)break;
    const target=candidates[Math.floor(Math.random()*candidates.length)];
-   const level=levels[Math.min(3,Math.floor((target.total-target.remaining)/(target.total/4)))];
+   const available=[0,1,2,3].filter(L=>!disabled.has(target.area+"|"+L));
+   if(!available.length){target.remaining=0;continue;}
+   const minCount=Math.min(...available.map(L=>levelCount[target.area+"|"+L]||0));
+   const preferred=available.filter(L=>(levelCount[target.area+"|"+L]||0)<=minCount+2);
+   const level=pick(preferred);
+   const bucket=target.area+"|"+level;
    const q=generate(target.area,level);
    const signature=target.area+"|"+level+"|"+q.prompt.toLowerCase().replace(/\s+/g," ").trim();
-   const family=target.area+"|"+level+"|"+q.topic;
-   const cap=60;
+   const family=bucket+"|"+q.topic;
+   const cap=55;
    if(!seen.has(signature)&&(familyCount[family]||0)<cap){
     seen.add(signature);familyCount[family]=(familyCount[family]||0)+1;
+    levelCount[bucket]=(levelCount[bucket]||0)+1;
     q.bankIndex=bank.length+1;q.bankId="MK-"+String(bank.length+1).padStart(4,"0");
-    bank.push(q);target.remaining--;stalled=0;
-   }else stalled++;
-   if(stalled>count*10)break;
+    bank.push(q);target.remaining--;bucketFails[bucket]=0;stalled=0;
+   }else{
+    bucketFails[bucket]=(bucketFails[bucket]||0)+1;stalled++;
+    if(bucketFails[bucket]>90)disabled.add(bucket);
+   }
+   if(stalled>count*30)break;
   }
-  return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count};
+  const distribution={};
+  for(const q of bank)distribution[q.area+"|"+q.level]=(distribution[q.area+"|"+q.level]||0)+1;
+  return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count,distribution};
  }
-
  window.MathKidsEngine={generate,generateSet,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
