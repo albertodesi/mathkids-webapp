@@ -79,7 +79,7 @@ function chooseDiverse(pool,count){
  picked.forEach(rememberExercise);
  return picked;
 }
-$("#bankCount").textContent=exerciseBank.generated.toLocaleString("it-IT")+" esercizi nell’archivio";
+$("#bankCount").textContent=exerciseBank.generated.toLocaleString("it-IT")+" esercizi · "+MathKidsEngine.taskModels.length+" modelli didattici";
 const storeKey="mathkids-progress-v2";
 function readStats(){try{return JSON.parse(localStorage.getItem(storeKey))||{done:0,correct:0,days:[]}}catch{return{done:0,correct:0,days:[]}}}
 function saveStats(n){const s=readStats();s.done+=n;s.correct+=score;const d=new Date().toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);localStorage.setItem(storeKey,JSON.stringify(s));renderStats()}
