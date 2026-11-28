@@ -7,7 +7,9 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 ## Cosa include
 - Otto aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica; dati e previsioni; relazioni e funzioni.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
-- Esercizi generati da regole originali, con tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
+- Archivio generato di **1.000 esercizi unici per consegna**, distribuiti tra le otto aree e quattro livelli; ogni avvio crea una banca varia e bilanciata per area.
+- Selezione delle sessioni senza ripetizioni già svolte sul dispositivo, con controllo di argomenti e tipologie per limitare esercizi consecutivi simili.
+- Tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
 - Generatori con dati e contesti variabili, esercizi inversi, problemi a uno o più passaggi, completamenti, confronti, schieramenti, stime, lettura di tabelle e grafici, probabilità intuitiva, regole, corrispondenze e vincoli.
 - Esercizi ispirati anche alle strutture didattiche del quaderno operativo *Matematica 2ª* di Pianetabambini.it (sequenze, valore posizionale, calcolo in colonna, gruppi uguali, schieramenti, misure e geometria), senza riprodurre le schede originali.
 - I livelli avanzato ed esperto introducono ampliamenti come perimetro, simmetria, analisi di dati, eventi casuali, relazioni e ragionamento con più vincoli.
@@ -17,7 +19,7 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 
 ## Struttura
 - `index.html`: interfaccia e gestione delle sessioni.
-- `js/exercises.js`: generatore degli esercizi e metadati didattici.
+- `js/exercises.js`: generatore, archivio da 1.000 esercizi e metadati didattici.
 
 Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia di esercizio, risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti orientano la scelta degli ambiti, delle competenze e delle tipologie, non sono una banca dati da cui vengono copiati gli esercizi. La guida INVALSI 2025 è usata come riferimento per la copertura degli ambiti e delle dimensioni; non implica che MathKids replichi la prova o ne costituisca una simulazione ufficiale.
 
