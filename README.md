@@ -2,6 +2,8 @@
 
 Web app leggera per esercitarsi in matematica nella scuola primaria, con riferimento prevalente alla **classe seconda**.
 
+🚀 **[Apri MathKids](https://albertodesi.github.io/mathkids-webapp/)**
+
 ## Cosa include
 - Sei aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
