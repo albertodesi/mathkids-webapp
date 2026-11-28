@@ -159,7 +159,7 @@
     const pair=rnd(2,7),other1=pair===2?4:2,other2=pair===3?5:3;
     const equalVals=[pair,other1,pair,other2];
     return pick([
-     prob(area,"grafico-a-tacche","Interpretare dati rappresentati",L,"Nel grafico delle attività preferite, ogni ★ vale un bambino: lettura "+"★".repeat(c1)+", sport "+"★".repeat(c2)+", disegno "+"★".repeat(c3)+", musica "+"★".repeat(c4)+". Quanti bambini hanno scelto sport o disegno?",c2+c3,["Conta le stelle dello sport.","Aggiungi quelle del disegno."],"Considera insieme le due categorie richieste.","Sport e disegno rappresentano "+c2+" + "+c3+" bambini."),
+     prob(area,"grafico-a-tacche","Interpretare dati rappresentati",L,"Il grafico delle attività preferite mostra: lettura "+c1+", sport "+c2+", disegno "+c3+", musica "+c4+". Quanti bambini hanno scelto sport o disegno?",c2+c3,["Conta le stelle dello sport.","Aggiungi quelle del disegno."],"Considera insieme le due categorie richieste.","Sport e disegno rappresentano "+c2+" + "+c3+" bambini."),
      mc(area,"confronto-dati","Confrontare frequenze",L,"Risultati di un sondaggio: lettura "+equalVals[0]+", sport "+equalVals[1]+", disegno "+equalVals[2]+", musica "+equalVals[3]+". Quali due attività hanno lo stesso numero di preferenze?","lettura e disegno",["sport e musica","lettura e sport","disegno e musica"],["Cerca due valori uguali.","Non basarti sul nome delle categorie."],"Confronta i numeri, non le parole.","Lettura e disegno hanno entrambi "+pair+" preferenze."),
      num(area,"totale-dati","Calcolare il totale da una tabella",L,"Quattro squadre hanno raccolto "+vals.join(", ")+" punti. Quanti punti hanno raccolto in tutto?",total,["Somma i punti delle quattro squadre."],"Aggiungi i quattro punteggi.","Il totale è la somma dei valori.")
     ]);
