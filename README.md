@@ -7,7 +7,9 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 ## Cosa include
 - Otto aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica; dati e previsioni; relazioni e funzioni.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
-- Archivio generato di **1.000 esercizi unici per consegna**, distribuiti tra le otto aree e quattro livelli; ogni avvio crea una banca varia e bilanciata per area.
+- Archivio generato di **1.000 esercizi per sessione**, distribuiti tra le otto aree e quattro livelli; ogni avvio crea una banca varia e bilanciata per area.
+- Catalogo strutturato di **48 modelli didattici**, sei per ciascuna area. Ogni modello identifica una specifica azione cognitiva (per esempio ricostruire un dato, interpretare il resto, individuare una regola da esempi o confrontare frequenze) ed è parametrizzato con dati variabili.
+- I modelli sono mescolati con i generatori preesistenti: il catalogo amplia la varietà, ma non costituisce ancora una banca di 1.000 strutture cognitive indipendenti. Le varianti dello stesso modello restano esercizi della stessa famiglia.
 - Selezione delle sessioni senza ripetizioni già svolte sul dispositivo, con controllo di argomenti e tipologie per limitare esercizi consecutivi simili.
 - Tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
 - Generatori con dati e contesti variabili, esercizi inversi, problemi a uno o più passaggi, completamenti, confronti, schieramenti, stime, lettura di tabelle e grafici, probabilità intuitiva, regole, corrispondenze e vincoli.
@@ -21,7 +23,7 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 - `index.html`: interfaccia e gestione delle sessioni.
 - `js/exercises.js`: generatore, archivio da 1.000 esercizi e metadati didattici.
 
-Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia di esercizio, risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti orientano la scelta degli ambiti, delle competenze e delle tipologie, non sono una banca dati da cui vengono copiati gli esercizi. La guida INVALSI 2025 è usata come riferimento per la copertura degli ambiti e delle dimensioni; non implica che MathKids replichi la prova o ne costituisca una simulazione ufficiale.
+Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia di esercizio e, quando proviene dal catalogo, un identificativo stabile del modello didattico. Include inoltre risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti orientano la scelta degli ambiti, delle competenze e delle tipologie, non sono una banca dati da cui vengono copiati gli esercizi. La guida INVALSI 2025 è usata come riferimento per la copertura degli ambiti e delle dimensioni; non implica che MathKids replichi la prova o ne costituisca una simulazione ufficiale.
 
 ## Riferimenti didattici
 - [INVALSI – Prove ed esempi, Grado 2 (classe II primaria)](https://www.invalsi.it/rilevazioni-nazionali/prove-invalsi-esempi/)
