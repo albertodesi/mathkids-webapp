@@ -490,6 +490,14 @@
   const model=pick(candidates),q=model.build(L);
   if(!q)return null;
   q.modelId=model.id;q.taskFamily=model.id;q.skill=model.skill;q.topic=model.topic;q.curricularBand=model.curricularBand;
+  const nums=(q.prompt.match(/\d+/g)||[]).map(Number);
+  if(model.id==="TAB-01"||model.id==="TAB-08")q.visual={kind:"array",rows:nums[0]||3,cols:nums[1]||4};
+  else if(model.id==="GEO-03") {const m=q.prompt.match(/Vai (\d+) caselle a destra e poi (\d+) caselle in alto/);q.visual={kind:"grid-path",right:Number(m?.[1]||2),up:Number(m?.[2]||2)};}
+  else if(model.area==="dati"&&["DAT-01","DAT-02","DAT-03","DAT-04","DAT-07","DAT-08","DAT-09","DAT-13"].includes(model.id))q.visual={kind:"bars",values:nums.slice(0,4).map((v,i)=>({label:["A","B","C","D"][i],value:v}))};
+  else if(model.id==="MIS-02") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
+  else if(model.id==="MIS-03"||model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
+  else if(model.id==="GEO-01"||model.id==="GEO-07"||model.id==="GEO-13")q.visual={kind:"polygon",sides:Math.max(3,Math.min(6,nums[0]||4))};
+
   return q;
  }
  function generate(area,L){
