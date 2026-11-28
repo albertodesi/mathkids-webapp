@@ -58,7 +58,7 @@
   }
   if(area==="problemi"){
    const who=pick(names),thing=pick(things),place=pick(places);
-   if(L===0){a=rnd(12,39);b=rnd(4,20);return pick([
+   if(L===0){a=rnd(12,39);b=rnd(4,Math.min(20,a-1));return pick([
     prob(area,"aumento","Riconoscere un aumento",L,who+" ha "+a+" "+thing+" e ne trova altri "+b+". Quanti ne ha adesso?",a+b,["Individua la quantità iniziale.","Aggiungi gli oggetti trovati."],"La quantità aumenta.","Quando una quantità aumenta puoi usare l'addizione."),
     prob(area,"resto","Riconoscere una diminuzione",L,"Sul tavolo ci sono "+a+" "+thing+". "+b+" vengono messi via. Quanti ne restano?",a-b,["Parti dal totale.","Togli gli oggetti messi via."],"La quantità diminuisce.","Per trovare ciò che resta si usa la sottrazione."),
     mc(area,"scelta-operazione","Scegliere l'operazione",L,who+" ha "+a+" "+thing+" e ne riceve altri "+b+". Quale operazione serve per trovare il totale?","addizione",["sottrazione","moltiplicazione","divisione"],["La quantità aumenta.","La domanda chiede il totale."],"Devi unire due quantità.","L'addizione permette di trovare il totale.")
