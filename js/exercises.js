@@ -30,7 +30,7 @@
         problem(area,"calcolo-mentale","Collegare scomposizione e addizione",L,"Calcola "+a+" + "+b+". Scomponi mentalmente i numeri in centinaia, decine e unità.",a+b,["Somma le centinaia.","Somma le decine e le unità.","Unisci i risultati parziali."],"Raggruppa prima centinaia e decine.","La scomposizione rende più semplice controllare il calcolo."),
         numeric(area,"sottrazione","Sottrarre entro 1.000",L,"Calcola: "+(a+b)+" − "+a,b,["Pensa all'addizione che completa "+a+" fino a "+(a+b)+".","Verifica il risultato con l'addizione."],"Quale numero aggiunto a "+a+" dà "+(a+b)+"?","La sottrazione è l'operazione inversa dell'addizione.")
       ])}
-      a=rnd(120,450);b=rnd(20,Math.min(180,a-1));return problem(area,"strategie","Scegliere una strategia di calcolo",L,"In una raccolta ci sono "+a+" figurine. Se ne regalano "+b+" e poi se ne ricevono  "+rnd(10,30)+". Quante figurine ci sono alla fine?",a-b+20,["Sottrai le figurine regalate.","Aggiungi quelle ricevute."],"Risolvi nell'ordine in cui accadono le azioni.","Prima diminuiscono, poi aumentano. (Per questo esercizio il numero ricevuto è 20.)");
+      a=rnd(120,450);b=rnd(20,Math.min(180,a-1));c=rnd(10,30);return problem(area,"strategie","Scegliere una strategia di calcolo",L,"In una raccolta ci sono "+a+" figurine. Se ne regalano "+b+" e poi se ne ricevono "+c+". Quante figurine ci sono alla fine?",a-b+c,["Sottrai le figurine regalate.","Aggiungi quelle ricevute."],"Risolvi in ordine le azioni.","Prima diminuiscono, poi aumentano.");
     }
     if(area==="tabelline"){
       a=rnd(2,L===0?5:10);b=rnd(2,L===0?5:10);
