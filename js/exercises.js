@@ -51,15 +51,32 @@
     }
     if(area==="geometria"){
       if(L===0)return pick([
-        choice(area,"figure-piane","Riconoscere figure piane",L,"Quale figura ha tre lati?", "triangolo",["quadrato","rettangolo","cerchio"],["Conta i lati del contorno."],"Pensa alla figura con tre segmenti.","Il triangolo ha tre lati."),
-        truth(area,"linee","Distinguere linee aperte e chiuse",L,"Una linea chiusa delimita una regione.",true,["Una linea chiusa torna al punto di partenza."],"Immagina un contorno senza interruzioni.","Una linea chiusa separa una regione interna da quella esterna.")
+        choice(area,"figure-piane","Riconoscere figure piane",L,"Quale figura ha tre lati?","triangolo",["quadrato","rettangolo","cerchio"],["Conta i lati del contorno."],"Pensa alla figura con tre segmenti.","Il triangolo ha tre lati."),
+        choice(area,"contorni","Distinguere percorsi aperti e chiusi",L,"Quale percorso può racchiudere completamente uno spazio?","Un percorso chiuso senza interruzioni",["Un percorso con due estremità libere","Una linea spezzata che non si ricongiunge","Un tratto diritto"],["Un contorno deve ricongiungersi senza lasciare aperture."],"Immagina di seguire il bordo con il dito: riesci a tornare al punto di partenza?","Solo un percorso chiuso delimita completamente una parte interna."),
+        truth(area,"percorsi","Riconoscere le caratteristiche dei percorsi",L,"Se disegni un percorso e la matita torna esattamente al punto di partenza, hai tracciato una linea chiusa.",true,["Controlla se il percorso ha un inizio e una fine distinti."],"Il punto finale coincide con quello iniziale.","Una linea chiusa si ricongiunge: non lascia estremità libere."),
+        choice(area,"cerchio","Riconoscere forme negli oggetti",L,"Guardando un piatto dall'alto, quale forma geometrica ricorda il suo bordo?","cerchio",["triangolo","rettangolo","pentagono"],["Osserva il bordo: è tutto curvo e non ha vertici."],"Pensa a una forma senza angoli.","Il bordo del piatto ricorda una circonferenza; la regione interna è circolare."),
+        gap(area,"elementi-figure","Usare il linguaggio della geometria",L,"Il punto in cui si incontrano due lati di una figura si chiama ___.","vertice",["I lati sono i segmenti che formano il contorno."],"È un punto, non un segmento.","Il vertice è il punto d'incontro tra due lati.")
       ]);
       if(L===1)return pick([
         numeric(area,"poligoni","Contare lati e vertici",L,"Quanti vertici ha un esagono?",6,["Conta i punti in cui si incontrano due lati."],"Ogni lato incontra il successivo in un vertice.","Un esagono ha sei lati e sei vertici."),
-        truth(area,"quadrilateri","Riconoscere proprietà dei quadrilateri",L,"Un rettangolo ha quattro angoli retti.",true,["Ricorda la forma delle finestre o dei quaderni."],"Gli angoli del rettangolo sono tutti uguali.","Il rettangolo ha quattro angoli retti.")
+        truth(area,"quadrilateri","Riconoscere proprietà dei quadrilateri",L,"Un rettangolo ha quattro angoli retti.",true,["Ricorda la forma delle finestre o dei quaderni."],"Gli angoli del rettangolo sono tutti uguali.","Il rettangolo ha quattro angoli retti."),
+        choice(area,"quadrato","Confrontare le proprietà delle figure",L,"Quale caratteristica hanno in comune tutti i quadrati?","Quattro lati della stessa lunghezza",["Tre lati e tre vertici","Solo due angoli retti","Un lato curvo"],["Confronta la lunghezza dei quattro lati."],"Nel quadrato i lati sono tutti uguali e gli angoli sono retti.","Tutti i quadrati hanno quattro lati congruenti e quattro angoli retti."),
+        numeric(area,"lati","Associare nome e numero di lati",L,"Un pentagono ha quanti lati?",5,["Il prefisso penta- richiama il numero cinque."],"Conta i segmenti del contorno.","Un pentagono è un poligono con cinque lati.")
       ]);
-      if(L===2)return order(area,"perimetro-intuitivo","Ordinare lunghezze di contorni",L,"Ordina questi lati dal più corto al più lungo (in cm).",[ "3","7","5","4" ],["3","4","5","7"],["Confronta prima le unità.","Metti i numeri in ordine crescente."],"Il numero più piccolo viene per primo.","L'ordine crescente va dal valore minore al maggiore.");
-      return truth(area,"simmetria","Riconoscere la simmetria",L,"Se una figura può essere divisa in due parti speculari da una linea, quella linea è un asse di simmetria.",true,["Le due metà devono corrispondere come in uno specchio."],"Immagina di piegare la figura lungo la linea.","Un asse di simmetria divide la figura in due parti speculari.");
+      if(L===2){
+        a=rnd(3,12);b=rnd(2,9);
+        return pick([
+          numeric(area,"perimetro-rettangolo","Calcolare il perimetro di un rettangolo",L,"Un rettangolo ha i lati lunghi "+a+" cm e "+b+" cm. Quanto misura il suo perimetro?",2*(a+b),["Somma la lunghezza dei quattro lati.","Nel rettangolo i lati opposti sono uguali."],"Aggiungi due volte la lunghezza e due volte la larghezza.","Il perimetro è la misura del contorno: "+a+" + "+b+" + "+a+" + "+b+" = "+(2*(a+b))+" cm."),
+          numeric(area,"perimetro-quadrato","Calcolare il perimetro di un quadrato",L,"Un quadrato ha il lato di "+a+" cm. Quanti centimetri misura tutto il contorno?",4*a,["I quattro lati del quadrato hanno la stessa lunghezza.","Moltiplica la misura di un lato per quattro."],"Somma quattro volte "+a+".","Il perimetro del quadrato è 4 × "+a+" = "+(4*a)+" cm."),
+          choice(area,"figure-perimetri","Confrontare contorni",L,"Quale quadrato ha il perimetro maggiore?", "lato di "+(a+2)+" cm",["lato di "+a+" cm","lato di "+(a-1)+" cm","lato di "+(a+1)+" cm"],["I quadrati hanno quattro lati uguali.","Confronta la lunghezza di un lato: il maggiore produce il perimetro maggiore."],"Per confrontare i perimetri dei quadrati basta confrontare i lati.","A parità di forma, il quadrato con il lato più lungo ha anche il perimetro maggiore.")
+        ]);
+      }
+      a=rnd(2,5);
+      return pick([
+        numeric(area,"assi-simmetria","Individuare assi di simmetria",L,"Quanti assi di simmetria ha un quadrato?",4,["Prova a piegare idealmente il quadrato a metà in modi diversi."],"Ci sono due diagonali e due linee che uniscono i punti medi dei lati opposti.","Il quadrato ha quattro assi di simmetria."),
+        truth(area,"simmetria","Riconoscere la simmetria",L,"Se piegando una figura lungo una linea le due metà coincidono, quella linea è un asse di simmetria.",true,["Le due parti devono sovrapporsi perfettamente."],"Immagina di piegare la figura lungo la linea.","Un asse di simmetria divide una figura in due parti speculari."),
+        choice(area,"simmetria-oggetti","Riconoscere la simmetria nella realtà",L,"Quale oggetto, visto frontalmente, presenta più chiaramente una simmetria destra-sinistra?","Una farfalla con le ali aperte",["Una palla","Una matita vista dall'alto","Una nuvola irregolare"],["Immagina una linea verticale al centro dell'oggetto."],"Le due ali della farfalla hanno una forma simile, come in uno specchio.","La farfalla è un esempio intuitivo di simmetria bilaterale.")
+      ]);
     }
     if(area==="misure"){
       if(L===0){a=rnd(2,8);return pick([
