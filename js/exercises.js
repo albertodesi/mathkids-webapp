@@ -378,5 +378,6 @@
   }
   return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count};
  }
-\n window.MathKidsEngine={generate,generateSet,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
+
+ window.MathKidsEngine={generate,generateSet,levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
