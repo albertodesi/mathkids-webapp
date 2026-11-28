@@ -111,11 +111,11 @@
     mc(area,"capacita","Scegliere l'unità di capacità",L,"Quale unità useresti per misurare l'acqua in una bottiglia?","litri",["metri","chilogrammi","ore"],["Pensa a quanto liquido può contenere."],"La capacità riguarda i liquidi.","Il litro misura la capacità.")
    ])}
    if(L===2){a=rnd(1,5);b=rnd(1,4);c=rnd(2,8);return pick([
-    num(area,"durate","Calcolare una durata",L,"Un'attività inizia alle 9:00 e dura "+(a*15)+" minuti. A che ora termina? Scrivi HH:MM.", "09:"+String(a*15).padStart(2,"0"),["Parti dalle 9:00.","Aggiungi i minuti indicati."],"Ogni quarto d'ora aggiunge 15 minuti.","Termina alle 9 e "+(a*15)+" minuti."),
+    num(area,"durate","Calcolare una durata",L,"Un'attività inizia alle 9:00 e dura "+(a*15)+" minuti. A che ora termina? Scrivi HH:MM.", String(9+Math.floor((a*15)/60)).padStart(2,"0")+":"+String((a*15)%60).padStart(2,"0"),["Parti dalle 9:00.","Aggiungi i minuti indicati."],"Ogni quarto d'ora aggiunge 15 minuti.","Termina alle 9 e "+(a*15)+" minuti."),
     prob(area,"denaro","Calcolare una spesa composta",L,"Compri "+a+" quaderni da 2 € ciascuno e una gomma da "+b+" €. Quanto spendi?",a*2+b,["Calcola il costo dei quaderni.","Aggiungi il prezzo della gomma."],"Prima calcola il costo degli oggetti uguali.","La spesa totale è il costo dei quaderni più quello della gomma."),
     mc(area,"stime","Valutare una misura plausibile",L,"Quale misura è plausibile per l'altezza di una porta?","2 m",["2 cm","20 m","200 km"],["Confronta la porta con l'altezza di una persona."],"Una porta è poco più alta di una persona.","Due metri sono una stima ragionevole.")
    ])}
-   return pick([
+   a=rnd(2,8);return pick([
     tf(area,"stime","Valutare una stima",L,"Una matita è lunga circa 15 metri.",false,["Confronta la misura con un oggetto noto."],"Una matita sta in una mano.","15 metri sarebbero più lunghi di una stanza."),
     mc(area,"unita-misura","Scegliere l'unità adeguata",L,"Quale unità useresti per la distanza tra due città?","chilometri",["centimetri","millimetri","grammi"],["La distanza è molto grande."],"Serve un'unità per distanze lunghe.","I chilometri sono adatti alle distanze tra città."),
     num(area,"quarti-ora","Calcolare durate",L,"Quanti minuti sono "+a+" quarti d'ora?",a*15,["Un quarto d'ora dura 15 minuti."],"Moltiplica 15 per il numero di quarti.","Ogni quarto d'ora corrisponde a 15 minuti.")
