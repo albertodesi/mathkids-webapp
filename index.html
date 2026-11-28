@@ -49,7 +49,36 @@ function readExerciseHistory(){try{return new Set(JSON.parse(localStorage.getIte
 const seenExercisePrompts=readExerciseHistory();
 function exerciseSignature(q){return q.area+"|"+q.level+"|"+q.prompt.toLowerCase().replace(/\\s+/g," ").trim()}
 function rememberExercise(q){seenExercisePrompts.add(exerciseSignature(q));if(seenExercisePrompts.size>5000){const keep=[...seenExercisePrompts].slice(-3500);seenExercisePrompts.clear();keep.forEach(x=>seenExercisePrompts.add(x))}try{localStorage.setItem(historyKey,JSON.stringify([...seenExercisePrompts]))}catch{}}
-function chooseDiverse(pool,count){const candidates=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q)));for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}const picked=[],topicCounts={},typeCounts={};for(const limit of [2,3,5]){for(const q of candidates){if(picked.length>=count)break;if(picked.includes(q))continue;const tc=topicCounts[q.topic]||0,fc=typeCounts[q.type]||0;if(tc<limit&&fc<4){picked.push(q);topicCounts[q.topic]=tc+1;typeCounts[q.type]=fc+1}}if(picked.length>=count)break}while(picked.length<count){const q=MathKidsEngine.generate(pool[0]?.area||"calcolo",pool[0]?.level??level);const sig=exerciseSignature(q);if(!seenExercisePrompts.has(sig)&&!picked.some(x=>exerciseSignature(x)===sig)){picked.push(q)}}picked.forEach(rememberExercise);return picked}
+function chooseDiverse(pool,count){
+ const candidates=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q)));
+ for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+ const picked=[],topicCounts={},typeCounts={};
+ for(const [topicLimit,typeLimit] of [[2,3],[3,5],[5,count]]){
+  for(const q of candidates){
+   if(picked.length>=count)break;
+   if(picked.includes(q))continue;
+   const tc=topicCounts[q.topic]||0,fc=typeCounts[q.type]||0;
+   if(tc<topicLimit&&fc<typeLimit){picked.push(q);topicCounts[q.topic]=tc+1;typeCounts[q.type]=fc+1}
+  }
+  if(picked.length>=count)break;
+ }
+ let attempts=0;
+ while(picked.length<count&&attempts<3000){
+  attempts++;
+  const sample=pool[0];
+  const q=MathKidsEngine.generate(sample?.area||"calcolo",sample?.level??level);
+  const sig=exerciseSignature(q);
+  if(!seenExercisePrompts.has(sig)&&!picked.some(x=>exerciseSignature(x)===sig))picked.push(q);
+ }
+ if(picked.length<count){
+  const sample=pool[0],bucketPrefix=(sample?.area||"calcolo")+"|"+(sample?.level??level)+"|";
+  [...seenExercisePrompts].filter(sig=>sig.startsWith(bucketPrefix)).slice(0,Math.max(20,picked.length)).forEach(sig=>seenExercisePrompts.delete(sig));
+  const refill=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q))&&!picked.some(x=>exerciseSignature(x)===exerciseSignature(q)));
+  for(const q of refill){if(picked.length>=count)break;picked.push(q)}
+ }
+ picked.forEach(rememberExercise);
+ return picked;
+}
 $("#bankCount").textContent=exerciseBank.generated.toLocaleString("it-IT")+" esercizi nell’archivio";
 const storeKey="mathkids-progress-v2";
 function readStats(){try{return JSON.parse(localStorage.getItem(storeKey))||{done:0,correct:0,days:[]}}catch{return{done:0,correct:0,days:[]}}}
