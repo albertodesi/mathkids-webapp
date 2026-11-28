@@ -8,6 +8,7 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 - Sei aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
 - Esercizi generati da regole originali, con tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
+- Consegne e dati variabili, con attività che alternano riconoscimento, applicazione, confronto e ragionamento per ridurre la ripetizione meccanica.
 - Suggerimenti, spiegazioni e passaggi di soluzione dopo la risposta.
 - Progressi salvati localmente sul dispositivo (localStorage); nessun account o backend.
 - PWA e service worker per l'uso offline dopo il primo caricamento.
