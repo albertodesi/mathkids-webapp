@@ -1,20 +1,28 @@
 # MathKids
 
-Web app indipendente per esercitarsi in matematica nella scuola primaria.
+Web app leggera per esercitarsi in matematica nella scuola primaria, con riferimento prevalente alla **classe seconda**.
 
-## Funzionalità
-- Sei aree: numeri e calcolo, tabelline e divisioni, problemi, geometria, misure e tempo, logica.
-- Quattro livelli: facile, intermedio, avanzato, esperto.
-- Esercizi generati al momento, quattro alternative, feedback e breve spiegazione.
-- Sfida quotidiana da 10 domande.
-- Progressi salvati in locale sul dispositivo.
-- Interfaccia responsive e supporto offline tramite service worker.
+## Cosa include
+- Sei aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica.
+- Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
+- Esercizi generati da regole originali, con tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
+- Suggerimenti, spiegazioni e passaggi di soluzione dopo la risposta.
+- Progressi salvati localmente sul dispositivo (localStorage); nessun account o backend.
+- PWA e service worker per l'uso offline dopo il primo caricamento.
 
-## Avvio
-Aprire `index.html` in un browser. Per installazione PWA e modalità offline, pubblicare il sito via HTTPS (ad esempio GitHub Pages).
+## Struttura
+- `index.html`: interfaccia e gestione delle sessioni.
+- `js/exercises.js`: generatore degli esercizi e metadati didattici.
 
-## Nota didattica
-I livelli avanzato ed esperto propongono esercizi di consolidamento e ampliamento. La difficoltà è indicativa e va adattata al percorso svolto in classe. I progressi restano nel browser e non vengono sincronizzati tra dispositivi.
+Ogni esercizio contiene area, argomento, competenza, livello, tipologia, risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti sotto orientano la scelta degli argomenti e delle competenze, non sono una banca dati da cui vengono copiati gli esercizi.
+
+## Riferimenti didattici
+- [OILER – Matematica seconda primaria](https://it.oiler.education/scuola/materiali/primaria/matematica-seconda-elementare)
+- [Istituto Comprensivo Pascoli – Matematica classe seconda](https://istitutocomprensivopascoli.edu.it/scheda-didattica/matematica-classe-seconda/)
+- [Curricolo verticale I.C. Sonofri – Classe seconda](https://www.icsonofri.edu.it/sito/curricolo_istituto/ClasseSeconda_Scuola-Primaria.pdf)
+- [YouMath – Matematica seconda elementare](https://www.youmath.it/scuola-primaria/matematica-scuola-primaria/seconda-elementare.html), indicato come risorsa di consultazione tematica.
+
+I curricoli possono variare tra istituti e nel corso dell'anno. Prima di usare l'app come percorso didattico strutturato, confrontare gli argomenti con la programmazione effettiva della classe.
 
 ## Stack
-HTML, CSS e JavaScript vanilla. Nessun backend, account, analytics o servizio a pagamento.
+HTML, CSS e JavaScript vanilla. Nessuna dipendenza runtime o licenza commerciale.
