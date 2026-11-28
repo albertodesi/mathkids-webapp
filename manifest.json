@@ -1,0 +1,12 @@
+{
+  "name": "MathKids",
+  "short_name": "MathKids",
+  "description": "Allenamento di matematica per la scuola primaria",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#f5f3ed",
+  "icons": []
+}
