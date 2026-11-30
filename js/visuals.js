@@ -33,7 +33,7 @@
   const chip=x=>{const e=$("span","visual-chip",String(x));e.style.cssText="display:inline-grid;place-items:center;min-width:42px;min-height:42px;padding:8px 12px;border-radius:12px;background:#fff0c8;border:2px solid #e8d18c;font-weight:850;font-size:19px";return e;};
   const done=()=>{panel.append(head,board,hint,controls);root.append(panel);};
   if(v.kind==="array"){
-   const r=clamp(v.rows||vals[0]||3,2,8),c=clamp(v.cols||vals[1]||4,2,8),g=$("div","visual-grid");g.style.gridTemplateColumns="repeat("+c+",26px)";
+   const r=clamp(v.rows||vals[0]||3,2,10),c=clamp(v.cols||vals[1]||4,2,10),g=$("div","visual-grid");g.style.gridTemplateColumns="repeat("+c+",26px)";
    for(let i=0;i<r*c;i++){const x=$("button","visual-cell counter-cell");x.type="button";x.setAttribute("aria-label","Elemento "+(i+1));x.addEventListener("click",()=>{x.classList.toggle("marked");say("Hai selezionato "+g.querySelectorAll(".marked").length+" elementi.");});g.append(x);}
    board.append(g,$("span","small",r+" righe × "+c+" elementi"));say("Conta i gruppi per righe o per colonne.");btn("Colora tutti",()=>g.querySelectorAll(".visual-cell").forEach(x=>x.classList.add("marked")));btn("Azzera",()=>g.querySelectorAll(".visual-cell").forEach(x=>x.classList.remove("marked")));done();return;
   }
