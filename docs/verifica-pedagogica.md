@@ -196,11 +196,53 @@ A seguito delle segnalazioni su esempi visivi che mostravano operazioni incompat
 - Motore e renderer JavaScript: sintassi verificata.
 - Script inline dell'interfaccia: sintassi verificata.
 - Campione di 24.000 esercizi generati su tutte le otto aree e quattro livelli.
-- 160 modelli censiti, 20 per area.
-- 10.578 domande a scelta multipla nel campione: nessuna con opzioni duplicate, numero di opzioni errato o risposta corretta assente.
-- 221 esercizi di ordinamento nel campione: nessuno mostrato già nella sequenza corretta e nessun elemento duplicato.
+- 176 modelli censiti, 22 per area.
+- 17.332 domande a scelta multipla nel campione: nessuna con opzioni duplicate, numero di opzioni errato o risposta corretta assente.
+- 317 esercizi di ordinamento nel campione: nessuno mostrato già nella sequenza corretta e nessun elemento duplicato.
 - Nessun prompt, risposta, aiuto o spiegazione vuoti nel campione.
 - Generazione di una banca da 1.000 esercizi: completa, con 1.000 prompt distinti.
 
 ### Limiti della verifica
 I test sono automatici e basati su campionamento: non dimostrano che ogni possibile combinazione numerica sia didatticamente corretta. Non è stata svolta una prova con bambini né una validazione da parte di docenti. I visual dei singoli modelli vanno ancora verificati anche sul piano della leggibilità e dell'effettiva utilità didattica. La scelta prudenziale è non mostrare alcun visual prima della risposta e non mostrare un visual quando il renderer non riconosce un template specifico.
+
+
+## 14. Revisione approfondita delle fonti, ampliamento dei modelli e regressione (30 novembre 2026)
+
+### Materiali didattici esaminati
+- **Maestra Lu:** analizzate visivamente tutte le 20 schede PDF della raccolta "esercizi misti". Le strutture ricorrenti comprendono calcolo mentale e scritto, sequenze, numeri mancanti, catene di operazioni, problemi con domanda da individuare, relazioni, denaro, orologio, dati, tabelle e grafici.
+- **La Teca Didattica:** approfonditi i materiali accessibili su numerazione, valore posizionale, calcolo mentale, coppie e gruppi di tre, percorsi codificati, metodo di risoluzione dei problemi, logica, numeri pari/dispari e orologio. Alcuni PDF hanno restituito timeout/errore di accesso; le risorse non leggibili non sono considerate verificate.
+- **Maestra MG:** analizzate le schede accessibili su regole delle sequenze, frecce e relazioni numeriche, problemi illustrati, linee, addizione ripetuta e moltiplicazione, valore posizionale e numerazioni. Alcuni documenti Word e alcuni PDF non sono stati leggibili tramite il recupero disponibile.
+- Le fonti sono usate per identificare competenze e strutture, non per copiare le schede. L'audit delle raccolte non equivale a una lettura integrale di ogni link esterno presente nelle pagine.
+
+### Ampliamento del catalogo
+Il catalogo passa da 160 a **176 modelli (22 per area)**. Sono stati aggiunti due modelli per ciascuna area:
+- **Calcolo:** catene di operazioni; numerazione regressiva.
+- **Tabelline e divisioni:** gruppi di tre; confronto della distribuzione in parti uguali.
+- **Problemi:** associazione tra operazione e domanda; individuazione del dato indispensabile mancante.
+- **Geometria:** percorsi codificati con cambi di direzione; orientamento delle linee.
+- **Misure:** lettura di orari in formato HH:MM; calcolo del resto.
+- **Logica:** riconoscimento dell'operatore di una sequenza; indovinelli numerici a più indizi.
+- **Dati:** pittogrammi con valore variabile del simbolo; confronto di categorie in un grafico.
+- **Relazioni:** frecce input-output; deduzione di una regola da più coppie.
+
+### Correzioni implementative
+- Corrette espressioni regolari con escape duplicati che impedivano il riconoscimento di cifre e punteggiatura nelle consegne adattate ai bambini.
+- Corretta la normalizzazione degli spazi nella cronologia per evitare di riproporre consegne equivalenti con spaziature diverse.
+- Corretto il parser del visual delle monete, che in alcuni casi ricadeva su quantità predefinite.
+- Corrette rappresentazioni con dati incoerenti: bilancia delle uguaglianze, fattore mancante negli schieramenti, numero di lati dei poligoni, confronto di prodotti e tabella a doppia entrata.
+- Migliorata la lettura delle ore accettando anche input come 9:05 e normalizzandolo a 09:05.
+- Bloccato l'invio di una risposta vuota e corretta la data locale usata per il conteggio dei giorni di attività.
+- Aggiornata la cache PWA a `mathkids-v24`.
+- La selezione della classe continua a essere un profilo locale: non esistono ancora cinque curricoli distinti e validati.
+
+### Test di regressione
+- **38.400 esercizi** generati e campionati su 8 aree × 4 livelli × 1.200 estrazioni.
+- Tutti i 176 modelli sono stati raggiunti dal generatore.
+- Nessun prompt, risposta, aiuto o spiegazione mancante; nessun tipo di esercizio non gestito.
+- Scelta multipla: quattro opzioni distinte e risposta attesa presente in ogni caso campionato.
+- Ordinamento: elementi non duplicati e sequenza iniziale non già ordinata.
+- Archivio da 1.000 rigenerato cinque volte: completo, prompt unici e distribuzione 125 esercizi per area.
+- Aggiunta una suite Playwright per simulare navigazione, scelta della classe, 32 sessioni (8 aree × 4 livelli), sfida quotidiana, risposta corretta/errata, feedback, avanzamento, statistiche e persistenza. La stessa suite controlla il rendering dei visual per i 176 modelli.
+
+### Limiti
+I controlli automatici dimostrano coerenza tecnica nei campioni eseguiti, non validazione didattica esterna. Non è stata condotta una sperimentazione con bambini o una revisione formale da parte di docenti. Alcune risorse online sono rimaste inaccessibili e non sono descritte come analizzate. Il catalogo è orientato soprattutto alla seconda primaria; i livelli avanzato/esperto sono ampliamenti e non vanno automaticamente interpretati come obiettivi obbligatori di classe.
