@@ -1,4 +1,4 @@
-const CACHE = "mathkids-v22";
+const CACHE = "mathkids-v23";
 const FILES = ["./", "./index.html", "./js/exercises.js", "./js/visuals.js", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
