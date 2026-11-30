@@ -50,7 +50,7 @@
  const num=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"numeric-input",p,{},a,st,h,e);
  const gap=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"fill-gap",p,{},a,st,h,e);
  const tf=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"true-false",p,{},a?"Vero":"Falso",st,h,e);
- const order=(ar,t,s,L,p,items,ans,st,h,e)=>{let shown=shuffle(items);if(shown.map(String).join("|")===ans.map(String).join("|")&&shown.length>1)[shown.length-1,shown.length-2]=[shown[shown.length-2],shown[shown.length-1]];return base(ar,t,s,L,"ordering",p,{items:shown},ans.join("|"),st,h,e)};
+ const order=(ar,t,s,L,p,items,ans,st,h,e)=>{let shown=shuffle(items);if(shown.map(String).join("|")===ans.map(String).join("|")&&shown.length>1){const last=shown.length-1;[shown[last],shown[last-1]]=[shown[last-1],shown[last]];}return base(ar,t,s,L,"ordering",p,{items:shown},ans.join("|"),st,h,e)};
  const prob=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"multi-step",p,{showSteps:true},a,st,h,e);
  const mc=(ar,t,s,L,p,a,wrong,st,h,e)=>{let opts=[...new Set([String(a),...wrong.map(String)])];if(opts.length<4&&/^-?\d+$/.test(String(a))){for(const d of [1,-1,2,-2,10,-10]){let v=String(Number(a)+d);if(!opts.includes(v))opts.push(v);if(opts.length===4)break}}while(opts.length<4){let v=pick(["Nessuna di queste","Non si può stabilire","Serve un altro dato","Tutte le precedenti"]);if(!opts.includes(v))opts.push(v)}return base(ar,t,s,L,"multiple-choice",p,{options:shuffle(opts).slice(0,4)},a,st,h,e)};
  const names=["Luca","Marta","Sofia","Tommaso","Amina","Leo","Giulia","Nico"],things=["figurine","matite","adesivi","biglie","libri","conchiglie","costruzioni","cartoncini"],places=["biblioteca","classe","palestra","giardino","negozio"];
