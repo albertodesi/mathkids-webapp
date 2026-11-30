@@ -113,7 +113,7 @@ const server = http.createServer((req, res) => {
         const actionState = await page.evaluate(() => window.__MATHKIDS_TEST__.current());
         const feedbackState = await page.locator("#feedback").evaluate(el => ({visible:!el.classList.contains("hidden"),text:el.textContent}));
         if (!feedbackState.visible) throw new Error("Nessun feedback dopo il tentativo: "+JSON.stringify({item:current.item,actionState,feedbackState,pageErrors}));
-        assert.equal(await page.locator("#nextBtn").isEnabled(), true, JSON.stringify({item:current.item,actionState,feedback:await page.locator("#feedback").textContent(),nextDisabled:await page.locator("#nextBtn").getAttribute("disabled")}));
+        assert.equal(await page.locator("#nextBtn").isEnabled(), true, JSON.stringify({item:current.item,actionState,feedback:await page.locator("#feedback").textContent(),nextDisabled:await page.locator("#nextBtn").getAttribute("disabled"),inputValue:await page.locator("#freeAnswer").count()?await page.locator("#freeAnswer").inputValue():"",inputDisabled:await page.locator("#freeAnswer").count()?await page.locator("#freeAnswer").isDisabled():null,confirmDisabled:await page.locator("#answers .primary").isDisabled().catch(()=>null),pageErrors}));
         if (intentionallyWrong) {
           const feedback = await page.locator("#feedback").textContent();
           assert.ok(feedback.includes("Una possibile risposta corretta"), "Dopo l'errore deve essere mostrata la soluzione");
