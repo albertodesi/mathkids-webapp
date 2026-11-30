@@ -62,7 +62,7 @@
   const n=(q.prompt.match(/\d+/g)||[]).map(Number),card=x=>$("span","mk-v-card",String(x));
   if(v.kind==="abacus"){const a=n[0]||4,b=n[1]||3;[[a,"DECINE"],[b,"UNITÀ"]].forEach(([k,label])=>{const rod=$("div","mk-v-rod");for(let i=0;i<Math.min(k,9);i++)rod.append($("i","mk-v-bead"));rod.append($("small","",label));board.append(rod);});say("Ogni pallina nelle decine vale 10. Ogni pallina nelle unità vale 1.");done();return;}
   if(v.kind==="number-cards"){const x=n[0]||42,t=Math.floor(x/10)*10;board.append(card(t),card("+"),card(x%10),card("="),card(x));say("Le decine e le unità formano il numero.");done();return;}
-  if(v.kind==="numberline-hops"){const x=n[0]||10,step=n[1]||2,count=n[2]||3;for(let i=0;i<=count;i++)board.append(card(x+i*step));say("Ogni salto aggiunge "+step+". Segui i salti da sinistra a destra.");done();return;}
+  if(v.kind==="numberline-hops"){const x=n[0]||10,count=n[1]||3,step=n[2]||2;for(let i=0;i<=count;i++)board.append(card(x+i*step));say("Ogni salto aggiunge "+step+". Segui i salti da sinistra a destra.");done();return;}
   if(v.kind==="balance"){const a=n[0]||8,b=n[1]||5;board.append(card(a),card("+"),card("?"),card("="),card(a+b));say("I due lati dell'uguaglianza devono avere lo stesso valore.");done();return;}
   if(v.kind==="share"){const total=n[0]||12,g=n[1]||3;for(let i=0;i<g;i++){const box=$("div","mk-v-group");for(let j=0;j<Math.min(8,Math.floor(total/g));j++)box.append($("i","mk-v-ball"));board.append(box);}say("Distribuisci gli oggetti in parti uguali.");done();return;}
   if(v.kind==="fact-family"){const a=n[0]||3,b=n[1]||4;board.append(card(a+" × "+b),card("= "+a*b),card(a*b+" ÷ "+a+" = "+b));say("Moltiplicazione e divisione sono collegate.");done();return;}
@@ -71,21 +71,21 @@
   if(v.kind==="line-types"){["Retta ─────","Curva 〰","Spezzata ／＼"].forEach(x=>board.append(card(x)));say("Osserva come cambia la direzione di ogni linea.");done();return;}
   if(["perimeter-grid","coordinate-grid","route-grid"].includes(v.kind)){const g=$("div","mk-v-grid");for(let i=0;i<36;i++){const c=$("button","mk-v-square");c.type="button";if(v.kind==="route-grid"&&[30,24,18,19,20].includes(i))c.style.background="#ffad8b";if(v.kind==="perimeter-grid"&&[7,8,9,13,16,19,25,26,27].includes(i))c.style.background="#ffad8b";c.addEventListener("click",()=>c.style.background="#ff7548");g.append(c);}board.append(g);say("La griglia aiuta a contare caselle, lati e spostamenti.");done();return;}
   if(v.kind==="tangram"){["▲","◢","◣","■"].forEach(x=>board.append(card(x)));say("Le forme semplici possono unirsi per crearne una più grande.");done();return;}
-  if(v.kind==="balance-scale"){board.append(card("● ● ●"),card("⚖"),card("● ●"));say("Confronta il numero di cubetti uguali sui due piatti.");done();return;}
-  if(v.kind==="capacityvisual"){[2,4,6].forEach((x,i)=>{const c=$("div","mk-v-group",""+["A","B","C"][i]+" · "+x);c.style.height=(38+x*8)+"px";board.append(c);});say("Confronta i livelli usando la stessa unità.");done();return;}
-  if(v.kind==="calendarvisual"){["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach(x=>board.append($("span","mk-v-day",x)));say("I giorni della settimana seguono sempre lo stesso ordine.");done();return;}
-  if(v.kind==="coinvisual"){[2,2,1,1].forEach(x=>board.append($("span","mk-v-coin",x+" €")));say("Somma il valore delle monete per trovare il totale.");done();return;}
+  if(v.kind==="balance-scale"){const a=n[0]||3,b=n[1]||2;board.append(card("● ".repeat(Math.min(a,8))),card("⚖"),card("● ".repeat(Math.min(b,8))));say("Confronta il numero di cubetti uguali sui due piatti.");done();return;}
+  if(v.kind==="containers"){const a=n[0]||5,b=n[1]||3;[a,b].forEach((x,i)=>{const c=$("div","mk-v-group",["A","B"][i]+" · "+x);c.style.height=(38+x*8)+"px";board.append(c);});say("Confronta i livelli usando la stessa unità.");done();return;}
+  if(v.kind==="calendar"){["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach(x=>board.append($("span","mk-v-day",x)));say("I giorni della settimana seguono sempre lo stesso ordine.");done();return;}
+  if(v.kind==="coins"){const a=n[0]||3,b=n[1]||4;for(let i=0;i<Math.min(a,8);i++)board.append($("span","mk-v-coin","2 €"));for(let i=0;i<Math.min(b,8);i++)board.append($("span","mk-v-coin","1 €"));say("Somma il valore delle monete per trovare il totale.");done();return;}
   if(v.kind==="venn"){const g=$("div","mk-v-circles");g.append($("div","mk-v-circle","PARI"),$("div","mk-v-circle","PIÙ GRANDE"));board.append(g);say("Cerca un numero che appartenga a entrambi i gruppi.");done();return;}
-  if(v.kind==="shapePattern"){["●","▲","●","▲","●","?"].forEach(x=>board.append(card(x)));say("Osserva la regola che alterna le forme.");done();return;}
-  if(v.kind==="logicgrid"){["Luca","Marta","Leo"].forEach(x=>board.append(card(x)));say("Disponi i nomi rispettando gli indizi.");done();return;}
+  if(v.kind==="shape-pattern"){["●","▲","●","▲","●","?"].forEach(x=>board.append(card(x)));say("Osserva la regola che alterna le forme.");done();return;}
+  if(v.kind==="logic-order"){["Luca","Marta","Leo"].forEach(x=>board.append(card(x)));say("Disponi i nomi rispettando gli indizi.");done();return;}
   if(v.kind==="tally"){const a=n[0]||3,b=n[1]||2;board.append($("span","mk-v-tally",("||||/ ").repeat(a)+("| ").repeat(b)));say("Ogni gruppo completo di tacche vale cinque.");done();return;}
-  if(v.kind==="datamatrix"){const a=n[0]||3,b=n[1]||2,t=$("table","mk-v-table");t.innerHTML="<tr><th>Frutto</th><th>Bambini</th></tr><tr><td>Mela</td><td>"+a+"</td></tr><tr><td>Pera</td><td>"+b+"</td></tr>";board.append(t);say("Leggi i dati nelle righe della tabella.");done();return;}
-  if(v.kind==="chartbuild"){const a=n[0]||4,b=n[1]||3;[a,b].forEach((x,i)=>{const c=card(["Rosso ","Blu "][i]+x);c.style.height=(35+x*9)+"px";c.style.alignItems="end";board.append(c);});say("Confronta i valori per scegliere la colonna più alta.");done();return;}
-  if(v.kind==="chancevisual"){const a=n[0]||4,b=n[1]||2,g=$("div","mk-v-bag");for(let i=0;i<Math.min(a,8);i++)g.append($("i","mk-v-ball"));for(let i=0;i<Math.min(b,8);i++)g.append($("i","mk-v-ball blue"));board.append(g);say("Confronta quanti oggetti di ogni colore ci sono.");done();return;}
-  if(v.kind==="mappingtable"){const a=n[0]||3,t=$("table","mk-v-table");t.innerHTML="<tr><th>Entra</th><th>Esce</th></tr><tr><td>"+a+"</td><td>?</td></tr>";board.append(t);say("Applica la regola indicata nella consegna.");done();return;}
-  if(v.kind==="doublemachine"){const a=n[0]||3,b=n[1]||2;board.append(card(a),card("+"+b),card("× 2"),card("→"),card((a+b)*2));say("Esegui le due regole nell'ordine mostrato.");done();return;}
-  if(v.kind==="pairrelation"){["3 → 4","5 → 6","7 → 8"].forEach(x=>board.append(card(x)));say("In ogni coppia il secondo numero segue la stessa regola.");done();return;}
-  if(v.kind==="inversevisual"){const out=n[0]||12;board.append(card("?"),card("× 2"),card(out));say("Per tornare indietro usa l'operazione contraria.");done();return;}
+  if(v.kind==="data-table"){const a=n[0]||3,b=n[1]||2,t=$("table","mk-v-table");t.innerHTML="<tr><th>Frutto</th><th>Bambini</th></tr><tr><td>Mela</td><td>"+a+"</td></tr><tr><td>Pera</td><td>"+b+"</td></tr>";board.append(t);say("Leggi i dati nelle righe della tabella.");done();return;}
+  if(v.kind==="bar-build"){const a=n[0]||4,b=n[1]||3;[a,b].forEach((x,i)=>{const c=card(["Rosso ","Blu "][i]+x);c.style.height=(35+x*9)+"px";c.style.alignItems="end";board.append(c);});say("Confronta i valori per scegliere la colonna più alta.");done();return;}
+  if(v.kind==="chance-bag"){const a=n[0]||4,b=n[1]||2,g=$("div","mk-v-bag");for(let i=0;i<Math.min(a,8);i++)g.append($("i","mk-v-ball"));for(let i=0;i<Math.min(b,8);i++)g.append($("i","mk-v-ball blue"));board.append(g);say("Confronta quanti oggetti di ogni colore ci sono.");done();return;}
+  if(v.kind==="mapping-table"){const a=n[0]||3,t=$("table","mk-v-table");t.innerHTML="<tr><th>Entra</th><th>Esce</th></tr><tr><td>"+a+"</td><td>?</td></tr>";board.append(t);say("Applica la regola indicata nella consegna.");done();return;}
+  if(v.kind==="double-machine"){const a=n[0]||3,b=n[1]||2;board.append(card(a),card("+"+b),card("× 2"),card("→"),card((a+b)*2));say("Esegui le due regole nell'ordine mostrato.");done();return;}
+  if(v.kind==="pair-cards"){["3 → 4","5 → 6","7 → 8"].forEach(x=>board.append(card(x)));say("In ogni coppia il secondo numero segue la stessa regola.");done();return;}
+  if(v.kind==="inverse-machine"){const out=n[0]||12;board.append(card("?"),card("× 2"),card(out));say("Per tornare indietro usa l'operazione contraria.");done();return;}
   (vals.length?vals:[1,2,3]).slice(0,5).forEach(x=>board.append(chip(x)));say("Usa i numeri e le informazioni della consegna per costruire una strategia.");done();
  }
  window.MathKidsVisuals={render,infer};
