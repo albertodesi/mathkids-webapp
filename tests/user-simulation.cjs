@@ -110,7 +110,8 @@ const server = http.createServer((req, res) => {
           await page.locator("#answers .primary").click();
         }
         await page.locator("#feedback").waitFor({ state: "visible" });
-        assert.equal(await page.locator("#nextBtn").isEnabled(), true);
+        const actionState = await page.evaluate(() => window.__MATHKIDS_TEST__.current());
+        assert.equal(await page.locator("#nextBtn").isEnabled(), true, JSON.stringify({item:current.item,actionState,feedback:await page.locator("#feedback").textContent(),nextDisabled:await page.locator("#nextBtn").getAttribute("disabled")}));
         if (intentionallyWrong) {
           const feedback = await page.locator("#feedback").textContent();
           assert.ok(feedback.includes("Una possibile risposta corretta"), "Dopo l'errore deve essere mostrata la soluzione");
