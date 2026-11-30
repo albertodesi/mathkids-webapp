@@ -52,13 +52,15 @@ function rememberExercise(q){seenExercisePrompts.add(exerciseSignature(q));if(se
 function chooseDiverse(pool,count){
  const candidates=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q)));
  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
- const picked=[],topicCounts={},typeCounts={};
- for(const [topicLimit,typeLimit] of [[2,3],[3,5],[5,count]]){
+ const picked=[],topicCounts={},typeCounts={},familyCounts={};
+ // Prima una domanda per modello/argomento; solo dopo si ammettono varianti della stessa famiglia.
+ for(const [topicLimit,typeLimit,familyLimit] of [[1,2,1],[2,3,2],[3,5,3],[5,count,count]]){
   for(const q of candidates){
    if(picked.length>=count)break;
    if(picked.includes(q))continue;
-   const tc=topicCounts[q.topic]||0,fc=typeCounts[q.type]||0;
-   if(tc<topicLimit&&fc<typeLimit){picked.push(q);topicCounts[q.topic]=tc+1;typeCounts[q.type]=fc+1}
+   const tc=topicCounts[q.topic]||0,fc=typeCounts[q.type]||0,fam=familyCounts[q.taskFamily||q.modelId||q.topic]||0;
+   const family=q.taskFamily||q.modelId||q.topic;
+   if(tc<topicLimit&&fc<typeLimit&&fam<familyLimit){picked.push(q);topicCounts[q.topic]=tc+1;typeCounts[q.type]=fc+1;familyCounts[family]=fam+1}
   }
   if(picked.length>=count)break;
  }
