@@ -13,21 +13,21 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con un prof
 - Otto aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica; dati e previsioni; relazioni e funzioni.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
 - Archivio generato di **1.000 esercizi per sessione**, distribuiti tra le otto aree e quattro livelli; ogni avvio crea una banca varia e bilanciata per area.
-- Catalogo strutturato di **160 modelli didattici**, 20 per ciascuna area.
-- Sistema di template visivi dedicato (`js/visuals.js`): abaco, valore posizionale, linea dei numeri, bilancia, schieramenti, distribuzione, diagrammi parti-totale, griglie, linee, forme, calendario, monete, tabelle, grafici, pittogrammi, tacche di conteggio, insiemi, macchine e sequenze. Ogni modello identifica una specifica azione cognitiva (per esempio ricostruire un dato, interpretare il resto, individuare una regola da esempi o confrontare frequenze) ed è parametrizzato con dati variabili.
+- Catalogo strutturato di **176 modelli didattici**, 22 per ciascuna area.
+- Sistema di template visivi dedicato (`js/visuals.js`): abaco, valore posizionale, linea dei numeri, bilancia, schieramenti, distribuzione, diagrammi parti-totale, griglie, linee, forme, calendario, monete, tabelle, grafici, pittogrammi, tacche di conteggio, insiemi, macchine e sequenze. Ogni modello identifica una specifica azione cognitiva (per esempio ricostruire un dato, interpretare il resto, individuare una regola da esempi o confrontare frequenze) ed è parametrizzato con dati variabili. I 16 modelli aggiunti includono catene di calcolo, numerazioni all'indietro, gruppi di tre, confronto delle domande, percorsi codificati con svolte, lettura dell'orologio, resto, indovinelli numerici, pittogrammi con scala variabile e regole dedotte da coppie.
 - I modelli sono mescolati con i generatori preesistenti: il catalogo amplia la varietà, ma non costituisce ancora una banca di 1.000 strutture cognitive indipendenti. Le varianti dello stesso modello restano esercizi della stessa famiglia.
 - Selezione delle sessioni senza ripetizioni già svolte sul dispositivo; nel livello facile alterna modelli catalogati e generatori di base, privilegiando famiglie di esercizio e argomenti diversi prima di riproporre una stessa struttura.
 - Tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
 - Generatori con dati e contesti variabili, esercizi inversi, problemi a uno o più passaggi, completamenti, confronti, schieramenti, stime, lettura di tabelle e grafici, probabilità intuitiva, regole, corrispondenze e vincoli.
 - Esercizi ispirati anche alle strutture didattiche del quaderno operativo *Matematica 2ª* di Pianetabambini.it (sequenze, valore posizionale, calcolo in colonna, gruppi uguali, schieramenti, misure e geometria), senza riprodurre le schede originali.
 - I livelli avanzato ed esperto introducono ampliamenti come perimetro, simmetria, analisi di dati, eventi casuali, relazioni e ragionamento con più vincoli.
-- Suggerimenti, spiegazioni e passaggi di soluzione dopo la risposta.
+- Suggerimenti, spiegazioni e passaggi di soluzione dopo la risposta. Il visual di supporto è nascosto fino all'invio della risposta.
 - Progressi salvati localmente sul dispositivo (localStorage); nessun account o backend.
 - PWA e service worker per l'uso offline dopo il primo caricamento.
 
 ## Struttura
 - `index.html`: struttura della pagina, navigazione e gestione delle sessioni.
-- `js/exercises.js`: generatore, archivio da 1.000 esercizi, 160 modelli didattici (20 per area) e metadati.
+- `js/exercises.js`: generatore, archivio da 1.000 esercizi, 176 modelli didattici (22 per area) e metadati.
 - `js/visuals.js`: sistema separato di template visivi; sceglie una rappresentazione in base a modello, area e consegna e la renderizza senza dipendenze esterne.
 
 ### Template visivi
