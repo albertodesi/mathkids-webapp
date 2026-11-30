@@ -4,7 +4,49 @@
 (() => {
  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)];
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
- const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,domain:({calcolo:"Numeri",tabelline:"Numeri",problemi:"Numeri",geometria:"Spazio e figure",misure:"Grandezza e misura",logica:"Relazioni e funzioni",dati:"Dati e previsioni",relazioni:"Relazioni e funzioni"})[ar]||ar,topic,skill,level:L,type,taskFamily:type,prompt,data,answer:String(answer),solutionSteps:steps,hint,explanation,sourceReference:"Esercizio originale generato da regole; progettazione orientata alle competenze di classe seconda e alle tipologie della guida INVALSI Grado 2 (2025). Nessun quesito ufficiale o materiale editoriale è riprodotto."});
+ // Linguaggio pensato per bambini di seconda: frasi brevi, verbi concreti,
+ // una richiesta alla volta. Si applica a consegne, aiuti e spiegazioni.
+ const childText=value=>{
+  if(typeof value!=="string")return value;
+  let t=value;
+  t=t.replace(/La macchina aggiunge (\\d+)\\. In ingresso entra (\\d+)\\. Quale numero esce\\?/gi,"Parti da $2. Aggiungi $1. Quale numero ottieni?");
+  t=t.replace(/La macchina moltiplica per (\\d+)\\. Se entra (\\d+), (?:quale numero esce|esce ___)\\?/gi,"Parti da $2. Moltiplica per $1. Quale numero ottieni?");
+  t=t.replace(/Se entra (\\d+), esce ___/gi,"Se parti da $1, quale numero ottieni? ___");
+  t=t.replace(/In ingresso entra (\\d+)/gi,"Parti dal numero $1");
+  t=t.replace(/quale numero esce\\?/gi,"quale numero ottieni?");
+  t=t.replace(/La macchina raddoppia ogni numero/gi,"La macchina calcola il doppio");
+  t=t.replace(/La macchina raddoppia/gi,"Raddoppia il numero");
+  t=t.replace(/La macchina triplica/gi,"Moltiplica il numero per 3");
+  t=t.replace(/La macchina moltiplica per (\\d+)/gi,"Moltiplica il numero per $1");
+  t=t.replace(/applica la stessa trasformazione/gi,"segui la stessa regola");
+  t=t.replace(/trasformazione/gi,"regola");
+  t=t.replace(/corrispondenza/gi,"collegamento");
+  t=t.replace(/vincoli/gi,"condizioni");
+  t=t.replace(/frequenza/gi,"numero di volte");
+  t=t.replace(/plausibile/gi,"possibile");
+  t=t.replace(/individua/gi,"trova");
+  t=t.replace(/individuare/gi,"trovare");
+  t=t.replace(/consecutivi/gi,"vicini");
+  t=t.replace(/termine successivo/gi,"numero che viene dopo");
+  t=t.replace(/termine/gi,"numero");
+  t=t.replace(/equivalente/gi,"uguale");
+  t=t.replace(/equivalenza/gi,"uguaglianza");
+  t=t.replace(/scomponi/gi,"dividi in parti");
+  t=t.replace(/scomposizione/gi,"divisione in parti");
+  t=t.replace(/operazioni inverse/gi,"operazioni che annullano l'una l'altra");
+  t=t.replace(/operazione inversa/gi,"operazione contraria");
+  t=t.replace(/ordine crescente/gi,"ordine dal più piccolo al più grande");
+  t=t.replace(/ordine decrescente/gi,"ordine dal più grande al più piccolo");
+  t=t.replace(/soddisfa/gi,"rispetta");
+  t=t.replace(/selezionare/gi,"scegliere");
+  t=t.replace(/ricavare/gi,"trovare");
+  t=t.replace(/valutare/gi,"capire");
+  t=t.replace(/comporre/gi,"mettere insieme");
+  t=t.replace(/categoria/gi,"gruppo");
+  t=t.replace(/quantità/gi,"numero");
+  return t;
+ };
+ const base=(ar,topic,skill,L,type,prompt,data,answer,steps,hint,explanation)=>({id:ar+"-"+topic+"-"+Math.random().toString(36).slice(2,9),grade:"2 primaria",area:ar,domain:({calcolo:"Numeri",tabelline:"Numeri",problemi:"Numeri",geometria:"Spazio e figure",misure:"Grandezza e misura",logica:"Relazioni e funzioni",dati:"Dati e previsioni",relazioni:"Relazioni e funzioni"})[ar]||ar,topic,skill,level:L,type,taskFamily:type,prompt:childText(prompt),data,answer:String(answer),solutionSteps:Array.isArray(steps)?steps.map(childText):steps,hint:childText(hint),explanation:childText(explanation),sourceReference:"Esercizio originale generato da regole; progettazione orientata alle competenze di classe seconda e alle tipologie della guida INVALSI Grado 2 (2025). Nessun quesito ufficiale o materiale editoriale è riprodotto."});
  const num=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"numeric-input",p,{},a,st,h,e);
  const gap=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"fill-gap",p,{},a,st,h,e);
  const tf=(ar,t,s,L,p,a,st,h,e)=>base(ar,t,s,L,"true-false",p,{},a?"Vero":"Falso",st,h,e);
