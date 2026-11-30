@@ -569,7 +569,7 @@
    case "model": {a=rnd(3,9);b=rnd(2,7);return mc(m.area,m.topic,m.skill,L,"Quale schema rappresenta "+a+" gruppi da "+b+" oggetti?",a+" × "+b,[a+" + "+b,a+" − "+b,b+" − "+a],["Cerca gruppi tutti della stessa grandezza."],"Gruppi uguali si rappresentano con una moltiplicazione.","La moltiplicazione rappresenta il numero di gruppi per la quantità in ciascun gruppo.");}
    case "classify": {return mc(m.area,m.topic,m.skill,L,"Quale figura ha sempre quattro lati?", "Quadrilatero",["Triangolo","Pentagono","Esagono"],["Collega il nome al numero dei lati."],"Il prefisso quadri- richiama il numero quattro.","Un quadrilatero è un poligono con quattro lati.");}
    case "symmetry": {return tf(m.area,m.topic,m.skill,L,"Una figura può essere divisa in due parti speculari da un asse di simmetria.",true,["Immagina di piegare la figura lungo l'asse."],"Le due parti devono sovrapporsi.","Un asse di simmetria divide una figura in due parti speculari.");}
-   case "path": {a=rnd(1,4);b=rnd(1,4);return num(m.area,m.topic,m.skill,L,"Parti da una casella. Avanza "+a+" caselle e poi altre "+b+". Quante caselle percorri in tutto?",a+b,["Somma i due tratti del percorso."],"Unisci i due spostamenti nella stessa direzione.","La lunghezza del percorso è la somma dei tratti.");}
+   case "path": {a=rnd(1,4);b=rnd(1,4);return num(m.area,m.topic,m.skill,L,"Parti da una casella. Avanza "+a+(a===1?" casella":" caselle")+" e poi altre "+b+(b===1?" casella":" caselle")+". Quante caselle percorri in tutto?",a+b,["Somma i due tratti del percorso."],"Unisci i due spostamenti nella stessa direzione.","La lunghezza del percorso è la somma dei tratti.");}
    case "solid": {return mc(m.area,m.topic,m.skill,L,"Quale solido ha una superficie curva e due basi circolari?", "Cilindro",["Cubo","Piramide","Sfera"],["Pensa alla forma di una lattina."],"Le due basi sono cerchi.","Il cilindro ha due basi circolari e una superficie laterale curva.");}
    case "compose": {a=rnd(2,5);return num(m.area,m.topic,m.skill,L,"Una figura è formata da "+a+" quadrati uguali separati. Quanti quadrati la compongono?",a,["Conta le unità quadrate."],"Ogni tassello è un quadrato.","La composizione si descrive contando le figure elementari.");}
    case "position": {const d=pick(["sopra","sotto","a destra","a sinistra"]);const op={"sopra":"sotto","sotto":"sopra","a destra":"a sinistra","a sinistra":"a destra"};return mc(m.area,m.topic,m.skill,L,"Se un oggetto è "+d+" rispetto a un altro, dove si trova il secondo rispetto al primo?",op[d],[d,"davanti","dietro"],["Inverti il punto di vista."],"Scambia i due oggetti e ribalta la relazione.","Le relazioni spaziali dipendono dal riferimento e dal punto di vista.");}
@@ -664,7 +664,7 @@
   const nums=(q.prompt.match(/\d+/g)||[]).map(Number);
   if(["TAB-01","TAB-08","TAB-15","TAB-21"].includes(model.id)){const rows=nums[0]||3;const cols=model.id==="TAB-08"?Math.floor((nums[1]||12)/rows):(nums[1]||4);q.visual={kind:"array",rows:Math.min(10,rows),cols:Math.max(1,Math.min(10,cols))};}
   else if(model.id==="GEO-03") {const m=q.prompt.match(/Vai (\d+) caselle a destra e poi (\d+) caselle in alto/);q.visual={kind:"grid-path",right:Number(m?.[1]||2),up:Number(m?.[2]||2)};}
-  else if(model.area==="dati"&&["DAT-01","DAT-02","DAT-03","DAT-04","DAT-07","DAT-08","DAT-09","DAT-13"].includes(model.id))q.visual={kind:"bars",values:nums.slice(0,4).map((v,i)=>({label:["A","B","C","D"][i],value:v}))};
+  else if(model.area==="dati"&&["DAT-01","DAT-02","DAT-03","DAT-04","DAT-07","DAT-13"].includes(model.id))q.visual={kind:"bars",values:nums.slice(0,4).map((v,i)=>({label:["A","B","C","D"][i],value:v}))};
   else if(model.id==="MIS-02"||model.id==="MIS-13"||model.id==="MIS-21") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
   else if(model.id==="MIS-03")q.visual={kind:"measure-compare",options:q.data?.options||[],answer:q.answer};
    else if(model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
@@ -676,7 +676,7 @@
    else if(model.id==="GEO-22")q.visual={kind:"line-types"};
    else if(model.id==="MIS-22")q.visual={kind:"money",values:nums.slice(0,2)};
    else if(model.id==="LOG-21")q.visual={kind:"sequence",values:nums.slice(0,5)};
-   else if(model.id==="DAT-21")q.visual={kind:"pictogram",values:nums.slice(0,2)};
+   else if(model.id==="DAT-21")q.visual={kind:"pictogram-scale",count:nums[0]||3,value:nums[1]||2};
    else if(model.id==="DAT-22")q.visual={kind:"bars",values:[{label:"Nuoto",value:nums[0]||1},{label:"Ciclismo",value:nums[1]||1}]};
    else if(model.id==="REL-21")q.visual={kind:"machine",input:nums[1],operation:"+"+(nums[0]||0),output:Number(q.answer)};
   else if(model.id==="GEO-01"||model.id==="GEO-07"||model.id==="GEO-13"){const name=q.prompt.match(/triangolo|quadrilatero|pentagono|esagono/i)?.[0]?.toLowerCase();const sidesByName={triangolo:3,quadrilatero:4,pentagono:5,esagono:6};q.visual={kind:"polygon",sides:sidesByName[name]||Math.max(3,Math.min(6,nums[0]||4))};}
