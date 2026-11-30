@@ -1,0 +1,13 @@
+{
+  "name": "mathkids-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based maths practice app for primary school",
+  "scripts": {
+    "test": "node tests/engine.test.cjs",
+    "test:e2e": "node tests/user-simulation.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
