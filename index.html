@@ -15,7 +15,7 @@
  <div class="class-gate-card">
   <div class="pill">BENVENUTO IN MATHKIDS</div>
   <h1 id="classGateTitle">In che classe sei?</h1>
-  <p class="muted">Scegli la tua classe: useremo questa informazione per organizzare il tuo percorso di matematica.</p>
+  <p class="muted">Scegli la tua classe per tenere traccia del percorso. I contenuti sono calibrati principalmente sulla seconda primaria.</p>
   <div class="class-options" role="group" aria-label="Seleziona la classe">
    <button class="class-option" type="button" data-grade="1" aria-label="Seleziona la classe"><strong>1ª</strong><span>Elementare</span></button><button class="class-option" type="button" data-grade="2" aria-label="Seleziona la classe"><strong>2ª</strong><span>Elementare</span></button><button class="class-option" type="button" data-grade="3" aria-label="Seleziona la classe"><strong>3ª</strong><span>Elementare</span></button><button class="class-option" type="button" data-grade="4" aria-label="Seleziona la classe"><strong>4ª</strong><span>Elementare</span></button><button class="class-option" type="button" data-grade="5" aria-label="Seleziona la classe"><strong>5ª</strong><span>Elementare</span></button>
   </div>
@@ -66,7 +66,7 @@ const areaKeys=["calcolo","tabelline","problemi","geometria","misure","logica","
 const historyKey="mathkids-exercise-history-v1";
 function readExerciseHistory(){try{return new Set(JSON.parse(localStorage.getItem(historyKey)||"[]"))}catch{return new Set()}}
 const seenExercisePrompts=readExerciseHistory();
-function exerciseSignature(q){return q.area+"|"+q.level+"|"+q.prompt.toLowerCase().replace(/\\s+/g," ").trim()}
+function exerciseSignature(q){return q.area+"|"+q.level+"|"+q.prompt.toLowerCase().replace(/\s+/g," ").trim()}
 function rememberExercise(q){seenExercisePrompts.add(exerciseSignature(q));if(seenExercisePrompts.size>5000){const keep=[...seenExercisePrompts].slice(-3500);seenExercisePrompts.clear();keep.forEach(x=>seenExercisePrompts.add(x))}try{localStorage.setItem(historyKey,JSON.stringify([...seenExercisePrompts]))}catch{}}
 function chooseDiverse(pool,count){
  const candidates=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q)));
@@ -103,7 +103,7 @@ function chooseDiverse(pool,count){
 $("#bankCount").textContent=exerciseBank.generated.toLocaleString("it-IT")+" esercizi · "+MathKidsEngine.taskModels.length+" modelli didattici";
 const storeKey="mathkids-progress-v2";
 function readStats(){try{return JSON.parse(localStorage.getItem(storeKey))||{done:0,correct:0,days:[]}}catch{return{done:0,correct:0,days:[]}}}
-function saveStats(n){const s=readStats();s.done+=n;s.correct+=score;const d=new Date().toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);localStorage.setItem(storeKey,JSON.stringify(s));renderStats()}
+function saveStats(n){const s=readStats();s.done+=n;s.correct+=score;const d=new Date().toLocaleDateString("sv-SE");if(!s.days.includes(d))s.days.push(d);localStorage.setItem(storeKey,JSON.stringify(s));renderStats()}
 function renderStats(){const s=readStats();$("#totalDone").textContent=s.done;$("#accuracy").textContent=s.done?Math.round(s.correct/s.done*100)+"%":"—";$("#activeDays").textContent=s.days.length}
 function show(id){["home","quiz","results"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id))}
 const areaNames={calcolo:"NUMERI E CALCOLO",tabelline:"TABELLINE E DIVISIONI",problemi:"PROBLEMI",geometria:"GEOMETRIA",misure:"MISURE E TEMPO",logica:"LOGICA",dati:"DATI E PREVISIONI",relazioni:"RELAZIONI E FUNZIONI"};
@@ -119,8 +119,8 @@ function renderQuestion(){const item=questions[index];answered=false;$("#counter
  else if(item.type==="ordering"){const note=document.createElement("p");note.className="small";note.textContent="Elementi: "+item.data.items.join(" · ");$("#answers").append(note,makeInput(item))}
  else $("#answers").append(makeInput(item));
 }
-function normalize(v){return String(v).trim().toLowerCase().replace(",",".").replace(/\s+/g,"")}
-function answer(value,button){if(answered)return;const item=questions[index];let given=String(value).trim();if(item.type==="ordering")given=given.split(/[,;\s]+/).filter(Boolean).join("|");const ok=normalize(given)===normalize(item.answer);answered=true;renderVisual(item);if(ok)score++;$(".answer").forEach(b=>{b.disabled=true;if(normalize(b.textContent)===normalize(item.answer))b.classList.add("correct")});if(button){if(!ok)button.classList.add("wrong")}else{const input=$("#freeAnswer");if(input){input.disabled=true;input.style.borderColor=ok?"#76b879":"#ef987e"}const confirm=$("#answers .primary");if(confirm)confirm.disabled=true}
+function normalize(v){const value=String(v).trim().toLowerCase().replace(",",".").replace(/\s+/g,"");if(/^\d{1,2}:\d{2}$/.test(value))return value.padStart(5,"0");return value}
+function answer(value,button){if(answered)return;const item=questions[index];let given=String(value).trim();if(!given){const box=$("#feedback");box.className="feedback";box.textContent="Scrivi una risposta per continuare.";return;}if(item.type==="ordering")given=given.split(/[,;\s]+/).filter(Boolean).join("|");const ok=normalize(given)===normalize(item.answer);answered=true;renderVisual(item);if(ok)score++;$(".answer").forEach(b=>{b.disabled=true;if(normalize(b.textContent)===normalize(item.answer))b.classList.add("correct")});if(button){if(!ok)button.classList.add("wrong")}else{const input=$("#freeAnswer");if(input){input.disabled=true;input.style.borderColor=ok?"#76b879":"#ef987e"}const confirm=$("#answers .primary");if(confirm)confirm.disabled=true}
  const box=$("#feedback");box.className="feedback "+(ok?"good":"");box.replaceChildren();const title=document.createElement("b");title.textContent=ok?"Esatto! 🎉":"Riproviamo a capire 💪";box.append(title);const explain=document.createElement("p");explain.textContent=item.explanation;box.append(explain);if(!ok){const correct=document.createElement("p");correct.textContent="Una possibile risposta corretta: "+item.answer.replaceAll("|",", ");box.append(correct)}const hint=document.createElement("p");hint.textContent="Strategia: "+item.hint;box.append(hint);if(item.solutionSteps?.length){const ol=document.createElement("ol");ol.className="steps";item.solutionSteps.forEach(s=>{const li=document.createElement("li");li.textContent=s;ol.append(li)});box.append(ol)}$("#nextBtn").disabled=false;$("#scoreLive").textContent="Punteggio: "+score}
 function finish(){saveStats(questions.length);show("results");$("#resultScore").textContent=score+"/"+questions.length;$("#resultPercent").textContent=Math.round(score/questions.length*100)+"%";$("#resultLevel").textContent=gradeNames[schoolGrade]+" · "+levels[level];const p=score/questions.length;$("#resultEmoji").textContent=p>=.8?"🏆":p>=.5?"⭐":"🌱";$("#resultTitle").textContent=p>=.8?"Grandissimo lavoro!":p>=.5?"Bel lavoro!":"Continua ad allenarti!";$("#resultText").textContent=p>=.8?"Hai dimostrato attenzione e ottime strategie.":p>=.5?"Stai facendo progressi: riprova per migliorare ancora.":"Gli errori aiutano a imparare. Riprova con calma."}
 $("#nextBtn").addEventListener("click",()=>{if(index<questions.length-1){index++;renderQuestion()}else finish()});$("#backBtn").addEventListener("click",()=>show("home"));$("#homeBtn").addEventListener("click",()=>show("home"));$("#againBtn").addEventListener("click",()=>start(selectedArea,isDaily));$("#dailyBtn").addEventListener("click",()=>start("daily",true));
