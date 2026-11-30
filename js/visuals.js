@@ -59,7 +59,7 @@
   if(v.kind==="sequence"){(vals.length?vals:[2,4,6,8]).slice(0,5).forEach(x=>board.append(chip(x)));board.append(chip("?"));say("Osserva che cosa cambia da un numero al successivo.");done();return;}
   if(v.kind==="grid"){const g=$("div","visual-grid");g.style.gridTemplateColumns="repeat(6,26px)";for(let i=0;i<36;i++){const c=$("button","visual-cell counter-cell");c.type="button";if(i===30)c.classList.add("marked");g.append(c);}board.append(g);say("Segui le caselle per immaginare un percorso.");done();return;}
 
-  const n=(q.prompt.match(/\d+/g)||[]).map(Number),card=x=>$("span","mk-v-card",String(x));
+  const card=x=>$("span","mk-v-card",String(x));
   if(v.kind==="abacus"){const a=n[0]||4,b=n[1]||3;[[a,"DECINE"],[b,"UNITÀ"]].forEach(([k,label])=>{const rod=$("div","mk-v-rod");for(let i=0;i<Math.min(k,9);i++)rod.append($("i","mk-v-bead"));rod.append($("small","",label));board.append(rod);});say("Ogni pallina nelle decine vale 10. Ogni pallina nelle unità vale 1.");done();return;}
   if(v.kind==="number-cards"){const x=Number(q.answer)||42,t=Math.floor(x/10)*10;board.append(card(t),card("+"),card(x%10),card("="),card(x));say("Le decine e le unità formano il numero.");done();return;}
   if(v.kind==="numberline-hops"){const x=n[0]||10,count=n[1]||3,step=n[2]||2;for(let i=0;i<=count;i++)board.append(card(x+i*step));say("Ogni salto aggiunge "+step+". Segui i salti da sinistra a destra.");done();return;}
