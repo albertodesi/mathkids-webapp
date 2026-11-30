@@ -37,6 +37,7 @@ Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia 
 
 ## Riferimenti didattici
 - [INVALSI – Guida alla lettura della prova di Matematica, classe II primaria, a.s. 2020/21](https://www.invalsi.it/wp-content/uploads/2024/09/2.-Guida-alla-lettura-Prova-di-Matematica-classe-II-primaria-Fascicolo-1-Guida_alla_lettura_MAT_G02_MS2021.pdf)
+- [INVALSI – Guida alla lettura della prova di Matematica, Grado 2, a.s. 2024/2025](https://www.invalsi.it/wp-content/uploads/2025/09/Guida_MAT_G02_MS2025.pdf)
 - [I.C. Pascoli – Prova di matematica per seconde (2025)](https://istitutocomprensivopascoli.edu.it/wp-content/uploads/2025/06/Prova-di-matematica-seconde-1.pdf)
 - [OILER – Matematica seconda primaria](https://it.oiler.education/scuola/materiali/primaria/matematica-seconda-elementare)
 - [Istituto Comprensivo Pascoli – Matematica classe seconda](https://istitutocomprensivopascoli.edu.it/scheda-didattica/matematica-classe-seconda/)
