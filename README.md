@@ -26,8 +26,12 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con un prof
 - PWA e service worker per l'uso offline dopo il primo caricamento.
 
 ## Struttura
-- `index.html`: interfaccia e gestione delle sessioni.
-- `js/exercises.js`: generatore, archivio da 1.000 esercizi e metadati didattici.
+- `index.html`: struttura della pagina, navigazione e gestione delle sessioni.
+- `js/exercises.js`: generatore, archivio da 1.000 esercizi, 128 modelli didattici e metadati.
+- `js/visuals.js`: sistema separato di template visivi; sceglie una rappresentazione in base a modello, area e consegna e la renderizza senza dipendenze esterne.
+
+### Template visivi
+Il renderer è organizzato per famiglie riutilizzabili: schieramenti e gruppi, linea dei numeri/righello, schema parti-totale, grafici a colonne, pittogrammi, monete, orologio interattivo, figure geometriche/simmetria, macchine input-output, sequenze e percorsi su griglia. I modelli possono specificare un visual esplicito; in assenza di questo il renderer applica una regola di inferenza basata su area e argomento. Le rappresentazioni sono un supporto didattico e vanno controllate per coerenza con il singolo esercizio.
 
 Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia di esercizio e, quando proviene dal catalogo, un identificativo stabile del modello didattico. Include inoltre risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti orientano la scelta degli ambiti, delle competenze e delle tipologie, non sono una banca dati da cui vengono copiati gli esercizi. La guida INVALSI 2025 è usata come riferimento per la copertura degli ambiti e delle dimensioni; non implica che MathKids replichi la prova o ne costituisca una simulazione ufficiale.
 
