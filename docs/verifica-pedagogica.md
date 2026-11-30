@@ -141,3 +141,36 @@ L'interfaccia e il renderer visivo sono stati separati: `index.html` mantiene la
 Il sistema riutilizza i visual espliciti già presenti nei modelli e aggiunge un'inferenza di fallback basata su area, argomento e consegna. Questo evita che la maggior parte degli esercizi rimanga priva di una rappresentazione, ma non equivale ancora a una validazione semantica automatica di ogni visual: i modelli con dati complessi (in particolare tabelle, calendari, probabilità e problemi a più passaggi) richiedono ancora una revisione puntuale per associare il disegno ai dati esatti del quesito.
 
 **Verifica tecnica:** sintassi JavaScript controllata per `exercises.js`, `visuals.js`, script inline di `index.html` e `sw.js`. Il service worker è aggiornato alla cache `mathkids-v19` e include il nuovo modulo visivo.
+
+## 12. Estensione del catalogo a 160 modelli e refactoring visivo
+
+Il catalogo attuale contiene **160 modelli: 20 per ciascuna delle otto famiglie**. Sono stati aggiunti quattro modelli per area:
+
+- **Calcolo:** abaco decine/unità; lettura del numero in parole; salti sulla linea; uguaglianze in equilibrio.
+- **Tabelline:** schieramenti con oggetti; distribuzione visuale; prodotto da righe/colonne; famiglia moltiplicazione-divisione.
+- **Problemi:** schema parti-totale; ordine delle azioni; selezione dei dati; confronto di strategie.
+- **Geometria:** tipi di linee; perimetro su griglia; composizione di figure; coordinate su griglia.
+- **Misure:** confronto di masse; capacità di contenitori; calendario settimanale; pagamento con monete.
+- **Logica:** classificazione per due proprietà; pattern figurali; ordinamento da indizi; percorsi codificati.
+- **Dati:** segni di conteggio; tabelle; costruzione/lettura di grafici; confronto intuitivo di possibilità.
+- **Relazioni:** tabella ingresso-uscita; macchina a due passaggi; coppie secondo una regola; macchina inversa.
+
+Ogni nuovo modello ha un identificativo stabile da 17 a 20 nel prefisso della propria area e un template visivo assegnato. Il renderer gestisce abaco, schede decimali, linea con salti, bilancia, schieramenti, distribuzione, diagrammi parti-totale, passaggi, linee, griglie, forme, contenitori, calendario, monete, insiemi, pattern, tacche, tabelle, grafici, sacchetto probabilistico e macchine input-output.
+
+### Fonti consultate e criteri adottati
+
+- **INVALSI, Guida alla lettura Matematica classe II, a.s. 2020/21:** struttura della prova e distribuzione dei quesiti tra Numeri, Spazio e figure, Dati e previsioni; distinzione tra conoscere, risolvere problemi e argomentare.
+- **I.C. Pascoli, prova di matematica per seconde (2025):** esempi di numero mancante, scelta dell'operazione, relazioni, segmenti, coordinate, classificazione, grafici, percorsi, probabilità intuitiva, ordinamento e valore posizionale.
+- **Maestra Lu (2020 e diario di aprile 2026):** calcolo mentale, decine, problemi, euro, orologio, tabelline, rappresentazioni concrete, catene di calcolo e attenzione alla comprensione del testo.
+- **La Teca Didattica:** progressione numerica, calcolo mentale, pari/dispari, sequenze, algoritmi per problemi, misure, peso, righello, orologio, dati e istogrammi.
+- **Maestra MG:** amici del 10, numeri entro 100, calcolo in colonna, sequenze, parte mancante, problemi illustrati, moltiplicazione come addizione ripetuta, divisione come distribuzione, geometria e simmetria.
+- **Pianetabambini:** copertura complessiva del programma della seconda tra numeri, operazioni, problemi, geometria, misure, relazioni, dati e previsioni.
+- **MIM, Indicazioni Nazionali 2025:** riferimento di cornice per problem solving, rappresentazioni, strumenti, dati e ragionamento; gli obiettivi specifici riportati al termine della classe terza non sono stati trasformati in prerequisiti obbligatori di seconda.
+
+I materiali dei siti didattici sono stati usati per individuare famiglie di attività e modi di rappresentazione; le consegne e i generatori sono originali e non riproducono testi, immagini o impaginazioni delle schede. YouMath, OILER e il PDF del curricolo I.C. Sonofri, già presenti tra i riferimenti del progetto, non sono risultati integralmente accessibili in questa sessione e non vengono presentati come fonti verificate.
+
+### Controlli tecnici e limiti
+
+La verifica automatica ha confermato 160 modelli, 20 per area, e la generazione di una banca da 1.000 esercizi con 1.000 prompt testualmente distinti. I 32 nuovi modelli sono stati campionati e non hanno mostrato risposte mancanti o opzioni multiple non valide nei campioni esaminati. Il catalogo è ancora una raccolta di generatori parametrizzati: non equivale a 160 abilità completamente indipendenti né a una validazione didattica esterna. Alcuni template (per esempio schede di strategia, insiemi e forme composte) sono rappresentazioni schematiche e richiedono ancora prove d'uso e revisione docente per verificarne l'efficacia e la corrispondenza visiva puntuale.
+
+**Cache PWA:** aggiornata a `mathkids-v20` e inclusione del modulo `js/visuals.js`.
