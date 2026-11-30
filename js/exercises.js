@@ -9,15 +9,15 @@
  const childText=value=>{
   if(typeof value!=="string")return value;
   let t=value;
-  t=t.replace(/La macchina aggiunge (\\d+)\\. In ingresso entra (\\d+)\\. Quale numero esce\\?/gi,"Parti da $2. Aggiungi $1. Quale numero ottieni?");
-  t=t.replace(/La macchina moltiplica per (\\d+)\\. Se entra (\\d+), (?:quale numero esce|esce ___)\\?/gi,"Parti da $2. Moltiplica per $1. Quale numero ottieni?");
-  t=t.replace(/Se entra (\\d+), esce ___/gi,"Se parti da $1, quale numero ottieni? ___");
-  t=t.replace(/In ingresso entra (\\d+)/gi,"Parti dal numero $1");
-  t=t.replace(/quale numero esce\\?/gi,"quale numero ottieni?");
+  t=t.replace(/La macchina aggiunge (\d+)\. In ingresso entra (\d+)\. Quale numero esce\?/gi,"Parti da $2. Aggiungi $1. Quale numero ottieni?");
+  t=t.replace(/La macchina moltiplica per (\d+)\. Se entra (\d+), (?:quale numero esce|esce ___)\?/gi,"Parti da $2. Moltiplica per $1. Quale numero ottieni?");
+  t=t.replace(/Se entra (\d+), esce ___/gi,"Se parti da $1, quale numero ottieni? ___");
+  t=t.replace(/In ingresso entra (\d+)/gi,"Parti dal numero $1");
+  t=t.replace(/quale numero esce\?/gi,"quale numero ottieni?");
   t=t.replace(/La macchina raddoppia ogni numero/gi,"La macchina calcola il doppio");
   t=t.replace(/La macchina raddoppia/gi,"Raddoppia il numero");
   t=t.replace(/La macchina triplica/gi,"Moltiplica il numero per 3");
-  t=t.replace(/La macchina moltiplica per (\\d+)/gi,"Moltiplica il numero per $1");
+  t=t.replace(/La macchina moltiplica per (\d+)/gi,"Moltiplica il numero per $1");
   t=t.replace(/applica la stessa trasformazione/gi,"segui la stessa regola");
   t=t.replace(/trasformazione/gi,"regola");
   t=t.replace(/corrispondenza/gi,"collegamento");
