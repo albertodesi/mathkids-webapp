@@ -179,3 +179,28 @@ I materiali dei siti didattici sono stati usati per individuare famiglie di atti
 La verifica automatica ha confermato 160 modelli, 20 per area, e la generazione di una banca da 1.000 esercizi con 1.000 prompt testualmente distinti. I 32 nuovi modelli sono stati campionati e non hanno mostrato risposte mancanti o opzioni multiple non valide nei campioni esaminati. Il catalogo è ancora una raccolta di generatori parametrizzati: non equivale a 160 abilità completamente indipendenti né a una validazione didattica esterna. Alcuni template (per esempio schede di strategia, insiemi e forme composte) sono rappresentazioni schematiche e richiedono ancora prove d'uso e revisione docente per verificarne l'efficacia e la corrispondenza visiva puntuale.
 
 **Cache PWA:** aggiornata a `mathkids-v20` e inclusione del modulo `js/visuals.js`.
+
+
+## 13. Revisione trasversale di consegne, aiuti e visual (30 novembre 2026)
+
+A seguito delle segnalazioni su esempi visivi che mostravano operazioni incompatibili con la consegna, è stata eseguita una nuova revisione trasversale del motore e del flusso di risposta.
+
+### Regole applicate
+1. **Nessuna soluzione prima della risposta:** il riquadro visivo resta vuoto durante la lettura e la risposta. La rappresentazione guidata viene mostrata soltanto dopo l'invio della risposta, insieme al feedback. In questo modo nessun modello può anticipare il risultato attraverso un'uguaglianza, una macchina input-output o una rappresentazione già completata.
+2. **Visual non inferiti solo dall'area:** sono state rimosse le assegnazioni automatiche generiche per intere aree (per esempio un diagramma parti-totale per ogni esercizio di calcolo o un grafico per ogni esercizio sui dati). Se non esiste un template riconosciuto e coerente, il visual non viene mostrato.
+3. **Aggiunta e sottrazione distinte:** lo schema parti-totale usa l'addizione per unire quantità e la sottrazione quando la consegna chiede ciò che resta o viene tolto.
+4. **Esercizi di ordinamento:** gli elementi vengono mescolati prima di essere presentati; la sequenza già ordinata non viene mostrata come punto di partenza.
+5. **Feedback dopo l'invio:** strategia, spiegazione, passaggi e risposta corretta sono disponibili solo dopo che il bambino ha risposto.
+
+### Verifiche automatiche
+- Motore e renderer JavaScript: sintassi verificata.
+- Script inline dell'interfaccia: sintassi verificata.
+- Campione di 24.000 esercizi generati su tutte le otto aree e quattro livelli.
+- 160 modelli censiti, 20 per area.
+- 10.578 domande a scelta multipla nel campione: nessuna con opzioni duplicate, numero di opzioni errato o risposta corretta assente.
+- 221 esercizi di ordinamento nel campione: nessuno mostrato già nella sequenza corretta e nessun elemento duplicato.
+- Nessun prompt, risposta, aiuto o spiegazione vuoti nel campione.
+- Generazione di una banca da 1.000 esercizi: completa, con 1.000 prompt distinti.
+
+### Limiti della verifica
+I test sono automatici e basati su campionamento: non dimostrano che ogni possibile combinazione numerica sia didatticamente corretta. Non è stata svolta una prova con bambini né una validazione da parte di docenti. I visual dei singoli modelli vanno ancora verificati anche sul piano della leggibilità e dell'effettiva utilità didattica. La scelta prudenziale è non mostrare alcun visual prima della risposta e non mostrare un visual quando il renderer non riconosce un template specifico.
