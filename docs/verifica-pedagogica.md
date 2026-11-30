@@ -13,6 +13,24 @@
 
 **Conseguenza didattica:** per un alunno che frequenta la seconda primaria nel 2026/27, il riferimento curricolare principale resta il quadro 2012. Le nuove Indicazioni sono considerate come prospettiva di continuità, non come sostituzione retroattiva.
 
+## 1.1 Fonti didattiche aggiuntive per la classe seconda
+
+Le seguenti raccolte sono state aggiunte come riferimenti operativi per progettare e rivedere gli esercizi. Sono materiali didattici di supporto, non documenti normativi e non prove di validazione scientifica.
+
+- [Maestra Lu – Matematica classe seconda, schede didattiche miste](https://maestralu.altervista.org/matematica-classe-seconda-schede-didattiche/): schede miste che alternano calcolo mentale, numeri, tabelline, problemi, euro, orologio, grafici e geometria; la raccolta include attività di ripasso, consolidamento e quesiti in stile INVALSI. La sezione dedicata alla classe seconda comprende anche materiali sul doppio e giochi illustrati per le tabelline.
+- [La teca didattica – Classe seconda, anno 2016/17](https://www.latecadidattica.it/seconda2016/seconda-16-17.htm): percorso organizzato in unità di apprendimento e schede progressive. Sono presenti calcolo mentale entro 20/30/40/50, numeri e decine, addizioni e sottrazioni, pari/dispari, sequenze, problemi, percorsi in codice, misure, peso, righello, orologio, raccolta dati e istogrammi.
+- [Maestra MG – Seconda classe, matematica](https://maestramg.altervista.org/seconda-classe-matematica/): repertorio articolato su numeri, calcolo in riga e in colonna, problemi, sequenze, valore posizionale, pari/dispari, geometria, simmetria, tabelline, moltiplicazione come addizione ripetuta e divisione come distribuzione. Alcune schede propongono esplicitamente di leggere, comprendere e disegnare la situazione prima di scrivere l'addizione ripetuta e la moltiplicazione.
+
+### Indicazioni operative derivate dalle fonti
+
+1. Privilegiare consegne brevi, con verbi familiari: **conta, completa, colora, collega, osserva, scegli, calcola, disegna, rispondi**.
+2. Nei problemi, presentare una situazione concreta e una domanda chiara; quando utile, accompagnarla con un disegno o una rappresentazione prima di chiedere il calcolo.
+3. Costruire la progressione numerica per piccoli passi: amici del 10 e numeri entro 20, poi 30/40/50 e successivamente 100, secondo il percorso didattico.
+4. Per introdurre la moltiplicazione, partire da gruppi uguali e addizioni ripetute; per la divisione, partire dalla distribuzione concreta in parti uguali.
+5. Alternare esercizi brevi di calcolo mentale, sequenze, problemi, attività visive e giochi; evitare sessioni composte solo da domande testuali astratte.
+6. Usare misure, denaro, orologio, forme e dati attraverso oggetti e situazioni quotidiane.
+7. Le schede sono riferimenti per idee, progressione e tipologie: MathKids deve creare esercizi originali e non riprodurre testi, impaginazioni o immagini protette.
+
 ## 2. Copertura del catalogo
 
 Il motore contiene **104 modelli identificati**, 13 per ciascuna area:
