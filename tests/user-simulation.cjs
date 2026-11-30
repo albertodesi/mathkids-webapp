@@ -49,7 +49,7 @@ const server = http.createServer((req, res) => {
             if (root.querySelectorAll(".visual-cell,.mk-v-square").length !== expected) errors.push("TAB-08 griglia non coerente");
           }
           if (q.modelId === "MIS-20") {
-            const m = q.prompt.match(/usi (\d+) monete? da 2 euro e (\d+) monete? da 1 euro/);
+            const m = q.prompt.match(/usi (\d+) monet[ae] da 2 euro e (\d+) monet[ae] da 1 euro/);
             const coins = root.querySelectorAll(".mk-v-coin").length;
             if (!m || coins !== Math.min(Number(m[1]),8) + Math.min(Number(m[2]),8)) errors.push("MIS-20 monete visualizzate non coerenti");
           }
