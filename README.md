@@ -1,8 +1,13 @@
 # MathKids
 
-Web app leggera per esercitarsi in matematica nella scuola primaria, con riferimento prevalente alla **classe seconda**.
+Web app leggera per esercitarsi in matematica nella scuola primaria, con un profilo iniziale selezionabile dalla **prima alla quinta classe**. La selezione viene salvata sul dispositivo. La copertura didattica completa e calibrata per ciascuna classe è in fase di estensione: il catalogo attuale deriva ancora in larga parte dalla progettazione originaria per la seconda primaria.
 
 🚀 **[Apri MathKids](https://albertodesi.github.io/mathkids-webapp/)**
+
+## Profilo scolastico
+- All’avvio viene richiesta la classe frequentata (1ª–5ª primaria).
+- La classe selezionata resta memorizzata sul dispositivo e può essere cambiata dalla home.
+- **Nota importante:** la selezione del profilo è attiva, ma non equivale ancora a cinque curricoli distinti. I contenuti attuali non sono ancora stati integralmente rimappati e validati per tutte le classi; non vanno quindi considerati già calibrati dalla prima alla quinta.
 
 ## Cosa include
 - Otto aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica; dati e previsioni; relazioni e funzioni.
