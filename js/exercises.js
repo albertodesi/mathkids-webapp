@@ -526,10 +526,15 @@
   return q;
  }
  function generate(area,L){
-  if(Math.random()<0.94){const catalogQuestion=generateFromCatalog(area,L);if(catalogQuestion)return catalogQuestion;}
+  const easy=L===0;
+  // Nel livello facile il catalogo non deve monopolizzare la sessione:
+  // alterniamo modelli catalogati, esercizi contestuali e calcolo/ragionamento di base.
+  const catalogChance=easy?0.62:0.94;
+  if(Math.random()<catalogChance){const catalogQuestion=generateFromCatalog(area,L);if(catalogQuestion)return catalogQuestion;}
   const rich=["geometria","misure","logica","relazioni"].includes(area) ||
     (area==="tabelline"&&L===0);
-  if(rich && Math.random()<0.78){const q=generateExpanded(area,L);if(q)return q;}
+  const expandedChance=easy?0.68:0.78;
+  if(rich && Math.random()<expandedChance){const q=generateExpanded(area,L);if(q)return q;}
   return generateCore(area,L);
  }
  function generateSet(count=1000){
