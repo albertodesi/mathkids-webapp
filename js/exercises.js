@@ -662,12 +662,24 @@
   if(!q)return null;
   q.modelId=model.id;q.taskFamily=model.id;q.skill=model.skill;q.topic=model.topic;q.curricularBand=model.curricularBand;
   const nums=(q.prompt.match(/\d+/g)||[]).map(Number);
-  if(["TAB-01","TAB-08","TAB-15"].includes(model.id))q.visual={kind:"array",rows:Math.min(10,nums[0]||3),cols:Math.min(10,nums[1]||4)};
+  if(["TAB-01","TAB-08","TAB-15","TAB-21"].includes(model.id)){const rows=nums[0]||3;const cols=model.id==="TAB-08"?Math.floor((nums[1]||12)/rows):(nums[1]||4);q.visual={kind:"array",rows:Math.min(10,rows),cols:Math.max(1,Math.min(10,cols))};}
   else if(model.id==="GEO-03") {const m=q.prompt.match(/Vai (\d+) caselle a destra e poi (\d+) caselle in alto/);q.visual={kind:"grid-path",right:Number(m?.[1]||2),up:Number(m?.[2]||2)};}
   else if(model.area==="dati"&&["DAT-01","DAT-02","DAT-03","DAT-04","DAT-07","DAT-08","DAT-09","DAT-13"].includes(model.id))q.visual={kind:"bars",values:nums.slice(0,4).map((v,i)=>({label:["A","B","C","D"][i],value:v}))};
-  else if(model.id==="MIS-02"||model.id==="MIS-13") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
-  else if(model.id==="MIS-03"||model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
-  else if(model.id==="GEO-01"||model.id==="GEO-07"||model.id==="GEO-13")q.visual={kind:"polygon",sides:Math.max(3,Math.min(6,nums[0]||4))};
+  else if(model.id==="MIS-02"||model.id==="MIS-13"||model.id==="MIS-21") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
+  else if(model.id==="MIS-03")q.visual={kind:"measure-compare",options:q.data?.options||[],answer:q.answer};
+   else if(model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
+   else if(model.id==="DAT-08")q.visual={kind:"data-table",rows:nums[1]||2,perRow:nums[0]||3};
+   else if(model.id==="DAT-09")q.visual={kind:"products-compare",values:nums.slice(0,4)};
+   else if(model.id==="CAL-21")q.visual={kind:"operation-chain"};
+   else if(model.id==="TAB-21")q.visual={kind:"array"};
+   else if(model.id==="GEO-21")q.visual={kind:"route-grid"};
+   else if(model.id==="GEO-22")q.visual={kind:"line-types"};
+   else if(model.id==="MIS-22")q.visual={kind:"money",values:nums.slice(0,2)};
+   else if(model.id==="LOG-21")q.visual={kind:"sequence",values:nums.slice(0,5)};
+   else if(model.id==="DAT-21")q.visual={kind:"pictogram",values:nums.slice(0,2)};
+   else if(model.id==="DAT-22")q.visual={kind:"bars",values:[{label:"Nuoto",value:nums[0]||1},{label:"Ciclismo",value:nums[1]||1}]};
+   else if(model.id==="REL-21")q.visual={kind:"machine",input:nums[1],operation:"+"+(nums[0]||0),output:Number(q.answer)};
+  else if(model.id==="GEO-01"||model.id==="GEO-07"||model.id==="GEO-13"){const name=q.prompt.match(/triangolo|quadrilatero|pentagono|esagono/i)?.[0]?.toLowerCase();const sidesByName={triangolo:3,quadrilatero:4,pentagono:5,esagono:6};q.visual={kind:"polygon",sides:sidesByName[name]||Math.max(3,Math.min(6,nums[0]||4))};}
 
 
   const visualTemplates={
