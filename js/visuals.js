@@ -25,7 +25,7 @@
   return null;
  }
  function render(q,root){
-  root.replaceChildren();const v=infer(q);if(!v)return;const ns="http://www.w3.org/2000/svg";
+  root.replaceChildren();const v=infer(q);if(!v)return;const n=nums(q),ns="http://www.w3.org/2000/svg";
   const panel=$("div","hands-on"),head=$("b","hands-on-title","Osserva e prova"),hint=$("p","hands-on-hint"),board=$("div","mk-visual-board"),controls=$("div","hands-on-controls");
   board.style.cssText="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;min-height:80px";
   const say=t=>hint.textContent=t,btn=(t,fn)=>{const b=$("button","mini-control",t);b.type="button";b.addEventListener("click",fn);controls.append(b);};
