@@ -33,7 +33,7 @@ Le seguenti raccolte sono state aggiunte come riferimenti operativi per progetta
 
 ## 2. Copertura del catalogo
 
-Il motore contiene **104 modelli identificati**, 13 per ciascuna area:
+Il motore contiene **128 modelli identificati**, 16 per ciascuna area:
 - Numeri e calcolo
 - Tabelline e divisioni
 - Problemi
@@ -61,7 +61,7 @@ Sono stati considerati:
 Cinque generazioni indipendenti da 1.000 esercizi ciascuna sono state eseguite sul motore:
 - 5/5 banche complete da 1.000 esercizi.
 - 1.000 consegne testuali distinte in ciascuna banca.
-- 104/104 identificativi di modello effettivamente comparsi nel campione aggregato.
+- 128/128 identificativi di modello effettivamente comparsi nel campione aggregato.
 - 8/8 aree rappresentate in ogni banca.
 - Tutti i 32 abbinamenti area/livello rappresentati in ogni banca.
 - Nessuna risposta vuota, undefined o NaN rilevata.
@@ -111,3 +111,14 @@ Le rappresentazioni sono di supporto alla consegna e non sostituiscono ancora ma
 La selezione delle sessioni applica inoltre una priorità progressiva: prima privilegia una domanda per famiglia/modello, poi ammette una seconda e successivamente ulteriori varianti solo quando necessario. Restano attivi i limiti per argomento e tipologia e la memoria locale delle domande già svolte.
 
 **Controllo tecnico dopo la modifica:** cinque generazioni indipendenti hanno prodotto ciascuna 1.000 esercizi completi e 1.000 prompt testualmente distinti; il livello facile ha incluso tra 250 e 256 esercizi per banca. Le verifiche di sintassi del motore e dell'interfaccia sono state superate. Questi controlli misurano la varietà strutturale e testuale, non certificano l'assenza assoluta di somiglianze semantiche né sostituiscono una revisione con docenti e bambini.
+
+
+## 10. Interventi derivati dalle fonti didattiche aggiuntive
+
+La revisione del generatore ha introdotto due correzioni puntuali:
+
+- **Scelta dell'operazione:** i modelli condivisi tra aree non propongono più automaticamente la moltiplicazione. Le consegne distinguono gruppi uguali, aggiunta, sottrazione e confronto di quantità, con contesti brevi e familiari.
+- **Durata di un'attività:** la domanda ora richiede di calcolare il tempo tra un orario iniziale e uno finale; non chiede più una durata già dichiarata nel testo.
+- **Rappresentazione concreta:** il modello sui gruppi uguali usa anche lo schieramento interattivo; gli esercizi sull'intervallo temporale possono mostrare l'orologio.
+
+Le modifiche sono coerenti con le tipologie documentate nelle tre raccolte (calcolo e problemi, gruppi uguali/addizione ripetuta, orologio e rappresentazioni). Sono controlli progettuali e tecnici: non sostituiscono la revisione di un docente né una prova con bambini.
