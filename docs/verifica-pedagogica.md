@@ -84,3 +84,12 @@ Questi controlli dimostrano coerenza tecnica su campioni generati, non la corret
 - quadranti di orologio per attività che espongono un orario.
 
 Le rappresentazioni sono di supporto alla consegna e non sostituiscono ancora manipolazione libera o strumenti di disegno. In particolare, alcuni grafici sono schemi illustrativi generati dai dati presenti nel testo: la loro adeguatezza va verificata modello per modello.
+
+
+## 9. Revisione della varietà nel livello facile
+
+È stata ampliata la copertura del livello facile con 24 modelli aggiuntivi (tre per ciascuna area), portando il catalogo complessivo a 128 modelli. La generazione facile non si affida più quasi esclusivamente al catalogo: alterna modelli catalogati, generatori contestuali e generatori di base, per aumentare la varietà delle strutture e delle formulazioni.
+
+La selezione delle sessioni applica inoltre una priorità progressiva: prima privilegia una domanda per famiglia/modello, poi ammette una seconda e successivamente ulteriori varianti solo quando necessario. Restano attivi i limiti per argomento e tipologia e la memoria locale delle domande già svolte.
+
+**Controllo tecnico dopo la modifica:** cinque generazioni indipendenti hanno prodotto ciascuna 1.000 esercizi completi e 1.000 prompt testualmente distinti; il livello facile ha incluso tra 250 e 256 esercizi per banca. Le verifiche di sintassi del motore e dell'interfaccia sono state superate. Questi controlli misurano la varietà strutturale e testuale, non certificano l'assenza assoluta di somiglianze semantiche né sostituiscono una revisione con docenti e bambini.
