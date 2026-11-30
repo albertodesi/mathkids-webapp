@@ -50,7 +50,7 @@
 <section id="results" class="screen hidden"><div class="panel result"><div class="big" id="resultEmoji">🏆</div><div class="pill">ALLENAMENTO COMPLETATO</div><h2 id="resultTitle">Ottimo lavoro!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="resultScore">0/10</strong><span>RISPOSTE CORRETTE</span></div><div class="stat"><strong id="resultPercent">0%</strong><span>PRECISIONE</span></div><div class="stat"><strong id="resultLevel">Facile</strong><span>LIVELLO</span></div></div><button class="primary" id="againBtn">Un altro allenamento</button> <button class="choice" id="homeBtn">Torna alla home</button></div></section>
 <footer>MathKids · Allenamento di matematica · I progressi restano su questo dispositivo</footer>
 </main>
-<script src="js/exercises.js"></script><script>
+<script src="js/exercises.js"></script><script src="js/visuals.js"></script><script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const levels=MathKidsEngine.levelNames;let level=0,questions=[],index=0,score=0,selectedArea="calcolo",isDaily=false,answered=false;
 const profileKey="mathkids-profile-v1";
@@ -110,49 +110,7 @@ const areaNames={calcolo:"NUMERI E CALCOLO",tabelline:"TABELLINE E DIVISIONI",pr
 function start(area,daily=false){selectedArea=area;isDaily=daily;let pool=daily?exerciseBank.items.filter(q=>q.level===level):exerciseBank.items.filter(q=>q.area===area&&q.level===level);if(daily){const first=areaKeys.map(a=>pool.find(q=>q.area===a&&!seenExercisePrompts.has(exerciseSignature(q)))).filter(Boolean);const rest=pool.filter(q=>!first.includes(q));questions=chooseDiverse([...first,...rest],10)}else{questions=chooseDiverse(pool,10)}index=0;score=0;show("quiz");$("#quizArea").textContent=daily?"SFIDA QUOTIDIANA":areaNames[area];$("#quizLevel").textContent=gradeNames[schoolGrade]+" primaria · Livello "+levels[level].toLowerCase();renderQuestion()}
 function makeInput(item){const wrap=document.createElement("div");wrap.className="input-wrap";const input=document.createElement("input");input.className="exercise-input";input.id="freeAnswer";input.autocomplete="off";input.setAttribute("aria-label","La tua risposta");input.placeholder=item.type==="ordering"?"Es. 2, 4, 6, 8":"Scrivi la risposta";if(item.answer.includes(":")){input.inputMode="text";input.placeholder="Es. 09:45";input.autocapitalize="off"}else if(item.type==="numeric-input"||item.type==="multi-step")input.inputMode="decimal";wrap.append(input);if(item.type==="ordering")input.placeholder="Separa i numeri con una virgola";const btn=document.createElement("button");btn.className="primary";btn.textContent="Conferma";btn.addEventListener("click",()=>answer(input.value));wrap.append(btn);input.addEventListener("keydown",e=>{if(e.key==="Enter")answer(input.value)});return wrap}
 
-function renderVisual(item){
- const root=$("#visualStage");root.replaceChildren();const v=item.visual;if(!v)return;
- const ns="http://www.w3.org/2000/svg";
- const svg=(w,h)=>{const n=document.createElementNS(ns,"svg");n.setAttribute("viewBox","0 0 "+w+" "+h);n.setAttribute("width","100%");n.setAttribute("height",String(h));n.setAttribute("role","img");return n};
- const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,val])=>n.setAttribute(k,String(val)));return n};
- const panel=document.createElement("div");panel.className="hands-on";
- const instruction=document.createElement("b");instruction.className="hands-on-title";instruction.textContent="Prova a esplorare";panel.append(instruction);
- const hint=document.createElement("p");hint.className="hands-on-hint";panel.append(hint);
- const controls=document.createElement("div");controls.className="hands-on-controls";
- const btn=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="mini-control";b.textContent=label;b.addEventListener("click",fn);controls.append(b);return b};
- const announce=t=>{hint.textContent=t};
- const addPanel=()=>{root.append(panel,controls)};
- if(v.kind==="array"){
-  const rows=Math.min(10,Math.max(1,v.rows)),cols=Math.min(10,Math.max(1,v.cols)),cells=[];
-  const g=document.createElement("div");g.className="visual-grid interactive-array";g.style.gridTemplateColumns="repeat("+cols+",26px)";
-  for(let i=0;i<rows*cols;i++){const c=document.createElement("button");c.type="button";c.className="visual-cell counter-cell";c.setAttribute("aria-label","Tassello "+(i+1)+", non selezionato");c.setAttribute("aria-pressed","false");c.addEventListener("click",()=>{const on=c.classList.toggle("marked");c.setAttribute("aria-pressed",String(on));c.setAttribute("aria-label","Tassello "+(i+1)+(on?", selezionato":", non selezionato"));announce(cells.filter(x=>x.classList.contains("marked")).length+" tasselli colorati. Prova a contarli per righe.");});cells.push(c);g.append(c)}
-  root.append(g);hint.textContent="Tocca i quadratini per colorarli. Puoi contarli per righe o per colonne.";btn("Colora tutti",()=>{cells.forEach(c=>{c.classList.add("marked");c.setAttribute("aria-pressed","true")});announce("Hai colorato tutti i tasselli. Conta le righe e le colonne.")});btn("Azzera",()=>{cells.forEach(c=>{c.classList.remove("marked");c.setAttribute("aria-pressed","false")});announce("Tutti i tasselli sono tornati vuoti.")});addPanel();return;
- }
- if(v.kind==="grid-path"){
-  const n=svg(300,220);let x=50,y=165,steps=0;const lines=document.createElementNS(ns,"g");for(let a=20;a<=280;a+=30)lines.append(el("line",{x1:a,y1:15,x2:a,y2:195,stroke:"#d9ded8","stroke-width":1}));for(let a=15;a<=195;a+=30)lines.append(el("line",{x1:20,y1:a,x2:280,y2:a,stroke:"#d9ded8","stroke-width":1}));n.append(lines);
-  const path=el("path",{d:"M50 165",fill:"none",stroke:"#ef8058","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"}),dot=el("circle",{cx:x,cy:y,r:8,fill:"#263c54"});n.append(path,dot);root.append(n);
-  const update=()=>{dot.setAttribute("cx",x);dot.setAttribute("cy",y);path.setAttribute("d","M50 165 L"+x+" "+y);announce("Hai fatto "+steps+" passi. Continua seguendo le indicazioni.");};
-  hint.textContent="Muovi il segnaposto sulla griglia, un passo alla volta.";
-  btn("← Sinistra",()=>{x=Math.max(20,x-30);steps++;update()});btn("Destra →",()=>{x=Math.min(280,x+30);steps++;update()});btn("↑ Su",()=>{y=Math.max(15,y-30);steps++;update()});btn("↓ Giù",()=>{y=Math.min(195,y+30);steps++;update()});btn("Ricomincia",()=>{x=50;y=165;steps=0;update()});addPanel();return;
- }
- if(v.kind==="bars"){
-  const max=Math.max(1,...v.values.map(x=>x.value)),g=document.createElement("div");g.className="visual-bars";const bars=[];
-  v.values.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="visual-bar interactive-bar";b.style.height=(Math.max(8,x.value/max*85))+"px";b.setAttribute("aria-label","Gruppo "+x.label+", "+x.value);const val=document.createElement("span");val.textContent=x.value;b.append(val);const lab=document.createElement("small");lab.textContent=x.label;b.append(lab);b.addEventListener("click",()=>{bars.forEach(z=>z.classList.remove("chosen"));b.classList.add("chosen");announce("Hai scelto il gruppo "+x.label+". Osserva l'altezza della colonna e confrontala con le altre.");});bars.push(b);g.append(b)});root.append(g);hint.textContent="Tocca una colonna per osservarla e confrontarla con le altre.";btn("Togli selezione",()=>{bars.forEach(b=>b.classList.remove("chosen"));announce("Ora puoi confrontare di nuovo tutte le colonne.")});addPanel();return;
- }
- if(v.kind==="ruler"){
-  let mark=0;const g=document.createElement("div");g.className="visual-ruler interactive-ruler";const marker=document.createElement("i");marker.className="ruler-marker";g.append(marker);
-  for(let i=0;i<=10;i++){const b=document.createElement("b");b.textContent=i;b.style.left=(i*10)+"%";g.append(b)}
-  const update=()=>{marker.style.left=(mark*10)+"%";announce("Il segno è sul numero "+mark+".");};root.append(g);hint.textContent="Sposta il segno lungo il righello.";btn("− 1",()=>{mark=Math.max(0,mark-1);update()});btn("+ 1",()=>{mark=Math.min(10,mark+1);update()});btn("Inizio",()=>{mark=0;update()});addPanel();return;
- }
- if(v.kind==="polygon"){
-  let sides=Math.max(3,Math.min(6,v.sides));const n=svg(220,170);const shape=el("polygon",{fill:"#dcecff",stroke:"#477aa8","stroke-width":4});n.append(shape);const draw=()=>{const pts=[];for(let i=0;i<sides;i++){const a=-Math.PI/2+i*2*Math.PI/sides;pts.push((110+65*Math.cos(a))+","+(82+65*Math.sin(a)))}shape.setAttribute("points",pts.join(" "));announce("Questa figura ha "+sides+" lati. Conta anche i vertici.")};draw();root.append(n);hint.textContent="Cambia la figura e osserva come si trasforma.";btn("− lato",()=>{sides=Math.max(3,sides-1);draw()});btn("+ lato",()=>{sides=Math.min(6,sides+1);draw()});addPanel();return;
- }
- if(v.kind==="clock"){
-  let hour=v.hour%12,minute=v.minute;const n=svg(200,180),face=el("circle",{cx:100,cy:85,r:68,fill:"#fff",stroke:"#477aa8","stroke-width":4}),handH=el("line",{x1:100,y1:85,stroke:"#263c54","stroke-width":6,"stroke-linecap":"round"}),handM=el("line",{x1:100,y1:85,stroke:"#ef8058","stroke-width":3,"stroke-linecap":"round"});n.append(face);
-  for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2;n.append(el("circle",{cx:100+54*Math.cos(a),cy:85+54*Math.sin(a),r:3,fill:"#263c54"}))}
-  n.append(handH,handM,el("circle",{cx:100,cy:85,r:5,fill:"#263c54"}));const draw=()=>{const ma=minute/60*2*Math.PI-Math.PI/2,ha=(hour/12+minute/720)*2*Math.PI-Math.PI/2;handH.setAttribute("x2",100+42*Math.cos(ha));handH.setAttribute("y2",85+42*Math.sin(ha));handM.setAttribute("x2",100+56*Math.cos(ma));handM.setAttribute("y2",85+56*Math.sin(ma));announce("L'orologio segna "+String(hour||12).padStart(2,"0")+":"+String(minute).padStart(2,"0")+".")};draw();root.append(n);hint.textContent="Gira le lancette usando i pulsanti. La lancetta arancione indica i minuti.";btn("Ora +1",()=>{hour=(hour+1)%12;draw()});btn("Minuti +5",()=>{minute=(minute+5)%60;draw()});btn("Minuti −5",()=>{minute=(minute+55)%60;draw()});btn("Ripristina",()=>{hour=v.hour%12;minute=v.minute;draw()});addPanel();return;
- }
-}
+function renderVisual(item){ MathKidsVisuals.render(item,$("#visualStage")); }
 
 
 function renderQuestion(){const item=questions[index];answered=false;$("#counter").textContent=(index+1)+" / "+questions.length;$("#progressBar").style.width=(index/questions.length*100)+"%";$("#questionTag").textContent="ESERCIZIO "+(index+1);$("#typeLabel").textContent=({"multiple-choice":"SCELTA MULTIPLA","numeric-input":"RISPOSTA LIBERA","fill-gap":"COMPLETA","ordering":"ORDINA","true-false":"VERO O FALSO","multi-step":"PROBLEMA A PIÙ PASSAGGI"})[item.type];$("#question").textContent=item.prompt;renderVisual(item);$("#feedback").classList.add("hidden");$("#nextBtn").disabled=true;$("#nextBtn").textContent=index===questions.length-1?"Vedi il risultato":"Avanti →";$("#scoreLive").textContent="Punteggio: "+score;$("#answers").replaceChildren();
