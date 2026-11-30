@@ -122,3 +122,22 @@ La revisione del generatore ha introdotto due correzioni puntuali:
 - **Rappresentazione concreta:** il modello sui gruppi uguali usa anche lo schieramento interattivo; gli esercizi sull'intervallo temporale possono mostrare l'orologio.
 
 Le modifiche sono coerenti con le tipologie documentate nelle tre raccolte (calcolo e problemi, gruppi uguali/addizione ripetuta, orologio e rappresentazioni). Sono controlli progettuali e tecnici: non sostituiscono la revisione di un docente né una prova con bambini.
+
+
+## 11. Refactoring del sistema di template visivi
+
+L'interfaccia e il renderer visivo sono stati separati: `index.html` mantiene la gestione delle sessioni e delega il rendering a `js/visuals.js`. Il nuovo modulo espone `MathKidsVisuals.render()` e `MathKidsVisuals.infer()` e non richiede librerie esterne.
+
+### Famiglie di template disponibili
+
+- **Quantità e calcolo:** schieramenti, gruppi uguali, linea dei numeri, righello, schema parti-totale.
+- **Moltiplicazione e divisione:** righe/colonne per gruppi, conteggio visuale degli elementi.
+- **Dati:** grafici a colonne e pittogrammi.
+- **Misure:** righello e orologio con lancette modificabili.
+- **Geometria:** poligoni, conteggio lati/vertici, asse di simmetria e percorsi su griglia.
+- **Logica e relazioni:** sequenze numeriche, macchine input-output.
+- **Denaro:** rappresentazione di monete.
+
+Il sistema riutilizza i visual espliciti già presenti nei modelli e aggiunge un'inferenza di fallback basata su area, argomento e consegna. Questo evita che la maggior parte degli esercizi rimanga priva di una rappresentazione, ma non equivale ancora a una validazione semantica automatica di ogni visual: i modelli con dati complessi (in particolare tabelle, calendari, probabilità e problemi a più passaggi) richiedono ancora una revisione puntuale per associare il disegno ai dati esatti del quesito.
+
+**Verifica tecnica:** sintassi JavaScript controllata per `exercises.js`, `visuals.js`, script inline di `index.html` e `sw.js`. Il service worker è aggiornato alla cache `mathkids-v19` e include il nuovo modulo visivo.
