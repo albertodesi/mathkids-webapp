@@ -109,8 +109,10 @@ const server = http.createServer((req, res) => {
           await page.locator("#freeAnswer").fill(value);
           await page.locator("#answers .primary").click();
         }
-        await page.locator("#feedback").waitFor({ state: "visible" });
+        await page.locator("#feedback").waitFor({ state: "visible", timeout: 1000 }).catch(() => null);
         const actionState = await page.evaluate(() => window.__MATHKIDS_TEST__.current());
+        const feedbackState = await page.locator("#feedback").evaluate(el => ({visible:!el.classList.contains("hidden"),text:el.textContent}));
+        if (!feedbackState.visible) throw new Error("Nessun feedback dopo il tentativo: "+JSON.stringify({item:current.item,actionState,feedbackState,pageErrors}));
         assert.equal(await page.locator("#nextBtn").isEnabled(), true, JSON.stringify({item:current.item,actionState,feedback:await page.locator("#feedback").textContent(),nextDisabled:await page.locator("#nextBtn").getAttribute("disabled")}));
         if (intentionallyWrong) {
           const feedback = await page.locator("#feedback").textContent();
