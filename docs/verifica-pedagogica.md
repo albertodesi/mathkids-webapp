@@ -1,6 +1,6 @@
 # Verifica pedagogica del catalogo MathKids
 
-**Data:** 28 novembre 2026  
+**Data:** 30 novembre 2026  
 **Destinazione:** esercitazione autonoma, prevalentemente per la classe seconda primaria.  
 **Esito:** revisione progettuale e controllo automatico superati con riserve; non è una certificazione pedagogica né una validazione sperimentale.
 
@@ -31,9 +31,14 @@ Le seguenti raccolte sono state aggiunte come riferimenti operativi per progetta
 6. Usare misure, denaro, orologio, forme e dati attraverso oggetti e situazioni quotidiane.
 7. Le schede sono riferimenti per idee, progressione e tipologie: MathKids deve creare esercizi originali e non riprodurre testi, impaginazioni o immagini protette.
 
+
+### Integrazione della guida INVALSI più recente
+
+La guida ufficiale INVALSI Grado 2 per l'a.s. 2024/25 è stata consultata direttamente. La prova comprende 27 domande e 33 item: Numeri (7 domande), Spazio e figure (7), Dati e previsioni (6), Relazioni e funzioni (7). Le dimensioni sono Conoscere (14 item), Risolvere problemi (16) e Argomentare (3). Tra gli scopi esplicitati compaiono addendo mancante, problemi che combinano testo e immagini, eventi certi/possibili/impossibili, conteggio di figure, linea dei numeri, durata da orari iniziale/finale, tabelle a doppia entrata, valore delle monete, griglie, grafici a barre e relazioni. Queste tipologie hanno guidato la revisione, senza riprodurre gli item ufficiali.
+
 ## 2. Copertura del catalogo
 
-Il motore contiene **128 modelli identificati**, 16 per ciascuna area:
+Il motore contiene attualmente **160 modelli identificati**, 20 per ciascuna area. Le sezioni 4 e 9 riportano i controlli e le tappe della versione precedente da 128 modelli:
 - Numeri e calcolo
 - Tabelline e divisioni
 - Problemi
@@ -61,7 +66,7 @@ Sono stati considerati:
 Cinque generazioni indipendenti da 1.000 esercizi ciascuna sono state eseguite sul motore:
 - 5/5 banche complete da 1.000 esercizi.
 - 1.000 consegne testuali distinte in ciascuna banca.
-- 128/128 identificativi di modello effettivamente comparsi nel campione aggregato.
+- Nella versione precedente: 128/128 identificativi di modello comparsi nel campione aggregato. Nella versione attuale sono stati campionati tutti i 160 modelli.
 - 8/8 aree rappresentate in ogni banca.
 - Tutti i 32 abbinamenti area/livello rappresentati in ogni banca.
 - Nessuna risposta vuota, undefined o NaN rilevata.
@@ -74,7 +79,7 @@ Questi controlli dimostrano coerenza tecnica su campioni generati, non la corret
 - Le attività di lettura di dati, classificazione, percorsi, regolarità e problemi sono coerenti con gli ambiti e le dimensioni osservati nelle prove INVALSI di Grado 2.
 - Le attività su area/perimetro, coordinate, regole composte, probabilità più formalizzata, divisione con resto e generalizzazioni sono da proporre come ampliamento o consolidamento avanzato quando coerenti con il percorso effettivamente svolto in classe.
 - La fascia "fondamentale e consolidamento" indica che il modello è disponibile almeno in un livello iniziale/intermedio; non certifica che ogni variante sia adatta a ogni bambino.
-- Alcuni modelli sono generatori parametrizzati: cambiano numeri e contesti ma mantengono la medesima struttura cognitiva. 104 modelli non significano 104 competenze indipendenti né 104.000 esercizi pedagogicamente diversi.
+- Alcuni modelli sono generatori parametrizzati: cambiano numeri e contesti ma mantengono la medesima struttura cognitiva. 160 modelli non significano 160 competenze indipendenti né 160.000 esercizi pedagogicamente diversi.
 - Il catalogo non è ancora sottoposto a revisione indipendente da parte di insegnanti, né a test di leggibilità, tempi, difficoltà empirica o analisi degli errori degli alunni.
 - I livelli "Avanzato" ed "Esperto" sono etichette interne di difficoltà, non livelli ministeriali.
 
