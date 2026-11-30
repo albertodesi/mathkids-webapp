@@ -8,10 +8,10 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con riferim
 - Otto aree: numeri e calcolo; tabelline e divisioni; problemi; geometria; misure e tempo; logica; dati e previsioni; relazioni e funzioni.
 - Quattro livelli progressivi. I livelli avanzato ed esperto includono attività di ragionamento e ampliamento: non indicano che ogni argomento sia un obiettivo obbligatorio di seconda.
 - Archivio generato di **1.000 esercizi per sessione**, distribuiti tra le otto aree e quattro livelli; ogni avvio crea una banca varia e bilanciata per area.
-- Catalogo strutturato di **104 modelli didattici**, 13 per ciascuna area.
+- Catalogo strutturato di **128 modelli didattici**, 16 per ciascuna area.
 - Prime rappresentazioni visive contestuali: schieramenti, percorsi su griglia, grafici a barre, righelli, poligoni e orologi. Ogni modello identifica una specifica azione cognitiva (per esempio ricostruire un dato, interpretare il resto, individuare una regola da esempi o confrontare frequenze) ed è parametrizzato con dati variabili.
 - I modelli sono mescolati con i generatori preesistenti: il catalogo amplia la varietà, ma non costituisce ancora una banca di 1.000 strutture cognitive indipendenti. Le varianti dello stesso modello restano esercizi della stessa famiglia.
-- Selezione delle sessioni senza ripetizioni già svolte sul dispositivo, con controllo di argomenti e tipologie per limitare esercizi consecutivi simili.
+- Selezione delle sessioni senza ripetizioni già svolte sul dispositivo; nel livello facile alterna modelli catalogati e generatori di base, privilegiando famiglie di esercizio e argomenti diversi prima di riproporre una stessa struttura.
 - Tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
 - Generatori con dati e contesti variabili, esercizi inversi, problemi a uno o più passaggi, completamenti, confronti, schieramenti, stime, lettura di tabelle e grafici, probabilità intuitiva, regole, corrispondenze e vincoli.
 - Esercizi ispirati anche alle strutture didattiche del quaderno operativo *Matematica 2ª* di Pianetabambini.it (sequenze, valore posizionale, calcolo in colonna, gruppi uguali, schieramenti, misure e geometria), senza riprodurre le schede originali.
