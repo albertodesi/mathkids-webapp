@@ -58,7 +58,7 @@ const gradeNames={1:"Prima",2:"Seconda",3:"Terza",4:"Quarta",5:"Quinta"};
 let schoolGrade=Number(localStorage.getItem(profileKey))||0;
 function applySchoolGrade(grade){schoolGrade=grade;localStorage.setItem(profileKey,String(grade));$("#classBadge").textContent=gradeNames[grade]+" primaria";$("#classGate").classList.add("hidden");$("#home").classList.remove("hidden");}
 function requestSchoolGrade(){ $("#classGate").classList.remove("hidden"); $("#home").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#results").classList.add("hidden");}
-$("[data-grade]").forEach(b=>b.addEventListener("click",()=>applySchoolGrade(Number(b.dataset.grade))));
+$$("[data-grade]").forEach(b=>b.addEventListener("click",()=>applySchoolGrade(Number(b.dataset.grade))));
 $("#changeClassBtn").addEventListener("click",requestSchoolGrade);
 if(schoolGrade>=1&&schoolGrade<=5)applySchoolGrade(schoolGrade);else requestSchoolGrade();
 const exerciseBank=MathKidsEngine.generateSet(1000);
