@@ -8,24 +8,24 @@
  function infer(q){
   if(q.visual?.kind)return q.visual;
   const s=((q.topic||"")+" "+q.prompt).toLowerCase(),a=q.area,n=nums(q);
+  if(/precedente|successivo|prima di|dopo /.test(s))return{kind:"numberline",values:n.slice(0,1),focus:"neighbor"};
   if(/orolog|tempo|durat|intervallo/.test(s))return{kind:"clock",hour:n[0]||9,minute:0};
   if(/pittogram/.test(s))return{kind:"pictogram",values:n.slice(0,4)};
-  if(/graf|frequenz|tabella|sondagg|preferenz/.test(s)||a==="dati")return{kind:"bars",values:n.slice(0,4).map((value,i)=>({label:["A","B","C","D"][i],value}))};
+  if(/graf|frequenz|tabella|sondagg|preferenz/.test(s))return{kind:"bars",values:n.slice(0,4).map((value,i)=>({label:["A","B","C","D"][i],value}))};
   if(/denaro|euro|monet|prezzo|costa/.test(s))return{kind:"money",values:n.slice(0,5)};
   if(/righello|lunghezz|metri|centimetri/.test(s))return{kind:"ruler"};
   if(/simmet/.test(s))return{kind:"symmetry"};
-  if(/lati|vertici|poligon|triang|quadrato|rettang|figura/.test(s)||a==="geometria")return{kind:"polygon",sides:clamp(n[0]||4,3,7)};
-  if(/schier|grupp|moltiplic|division|tabellin|fattor/.test(s)||a==="tabelline")return{kind:"array",rows:clamp(n[0]||3,2,8),cols:clamp(n[1]||4,2,8)};
-  if(/sequenz|regolar|pattern/.test(s)||a==="logica")return{kind:"sequence",values:n.slice(0,5)};
-  if(/macchina|ingresso|uscita|regola|corrispondenz/.test(s)||a==="relazioni")return{kind:"machine",values:n.slice(0,3)};
+  if(/lati|vertici|poligon|triang|quadrato|rettang|figura/.test(s))return{kind:"polygon",sides:clamp(n[0]||4,3,7)};
+  if(/schier|grupp|moltiplic|division|tabellin|fattor/.test(s))return{kind:"array",rows:clamp(n[0]||3,2,8),cols:clamp(n[1]||4,2,8)};
+  if(/sequenz|regolar|pattern/.test(s))return{kind:"sequence",values:n.slice(0,5)};
+  if(/macchina|ingresso|uscita|regola|corrispondenz/.test(s))return{kind:"machine",values:n.slice(0,3)};
   if(/ordine|ordina|crescente|decrescente|confront/.test(s))return{kind:"numberline",values:n.slice(0,5)};
-  if(/somma|addizion|sottrazion|resta|totale|aument|dimin/.test(s)||a==="calcolo"||a==="problemi")return{kind:"parts",values:n.slice(0,4)};
+  if(/somma|addizion|sottrazion|resta|totale|aument|dimin/.test(s))return{kind:"parts",values:n.slice(0,4)};
   if(/percorso|caselle|destra|sinistra|alto|basso/.test(s))return{kind:"grid"};
-  if(a==="misure")return{kind:"ruler"};
-  return{kind:"numberline",values:n.slice(0,4)};
+  return null;
  }
  function render(q,root){
-  root.replaceChildren();const v=infer(q),ns="http://www.w3.org/2000/svg";
+  root.replaceChildren();const v=infer(q);if(!v)return;const ns="http://www.w3.org/2000/svg";
   const panel=$("div","hands-on"),head=$("b","hands-on-title","Osserva e prova"),hint=$("p","hands-on-hint"),board=$("div","mk-visual-board"),controls=$("div","hands-on-controls");
   board.style.cssText="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;min-height:80px";
   const say=t=>hint.textContent=t,btn=(t,fn)=>{const b=$("button","mini-control",t);b.type="button";b.addEventListener("click",fn);controls.append(b);};
@@ -41,7 +41,7 @@
    const lo=v.kind==="ruler"?0:Math.floor(Math.min(...(vals.length?vals:[0]),0)/10)*10,hi=v.kind==="ruler"?10:Math.max(lo+10,Math.ceil(Math.max(...(vals.length?vals:[10]),10)/10)*10),step=hi-lo<=20?1:Math.ceil((hi-lo)/10);
    const line=$("div","visual-ruler interactive-ruler");line.style.cssText="position:relative;width:100%;max-width:440px;height:58px;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#69736b 9.7% 10%);border-bottom:3px solid #69736b";
    for(let i=0;i<=10;i++){const t=$("b","",String(lo+(hi-lo)*i/10));t.style.cssText="position:absolute;bottom:-24px;left:"+i*10+"%;font-size:11px;transform:translateX(-50%)";line.append(t);}
-   const marker=$("i","ruler-marker");line.append(marker);let pos=vals[0]||lo;const move=d=>{pos=clamp(pos+d,lo,hi);marker.style.left=((pos-lo)/(hi-lo)*100)+"%";say("Il segnaposto è sul "+pos+".");};move(0);board.append(line);say(v.kind==="ruler"?"Confronta le lunghezze sul righello.":"Muovi il segnaposto sulla linea dei numeri.");btn("← Indietro",()=>move(-step));btn("Avanti →",()=>move(step));done();return;
+   const marker=$("i","ruler-marker");line.append(marker);let pos=vals[0]||lo;const move=d=>{pos=clamp(pos+d,lo,hi);marker.style.left=((pos-lo)/(hi-lo)*100)+"%";say("Il segnaposto è sul "+pos+".");};move(0);board.append(line);say(v.kind==="ruler"?"Confronta le lunghezze sul righello.":v.focus==="neighbor"?"Il segnaposto indica il numero della consegna. Fai un passo indietro per trovare il precedente.":"Muovi il segnaposto sulla linea dei numeri.");btn(v.focus==="neighbor"?"← Un numero prima":"← Indietro",()=>move(-1));if(v.focus!=="neighbor")btn("Avanti →",()=>move(step));done();return;
   }
   if(v.kind==="parts"){const a=vals[0]||8,b=vals[1]||5;board.append(chip(a),$("b","","+"),chip(b),$("b","","="),chip(vals[2]||a+b));say("Le due parti formano il totale.");done();return;}
   if(v.kind==="bars"){const data=v.values?.length?v.values:[{label:"A",value:3},{label:"B",value:5},{label:"C",value:2}],max=Math.max(1,...data.map(x=>x.value)),g=$("div","visual-bars");data.slice(0,4).forEach(x=>{const b=$("button","visual-bar interactive-bar");b.style.height=Math.max(8,x.value/max*85)+"px";b.append($("span","",String(x.value)),$("small","",x.label));b.addEventListener("click",()=>{g.querySelectorAll(".chosen").forEach(z=>z.classList.remove("chosen"));b.classList.add("chosen");say("Hai scelto "+x.label+": "+x.value+".");});g.append(b);});board.append(g);say("Tocca una colonna e confronta le altezze.");done();return;}
