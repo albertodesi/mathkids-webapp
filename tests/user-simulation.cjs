@@ -72,7 +72,7 @@ const server = http.createServer((req, res) => {
     assert.equal(visualAudit.missingModels.length, 0);
     assert.equal(visualAudit.errors.length, 0, JSON.stringify(visualAudit.errors));
 
-    let exerciseInteractions = 0;
+    let exerciseInteractions = 0, blankAnswerTested = false;
     async function runSession({ area, level, daily = false }) {
       if (daily) {
         await page.locator("#dailyBtn").click();
@@ -99,6 +99,13 @@ const server = http.createServer((req, res) => {
           await page.locator("#answers .answer").nth(pick).click();
         } else {
           const value = intentionallyWrong ? "__risposta_errata__" : String(current.item.answer).replaceAll("|", ", ");
+          if (!blankAnswerTested) {
+            await page.locator("#freeAnswer").fill("");
+            await page.locator("#answers .primary").click();
+            assert.match(await page.locator("#feedback").textContent(), /Scrivi una risposta/);
+            assert.equal(await page.locator("#nextBtn").isEnabled(), false, "Non si deve poter proseguire con una risposta vuota");
+            blankAnswerTested = true;
+          }
           await page.locator("#freeAnswer").fill(value);
           await page.locator("#answers .primary").click();
         }
@@ -126,8 +133,10 @@ const server = http.createServer((req, res) => {
     await runSession({ daily: true });
 
     const stats = await page.evaluate(() => window.__MATHKIDS_TEST__.stats());
+    assert.equal(await page.evaluate(() => window.__MATHKIDS_TEST__.normalize("9:05")), "09:05");
+    assert.equal(blankAnswerTested, true, "Il blocco delle risposte vuote deve essere provato");
     assert.equal(stats.done, 330, "Le statistiche devono registrare tutti gli esercizi completati");
-    assert.equal(stats.correct + stats.done, stats.done + stats.correct);
+    assert.ok(stats.correct > 0 && stats.correct < stats.done, 'Le statistiche devono distinguere risposte corrette e non corrette');
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.locator("#home").waitFor({ state: "visible" });
     assert.match(await page.locator("#classBadge").textContent(), /Seconda primaria/);
