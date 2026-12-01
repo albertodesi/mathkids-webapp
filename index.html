@@ -83,8 +83,10 @@ function chooseDiverse(pool,count){
   }
   if(picked.length>=count)break;
  }
+ // Evita ricerche casuali molto lunghe quando la cronologia ha consumato il pool.
+ // Prima prova poche varianti nuove; poi riutilizza le più vecchie, senza duplicati nella sessione.
  let attempts=0;
- while(picked.length<count&&attempts<3000){
+ while(picked.length<count&&attempts<120){
   attempts++;
   const sample=pool[0];
   const q=MathKidsEngine.generate(sample?.area||"calcolo",sample?.level??level);
@@ -92,10 +94,14 @@ function chooseDiverse(pool,count){
   if(!seenExercisePrompts.has(sig)&&!picked.some(x=>exerciseSignature(x)===sig))picked.push(q);
  }
  if(picked.length<count){
-  const sample=pool[0],bucketPrefix=(sample?.area||"calcolo")+"|"+(sample?.level??level)+"|";
-  [...seenExercisePrompts].filter(sig=>sig.startsWith(bucketPrefix)).slice(0,Math.max(20,picked.length)).forEach(sig=>seenExercisePrompts.delete(sig));
-  const refill=pool.filter(q=>!seenExercisePrompts.has(exerciseSignature(q))&&!picked.some(x=>exerciseSignature(x)===exerciseSignature(q)));
-  for(const q of refill){if(picked.length>=count)break;picked.push(q)}
+  const refill=pool
+   .filter(q=>!picked.some(x=>exerciseSignature(x)===exerciseSignature(q)))
+   .sort((a,b)=>Number(seenExercisePrompts.has(exerciseSignature(a)))-Number(seenExercisePrompts.has(exerciseSignature(b))));
+  for(const q of refill){
+   if(picked.length>=count)break;
+   seenExercisePrompts.delete(exerciseSignature(q));
+   picked.push(q);
+  }
  }
  picked.forEach(rememberExercise);
  return picked;
