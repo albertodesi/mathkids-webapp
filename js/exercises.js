@@ -655,8 +655,8 @@
  }
  for(const m of taskModels){m.curricularBand=m.levels.some(L=>L<=1)?"fondamentale-e-consolidamento":"ampliamento";m.reviewStatus="reviewed-structural";}
  const modelById=Object.fromEntries(taskModels.map(m=>[m.id,m]));
- function generateFromCatalog(area,L){
-  const candidates=taskModels.filter(m=>m.area===area&&m.levels.includes(L));
+ function generateFromCatalog(area,L,onlyModelId){
+  const candidates=taskModels.filter(m=>m.area===area&&m.levels.includes(L)&&(!onlyModelId||m.id===onlyModelId));
   if(!candidates.length)return null;
   const model=pick(candidates),q=model.build(L);
   if(!q)return null;
@@ -742,5 +742,5 @@
   for(const q of bank)distribution[q.area+"|"+q.level]=(distribution[q.area+"|"+q.level]||0)+1;
   return {items:bank,requested:count,generated:bank.length,uniquePrompts:seen.size,complete:bank.length===count,distribution};
  }
- window.MathKidsEngine={generate,generateSet,taskModels:taskModels.map(({id,area,topic,skill,levels,curricularBand,reviewStatus})=>({id,area,topic,skill,levels,curricularBand,reviewStatus})),levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
+ window.MathKidsEngine={generate,generateSet,generateModel:(id,L)=>{const model=modelById[id];return model&&model.levels.includes(L)?generateFromCatalog(model.area,L,id):null;},taskModels:taskModels.map(({id,area,topic,skill,levels,curricularBand,reviewStatus})=>({id,area,topic,skill,levels,curricularBand,reviewStatus})),levelNames:["Facile","Intermedio","Avanzato","Esperto"]};
 })();
