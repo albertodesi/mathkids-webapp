@@ -16,7 +16,7 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con un prof
 - Catalogo strutturato di **176 modelli didattici**, 22 per ciascuna area.
 - Sistema di template visivi dedicato (`js/visuals.js`): abaco, valore posizionale, linea dei numeri, bilancia, schieramenti, distribuzione, diagrammi parti-totale, griglie, linee, forme, calendario, monete, tabelle, grafici, pittogrammi, tacche di conteggio, insiemi, macchine e sequenze. Ogni modello identifica una specifica azione cognitiva (per esempio ricostruire un dato, interpretare il resto, individuare una regola da esempi o confrontare frequenze) ed è parametrizzato con dati variabili. I 16 modelli aggiunti includono catene di calcolo, numerazioni all'indietro, gruppi di tre, confronto delle domande, percorsi codificati con svolte, lettura dell'orologio, resto, indovinelli numerici, pittogrammi con scala variabile e regole dedotte da coppie.
 - I modelli sono mescolati con i generatori preesistenti: il catalogo amplia la varietà, ma non costituisce ancora una banca di 1.000 strutture cognitive indipendenti. Le varianti dello stesso modello restano esercizi della stessa famiglia.
-- Selezione delle sessioni senza ripetizioni già svolte sul dispositivo; nel livello facile alterna modelli catalogati e generatori di base, privilegiando famiglie di esercizio e argomenti diversi prima di riproporre una stessa struttura.
+- Selezione delle sessioni che privilegia esercizi e famiglie non ancora proposti sul dispositivo; quando le varianti disponibili sono esaurite, riprende quelle meno recenti senza duplicare consegne nella stessa sessione. La ricerca di nuove varianti ha un limite, per evitare che l'avvio di un allenamento resti bloccato.
 - Tipologie diverse: scelta multipla, risposta numerica libera, completamento, ordinamento, vero/falso e problemi a più passaggi.
 - Generatori con dati e contesti variabili, esercizi inversi, problemi a uno o più passaggi, completamenti, confronti, schieramenti, stime, lettura di tabelle e grafici, probabilità intuitiva, regole, corrispondenze e vincoli.
 - Esercizi ispirati anche alle strutture didattiche del quaderno operativo *Matematica 2ª* di Pianetabambini.it (sequenze, valore posizionale, calcolo in colonna, gruppi uguali, schieramenti, misure e geometria), senza riprodurre le schede originali.
@@ -55,6 +55,13 @@ Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia 
 Alcuni collegamenti già elencati in precedenti versioni (YouMath, OILER e il PDF del curricolo I.C. Sonofri) non sono stati leggibili integralmente durante questa revisione; sono quindi mantenuti come piste bibliografiche, non come fonti verificate in questo aggiornamento.
 
 I curricoli possono variare tra istituti e nel corso dell'anno. Prima di usare l'app come percorso didattico strutturato, confrontare gli argomenti con la programmazione effettiva della classe.
+
+## Test e qualità
+- `npm test`: controlli sui generatori, sui 176 modelli, sulle opzioni, sulle risposte e su cinque generazioni della banca da 1.000 esercizi.
+- `npm run test:e2e`: simulazione Playwright in Chromium di tutti i **407 abbinamenti modello/livello**, rendering dei visual, invio di risposte giuste e sbagliate, sessioni normali e sfida quotidiana, feedback, statistiche e persistenza.
+- La pubblicazione su GitHub Pages avviene nello stesso workflow e solo se entrambi i test terminano correttamente.
+
+La suite verifica il comportamento tecnico; non sostituisce la validazione didattica di un docente o la prova con bambini.
 
 ## Stack
 HTML, CSS e JavaScript vanilla. Nessuna dipendenza runtime o licenza commerciale.
