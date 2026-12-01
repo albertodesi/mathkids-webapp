@@ -206,7 +206,7 @@ A seguito delle segnalazioni su esempi visivi che mostravano operazioni incompat
 I test sono automatici e basati su campionamento: non dimostrano che ogni possibile combinazione numerica sia didatticamente corretta. Non è stata svolta una prova con bambini né una validazione da parte di docenti. I visual dei singoli modelli vanno ancora verificati anche sul piano della leggibilità e dell'effettiva utilità didattica. La scelta prudenziale è non mostrare alcun visual prima della risposta e non mostrare un visual quando il renderer non riconosce un template specifico.
 
 
-## 14. Revisione approfondita delle fonti, ampliamento dei modelli e regressione (30 novembre 2026)
+## 14. Revisione approfondita delle fonti, ampliamento dei modelli e regressione (1 dicembre 2026)
 
 ### Materiali didattici esaminati
 - **Maestra Lu:** analizzate visivamente tutte le 20 schede PDF della raccolta "esercizi misti". Le strutture ricorrenti comprendono calcolo mentale e scritto, sequenze, numeri mancanti, catene di operazioni, problemi con domanda da individuare, relazioni, denaro, orologio, dati, tabelle e grafici.
@@ -242,7 +242,10 @@ Il catalogo passa da 160 a **176 modelli (22 per area)**. Sono stati aggiunti du
 - Scelta multipla: quattro opzioni distinte e risposta attesa presente in ogni caso campionato.
 - Ordinamento: elementi non duplicati e sequenza iniziale non già ordinata.
 - Archivio da 1.000 rigenerato cinque volte: completo, prompt unici e distribuzione 125 esercizi per area.
-- Aggiunta una suite Playwright per simulare navigazione, scelta della classe, 32 sessioni (8 aree × 4 livelli), sfida quotidiana, risposta corretta/errata, feedback, avanzamento, statistiche e persistenza. La stessa suite controlla il rendering dei visual per i 176 modelli.
+- Suite Playwright in Chromium: verificati tutti i **407 abbinamenti modello/livello** (176 modelli e relativi livelli previsti), con rendering di ogni visual esplicito, avvio di tutte le otto aree, filtri per i quattro livelli, risposte libere e a scelta, feedback, avanzamento, sessione ordinaria, sfida quotidiana e persistenza.
+- Nella simulazione completa sono state inviate **427 risposte**: 407 dedicate ai modelli/livelli e 20 all'interno di due sessioni ordinarie; 32 risposte errate intenzionali hanno mostrato la correzione attesa. Nessun errore JavaScript; statistiche e profilo scolastico sono rimasti salvati dopo il ricaricamento.
+- La selezione delle sessioni limita a 120 i tentativi di generare varianti nuove; quando il pool è esaurito riutilizza le consegne meno recenti, evitando duplicati all'interno della sessione e blocchi di avvio.
+- La pipeline GitHub Actions esegue test e deploy nello stesso workflow: l'artefatto Pages viene creato e pubblicato solo se motore e simulazione browser hanno esito positivo.
 
 ### Limiti
 I controlli automatici dimostrano coerenza tecnica nei campioni eseguiti, non validazione didattica esterna. Non è stata condotta una sperimentazione con bambini o una revisione formale da parte di docenti. Alcune risorse online sono rimaste inaccessibili e non sono descritte come analizzate. Il catalogo è orientato soprattutto alla seconda primaria; i livelli avanzato/esperto sono ampliamenti e non vanno automaticamente interpretati come obiettivi obbligatori di classe.
