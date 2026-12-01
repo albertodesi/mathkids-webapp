@@ -155,7 +155,15 @@ const server = http.createServer((req, res) => {
       await submitAnswer(q, wrong, blank);
       if (blank) blankAnswerTested = true;
       if (wrong) incorrect++; else correct++;
-      if (q.visual?.kind) assert.ok((await page.locator("#visualStage").textContent()).length >= 0);
+      if (q.visual?.kind) {
+        const visualState = await page.locator("#visualStage").evaluate(el => ({
+          panel: !!el.querySelector(".hands-on"),
+          board: !!el.querySelector(".mk-visual-board"),
+          elements: el.querySelector(".mk-visual-board")?.childElementCount ?? 0
+        }));
+        assert.ok(visualState.panel && visualState.board && visualState.elements > 0,
+          "Visual esplicito non effettivamente renderizzato per " + q.modelId + ": " + JSON.stringify(visualState));
+      }
       if (i < audit.questions.length - 1) await page.locator("#nextBtn").click();
       else await page.locator("#nextBtn").click();
     }
