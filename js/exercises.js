@@ -669,6 +669,7 @@
   else if(model.id==="MIS-03")q.visual={kind:"measure-compare",options:q.data?.options||[],answer:q.answer};
    else if(model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
    else if(model.id==="DAT-08")q.visual={kind:"data-table",rows:nums[1]||2,perRow:nums[0]||3};
+   else if(model.id==="DAT-18")q.visual={kind:"data-table",values:nums.slice(0,2),labels:["Mela","Pera"]};
    else if(model.id==="DAT-09")q.visual={kind:"products-compare",values:nums.slice(0,4)};
    else if(model.id==="CAL-21")q.visual={kind:"operation-chain"};
    else if(model.id==="TAB-21")q.visual={kind:"array"};
@@ -676,7 +677,7 @@
    else if(model.id==="GEO-22")q.visual={kind:"line-types"};
    else if(model.id==="MIS-22")q.visual={kind:"money",values:nums.slice(0,2)};
    else if(model.id==="LOG-21")q.visual={kind:"sequence",values:nums.slice(0,5)};
-   else if(model.id==="DAT-21")q.visual={kind:"pictogram-scale",count:nums[0]||3,value:nums[1]||2};
+   else if(model.id==="DAT-21")q.visual={kind:"pictogram-scale",value:nums[0],count:nums[1]};
    else if(model.id==="DAT-22")q.visual={kind:"bars",values:[{label:"Nuoto",value:nums[0]||1},{label:"Ciclismo",value:nums[1]||1}]};
    else if(model.id==="REL-21")q.visual={kind:"machine",input:nums[1],operation:"+"+(nums[0]||0),output:Number(q.answer)};
   else if(model.id==="GEO-01"||model.id==="GEO-07"||model.id==="GEO-13"){const name=q.prompt.match(/triangolo|quadrilatero|pentagono|esagono/i)?.[0]?.toLowerCase();const sidesByName={triangolo:3,quadrilatero:4,pentagono:5,esagono:6};q.visual={kind:"polygon",sides:sidesByName[name]||Math.max(3,Math.min(6,nums[0]||4))};}
@@ -692,7 +693,7 @@
    "DAT-17":{kind:"tally"},"DAT-18":{kind:"data-table"},"DAT-19":{kind:"bar-build"},"DAT-20":{kind:"chance-bag"},
    "REL-17":{kind:"mapping-table"},"REL-18":{kind:"double-machine"},"REL-19":{kind:"pair-cards"},"REL-20":{kind:"inverse-machine"}
   };
-  if(visualTemplates[model.id])q.visual=visualTemplates[model.id];
+  if(visualTemplates[model.id]&&!q.visual)q.visual=visualTemplates[model.id];
   return q;
  }
  function generate(area,L){
