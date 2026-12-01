@@ -39,6 +39,13 @@ La cache del service worker è stata aggiornata a `mathkids-v26` per distribuire
 - Completare la mappatura curricolare distinta per classe: il profilo 1ª–5ª resta una selezione locale e non certifica cinque programmi già validati.
 - Pianificare una revisione indipendente con docenti e una prova d'uso con bambini.
 
+## Verifica aggiuntiva del 1 dicembre 2026, ore 16:29
+
+- Rafforzato `tests/user-simulation.cjs`: per ogni esercizio con visual esplicito, dopo la risposta il test ora verifica la presenza del pannello, della board e di almeno un elemento visuale. È stata rimossa una precedente asserzione tautologica che non controllava il rendering.
+- Commit aggiuntivo: `eaed385` — controllo effettivo dei visual nella simulazione browser.
+- Il workflow `.github/workflows/test.yml` è presente e contiene i passaggi `npm test`, `npm run test:e2e` e deploy Pages subordinato al job di validazione.
+- Il controllo degli stati del commit non restituisce status/check visibili. Non è quindi possibile attestare da questa verifica che l'ultima esecuzione GitHub Actions sia terminata con successo o che il deploy sia stato completato.
+
 ## Esito
 
 Le anomalie visuali individuate in questa prima verifica statica sono state corrette nel repository. La fase di audit complessivo resta aperta fino all'esecuzione della pipeline aggiornata e alla verifica semantica dei restanti modelli.
