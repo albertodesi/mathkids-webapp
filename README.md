@@ -56,6 +56,10 @@ Alcuni collegamenti già elencati in precedenti versioni (YouMath, OILER e il PD
 
 I curricoli possono variare tra istituti e nel corso dell'anno. Prima di usare l'app come percorso didattico strutturato, confrontare gli argomenti con la programmazione effettiva della classe.
 
+## Audit qualità
+
+La prima revisione statica della coerenza tra consegne, dati e rappresentazioni visuali è documentata in [docs/audit-qualita-2026-12-01.md](docs/audit-qualita-2026-12-01.md). Le correzioni sono state applicate; l'audit resta aperto fino all'esecuzione della pipeline aggiornata e alla verifica semantica dei restanti modelli.
+
 ## Test e qualità
 - `npm test`: controlli sui generatori, sui 176 modelli, sulle opzioni, sulle risposte e su cinque generazioni della banca da 1.000 esercizi.
 - `npm run test:e2e`: simulazione Playwright in Chromium di tutti i **407 abbinamenti modello/livello**, rendering dei visual, invio di risposte giuste e sbagliate, sessioni normali e sfida quotidiana, feedback, statistiche e persistenza.
