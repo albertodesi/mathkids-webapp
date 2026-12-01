@@ -8,7 +8,7 @@
  function infer(q){
   if(q.visual?.kind)return q.visual;
   const s=((q.topic||"")+" "+q.prompt).toLowerCase(),a=q.area,n=nums(q);
-  if(/precedente|successivo|prima di|dopo /.test(s))return{kind:"numberline",values:n.slice(0,1),focus:"neighbor"};
+  if(/precedente|successivo|prima di|dopo /.test(s))return{kind:"numberline",values:n.slice(0,1),focus:"neighbor",direction:/precedente|prima di/.test(s)?"previous":"next"};
   if(/orolog|tempo|durat|intervallo/.test(s))return{kind:"clock",hour:n[0]||9,minute:0};
   if(/pittogram/.test(s))return{kind:"pictogram",values:n.slice(0,4)};
   if(/graf|frequenz|tabella|sondagg|preferenz/.test(s))return{kind:"bars",values:n.slice(0,4).map((value,i)=>({label:["A","B","C","D"][i],value}))};
@@ -38,10 +38,31 @@
    board.append(g,$("span","small",r+" righe × "+c+" elementi"));say("Conta i gruppi per righe o per colonne.");btn("Colora tutti",()=>g.querySelectorAll(".visual-cell").forEach(x=>x.classList.add("marked")));btn("Azzera",()=>g.querySelectorAll(".visual-cell").forEach(x=>x.classList.remove("marked")));done();return;
   }
   if(v.kind==="numberline"||v.kind==="ruler"){
-   const lo=v.kind==="ruler"?0:Math.floor(Math.min(...(vals.length?vals:[0]),0)/10)*10,hi=v.kind==="ruler"?10:Math.max(lo+10,Math.ceil(Math.max(...(vals.length?vals:[10]),10)/10)*10),step=hi-lo<=20?1:Math.ceil((hi-lo)/10);
-   const line=$("div","visual-ruler interactive-ruler");line.style.cssText="position:relative;width:100%;max-width:440px;height:58px;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#69736b 9.7% 10%);border-bottom:3px solid #69736b";
-   for(let i=0;i<=10;i++){const t=$("b","",String(lo+(hi-lo)*i/10));t.style.cssText="position:absolute;bottom:-24px;left:"+i*10+"%;font-size:11px;transform:translateX(-50%)";line.append(t);}
-   const marker=$("i","ruler-marker");line.append(marker);let pos=vals[0]||lo;const move=d=>{pos=clamp(pos+d,lo,hi);marker.style.left=((pos-lo)/(hi-lo)*100)+"%";say("Il segnaposto è sul "+pos+".");};move(0);board.append(line);say(v.kind==="ruler"?"Confronta le lunghezze sul righello.":v.focus==="neighbor"?"Il segnaposto indica il numero della consegna. Fai un passo indietro per trovare il precedente.":"Muovi il segnaposto sulla linea dei numeri.");btn(v.focus==="neighbor"?"← Un numero prima":"← Indietro",()=>move(-1));if(v.focus!=="neighbor")btn("Avanti →",()=>move(step));done();return;
+   const numericValues=(v.values?.length?v.values:nums(q)).filter(Number.isFinite);
+   const start=Number.isFinite(Number(v.start))?Number(v.start):(numericValues.length?numericValues[0]:0);
+   let lo,hi,step;
+   if(v.kind==="ruler"){
+    lo=0;hi=Math.max(10,Math.ceil(Math.max(0,...numericValues)/10)*10);step=hi/10;
+   }else if(v.focus==="neighbor"){
+    step=1;lo=start-5;hi=start+5;
+   }else{
+    const minValue=numericValues.length?Math.min(...numericValues):0;
+    const maxValue=numericValues.length?Math.max(...numericValues):minValue+10;
+    step=Math.max(1,Math.ceil((maxValue-minValue)/10));
+    lo=Math.floor(minValue/step)*step;hi=lo+step*10;
+   }
+   const line=$("div","visual-ruler interactive-ruler");
+   line.style.cssText="position:relative;display:block;box-sizing:border-box;flex:0 0 min(100%, 440px);width:min(100%, 440px);max-width:440px;min-width:0;height:58px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#69736b calc(10% - 1px) 10%);border-bottom:3px solid #69736b";
+   line.dataset.scaleMin=String(lo);line.dataset.scaleMax=String(hi);line.dataset.scaleStep=String(step);
+   for(let i=0;i<=10;i++){const t=$("b","",String(Math.round(lo+step*i)));t.style.cssText="position:absolute;bottom:-24px;left:"+i*10+"%;font-size:11px;transform:translateX(-50%)";line.append(t);}
+   const marker=$("i","ruler-marker");marker.setAttribute("role","img");marker.setAttribute("aria-label","Segnaposto sul "+start);line.append(marker);
+   let pos=clamp(start,lo,hi);
+   const move=direction=>{pos=clamp(pos+direction*step,lo,hi);marker.style.left=((pos-lo)/(hi-lo)*100)+"%";marker.setAttribute("aria-label","Segnaposto sul "+pos);say("Il segnaposto è sul "+pos+".");};
+   move(0);board.append(line);
+   if(v.kind==="ruler")say("Confronta le lunghezze sul righello.");
+   else if(v.focus==="neighbor")say(v.direction==="previous"?"Per trovare il precedente, fai un passo verso sinistra.":"Per trovare il successivo, fai un passo verso destra.");
+   else say("Ogni spostamento vale "+step+". Usa le frecce per muoverti dello stesso passo in entrambe le direzioni.");
+   btn("← Indietro",()=>move(-1));btn("Avanti →",()=>move(1));done();return;
   }
   if(v.kind==="operation-chain"){const [start,add,sub]=nums(q);board.append(chip(start),$("b","","+"),chip(add),$("b","","−"),chip(sub),$("b","","→"),chip(Number(q.answer)));say("Esegui le operazioni nell'ordine indicato.");done();return;}
   if(v.kind==="measure-compare"){(v.options||[]).forEach(option=>{const c=chip(option);if(String(option)===String(v.answer))c.style.background="#dff2df";board.append(c);});say("Confronta le misure e scegli quella più lunga.");done();return;}
