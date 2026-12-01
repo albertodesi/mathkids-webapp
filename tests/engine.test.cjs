@@ -68,8 +68,8 @@ for (const area of areas) {
       }
       if (q.modelId === "GEO-21" && q.answer !== "2") fail("Numero di svolte del percorso non corretto", q);
       if (q.modelId === "MIS-20") {
-        const m = q.prompt.match(/usi (\d+) monet[ae] da 2 euro e (\d+) monet[ae] da 1 euro/);
-        if (!m || Number(q.answer) !== Number(m[1]) * 2 + Number(m[2])) fail("Totale delle monete non corretto", q);
+        const m = q.prompt.match(/Hai (\d+) monet[ae] da 2 euro e (\d+) monet[ae] da 1 euro\. Quanti euro hai in tutto\?/);
+        if (!m || Number(q.answer) !== Number(m[1]) * 2 + Number(m[2]) || /Per pagare \d+ euro/.test(q.prompt)) fail("Quesito sulle monete incoerente o con soluzione anticipata", q);
       }
       if (q.modelId === "MIS-21" && !/^\d{2}:\d{2}$/.test(q.answer)) fail("Orario analogico non formattato HH:MM", q);
       if (q.modelId === "MIS-22") {
