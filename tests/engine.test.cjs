@@ -82,14 +82,14 @@ for (const area of areas) {
         if (q.visual?.kind !== "pictogram-scale" || q.visual.value !== Number(m[1]) || q.visual.count !== Number(m[2])) fail("Visual del pittogramma non coerente con scala e simboli", q);
       }
       if (q.modelId === "DAT-18") {
-        const m = q.prompt.match(/tabella mostra (\\d+) bambini che scelgono mela.*?e (\\d+) che scelgono pera/);
+        const m = q.prompt.match(/tabella mostra (\d+) bambini che scelgono mela.*?e (\d+) che scelgono pera/);
         if (!m || q.visual?.kind !== "data-table" || q.visual.values?.[0] !== Number(m[1]) || q.visual.values?.[1] !== Number(m[2])) fail("Visual della tabella non coerente con i dati", q);
       }
       if (q.modelId === "TAB-21") {
-        const m = q.prompt.match(/Ci sono (\\d+) gruppi con 3 oggetti/);
+        const m = q.prompt.match(/Ci sono (\d+) gruppi con 3 oggetti/);
         if (!m || q.visual?.kind !== "array" || q.visual.rows !== Number(m[1]) || q.visual.cols !== 3) fail("Visual dei gruppi di tre non coerente", q);
       }
-      if (q.modelId === "REL-19" && !/^\\d+ → \\d+$/.test(String(q.answer))) fail("Coppia della relazione non valida", q);
+      if (q.modelId === "REL-19" && !/^\d+ → \d+$/.test(String(q.answer))) fail("Coppia della relazione non valida", q);
       if (q.modelId === "DAT-09" && q.visual?.kind !== "products-compare") fail("Confronto di prodotti con visual non pertinente", q);
       if (q.modelId === "DAT-08" && q.visual?.kind !== "data-table") fail("Tabella a doppia entrata con visual non pertinente", q);
       if (q.modelId === "CAL-20") {
