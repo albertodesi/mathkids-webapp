@@ -127,5 +127,14 @@ $("#nextBtn").addEventListener("click",()=>{if(index<questions.length-1){index++
 $$("[data-level]").forEach(b=>b.addEventListener("click",()=>{level=Number(b.dataset.level);$$("[data-level]").forEach(x=>x.classList.toggle("active",x===b))}));$$("[data-area]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.area)));
 const dateLabel=$("#dateLabel");if(dateLabel)dateLabel.textContent=new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long"}).format(new Date());renderStats();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-if(new URLSearchParams(location.search).get("test")==="1"){window.__MATHKIDS_TEST__={current:()=>({item:questions[index],index,total:questions.length,answered,score,area:selectedArea,level}),stats:readStats,normalize};}
+if(new URLSearchParams(location.search).get("test")==="1"){
+ window.__MATHKIDS_TEST__={
+  current:()=>({item:questions[index],index,total:questions.length,answered,score,area:selectedArea,level}),
+  stats:readStats,normalize,
+  loadQuestions(items){
+   questions=items;index=0;score=0;answered=false;isDaily=false;selectedArea="calcolo";
+   show("quiz");$("#quizArea").textContent="SIMULAZIONE COMPLETA";$("#quizLevel").textContent="Tutti i modelli";renderQuestion();
+  }
+ };
+}
 </script></body></html>
