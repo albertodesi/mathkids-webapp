@@ -102,6 +102,39 @@ const server = http.createServer((req, res) => {
     assert.equal(audit.questions.length, 407, "Devono essere generati tutti i 407 abbinamenti modello/livello");
     assert.equal(audit.errors.length, 0, JSON.stringify(audit.errors.slice(0, 20)));
 
+    // La linea dei numeri deve mantenere scala e dimensioni, e usare passi simmetrici.
+    const numberlineCheck = await page.evaluate(() => {
+      const root = document.createElement("div");
+      root.style.width = "500px";
+      document.body.append(root);
+      const q = { area:"calcolo", topic:"confronto", prompt:"Confronta i numeri 10 e 30", answer:"20", visual:{kind:"numberline",values:[10,30],start:20} };
+      window.MathKidsVisuals.render(q, root);
+      const line = root.querySelector(".visual-ruler");
+      const marker = root.querySelector(".ruler-marker");
+      const buttons = [...root.querySelectorAll(".mini-control")];
+      const widthBefore = line.getBoundingClientRect().width;
+      const labelsBefore = [...line.querySelectorAll("b")].map(x => x.textContent);
+      const start = marker.style.left;
+      buttons[1].click();
+      const afterForward = marker.style.left;
+      const widthAfterForward = line.getBoundingClientRect().width;
+      const labelsAfterForward = [...line.querySelectorAll("b")].map(x => x.textContent);
+      buttons[0].click();
+      const afterBackward = marker.style.left;
+      const widthAfterBackward = line.getBoundingClientRect().width;
+      const neighbor = window.MathKidsVisuals.infer({area:"calcolo",topic:"successivo",prompt:"Quale numero viene subito dopo 23?"});
+      root.remove();
+      return {step:line.dataset.scaleStep,start,afterForward,afterBackward,widthBefore,widthAfterForward,widthAfterBackward,labelsBefore,labelsAfterForward,neighborDirection:neighbor.direction};
+    });
+    assert.equal(numberlineCheck.step, "2", "La scala deve ricavare il passo dalla distanza tra i valori");
+    assert.equal(numberlineCheck.start, "50%", "Il segnaposto deve partire dal valore iniziale indicato");
+    assert.equal(numberlineCheck.afterForward, "60%", "La freccia avanti deve spostare di un passo");
+    assert.equal(numberlineCheck.afterBackward, "50%", "La freccia indietro deve ripercorrere lo stesso passo");
+    assert.equal(numberlineCheck.widthAfterForward, numberlineCheck.widthBefore, "La linea non deve ridimensionarsi dopo il primo passo avanti");
+    assert.equal(numberlineCheck.widthAfterBackward, numberlineCheck.widthBefore, "La linea non deve ridimensionarsi dopo il passo indietro");
+    assert.deepEqual(numberlineCheck.labelsAfterForward, numberlineCheck.labelsBefore, "Le tacche della linea devono restare fisse durante lo spostamento");
+    assert.equal(numberlineCheck.neighborDirection, "next", "Il renderer deve distinguere precedente e successivo");
+
     // Load the deterministic set through the real UI. Each answer uses the same controls
     // and handlers available to a child; the only test-only operation is selecting the next
     // model so every family and level is guaranteed to be covered.
