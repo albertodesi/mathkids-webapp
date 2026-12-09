@@ -108,7 +108,7 @@ const missingModels = ids.filter(id => !observedModels.has(id));
 if (missingModels.length) failures.push({ message: "Modelli non raggiunti dal generatore", missingModels });
 
 // Regression checks on models whose answer or wording previously had edge-case defects.
-const regressionModels = ["TAB-05","LOG-01","LOG-04","LOG-07","LOG-11","LOG-17","MIS-04","MIS-09","MIS-10","MIS-11","MIS-12","MIS-15","MIS-16","MIS-20","REL-04","REL-08","REL-14"];
+const regressionModels = ["TAB-05","TAB-20","LOG-01","LOG-04","LOG-07","LOG-11","LOG-17","MIS-04","MIS-09","MIS-10","MIS-11","MIS-12","MIS-15","MIS-16","MIS-20","REL-04","REL-08","REL-14","DAT-01","DAT-13"];
 for (const id of regressionModels) {
   const model = engine.taskModels.find(m => m.id === id);
   for (const level of model.levels) {
@@ -117,6 +117,25 @@ for (const id of regressionModels) {
       if (id === "TAB-05") {
         const m = q.prompt.match(/maggiore: (\d+) × (\d+) oppure (\d+) × (\d+)/);
         if (!m || Number(q.answer) !== Number(m[3]) * Number(m[4])) fail("TAB-05: confronto senza dati o soluzione incoerente", q);
+      }
+      if (id === "TAB-20") {
+        const m = q.prompt.match(/Se (\d+) × (\d+) = (\d+),/);
+        const a = q.answer.match(/(\d+) ÷ (\d+) = (\d+)/);
+        if (!m || !a || Number(a[1]) !== Number(m[3]) || Number(a[2]) !== Number(m[1]) || Number(a[3]) !== Number(m[2])) fail("TAB-20: famiglia moltiplicazione/divisione incoerente", q);
+      }
+      if (id === "DAT-01") {
+        const m = q.prompt.match(/mele (\d+); pere (\d+); banane (\d+); arance (\d+)/);
+        if (!m) fail("DAT-01: dati tabellari non leggibili", q);
+        else {
+          const values = m.slice(1).map(Number), names = ["mele","pere","banane","arance"];
+          if (q.prompt.includes("più spesso") && q.answer !== names[values.indexOf(Math.max(...values))]) fail("DAT-01: categoria più frequente errata o ambigua", q);
+          if (q.prompt.includes("meno volte") && q.answer !== names[values.indexOf(Math.min(...values))]) fail("DAT-01: categoria meno frequente errata o ambigua", q);
+          if (q.prompt.includes("Quante preferenze in tutto") && Number(q.answer) !== values.reduce((x,y)=>x+y,0)) fail("DAT-01: totale delle frequenze errato", q);
+        }
+      }
+      if (id === "DAT-13") {
+        const m = q.prompt.match(/mostra (\d+) preferenze per il calcio e (\d+) per il nuoto/);
+        if (!m || Number(m[1]) <= Number(m[2]) || Number(q.answer) !== Number(m[1])-Number(m[2])) fail("DAT-13: differenza negativa o incoerente con la consegna", q);
       }
       if (id === "LOG-01") {
         const m = q.prompt.match(/e (\d+)\?/);
