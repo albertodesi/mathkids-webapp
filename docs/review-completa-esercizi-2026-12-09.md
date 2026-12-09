@@ -122,7 +122,11 @@ Prima di presentare il prodotto come calibrato per tutte le classi occorre:
 
 La review automatica aumenta la fiducia nella coerenza tecnica del generatore; non sostituisce la revisione indipendente di docenti né la sperimentazione con alunni.
 
-## 10. Registro completo dei modelli
+## 10. Matrice analitica dei 407 abbinamenti
+
+Per una verifica puntuale è disponibile anche la [matrice CSV dei 407 abbinamenti modello/livello](review-matrice-407-modello-livello.csv). Contiene, per ogni abbinamento generabile, un esempio campionato di consegna, risposta attesa, tipo di risposta, dati/opzioni, aiuto, spiegazione, passaggi e parametri visuali. È un campione riproducibile con seed deterministico, non l'insieme di tutte le varianti casuali possibili.
+
+## 11. Registro completo dei modelli
 
 Il registro seguente riporta tutti i 176 modelli presenti nel branch esaminato, le competenze dichiarate, i livelli in cui vengono generati e la fascia curricolare impostata nel codice. La fascia è un metadato del progetto, non una certificazione dell'adeguatezza didattica.
 
