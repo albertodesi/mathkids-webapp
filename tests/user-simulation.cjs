@@ -101,6 +101,15 @@ const server = http.createServer((req, res) => {
               const pieces = [...root.querySelectorAll(".mk-v-card")];
               if (!m || pieces.filter(x => x.textContent === "▲").length !== 2 || pieces.filter(x => x.textContent === "△").length !== Number(m?.[1])) errors.push("GEO-19: visual tangram non coerente con le parti");
             }
+            if (model.id === "MIS-13") {
+              const times = [...q.prompt.matchAll(/(\d{1,2}:\d{2})/g)].map(x => x[1]);
+              const labels = root.querySelectorAll(".mk-v-card");
+              if (times.length !== 2 || labels.length !== 3 || !labels[0].textContent.includes(times[0]) || !labels[2].textContent.includes(times[1])) errors.push("MIS-13: visual intervallo non coerente con inizio/fine");
+            }
+            if (model.id === "GEO-22") {
+              const lines = root.querySelectorAll("svg line");
+              if (!root.querySelector("svg") || lines.length !== 3 || !root.textContent.includes("Verticale") || !root.textContent.includes("Obliqua")) errors.push("GEO-22: visual orientamento linee incompleto");
+            }
             if (model.id === "TAB-05") {
               const m = q.prompt.match(/maggiore: (\d+) × (\d+) oppure (\d+) × (\d+)/);
               if (!m || Number(q.answer) !== Number(m[3]) * Number(m[4])) errors.push("TAB-05: confronto prodotti senza dati coerenti");
