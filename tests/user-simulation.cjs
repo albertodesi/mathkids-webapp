@@ -91,6 +91,30 @@ const server = http.createServer((req, res) => {
           try {
             visuals.render(q, root);
             if (q.visual?.kind && root.childElementCount === 0) errors.push(model.id + ": visual " + q.visual.kind + " non renderizzato");
+            if (model.id === "MIS-20") {
+              const m = q.prompt.match(/Hai (\d+) monet[ae] da 2 euro e (\d+) monet[ae] da 1 euro/);
+              const coins = [...root.querySelectorAll(".mk-v-coin")];
+              if (!m || coins.filter(x => x.textContent === "2 €").length !== Number(m?.[1]) || coins.filter(x => x.textContent === "1 €").length !== Number(m?.[2])) errors.push("MIS-20: visual monete non coerente con la consegna");
+            }
+            if (model.id === "GEO-19") {
+              const m = q.prompt.match(/2 triangoli piccoli e (\d+) triangoli grandi/);
+              const pieces = [...root.querySelectorAll(".mk-v-card")];
+              if (!m || pieces.filter(x => x.textContent === "▲").length !== 2 || pieces.filter(x => x.textContent === "△").length !== Number(m?.[1])) errors.push("GEO-19: visual tangram non coerente con le parti");
+            }
+            if (model.id === "TAB-05") {
+              const m = q.prompt.match(/maggiore: (\d+) × (\d+) oppure (\d+) × (\d+)/);
+              if (!m || Number(q.answer) !== Number(m[3]) * Number(m[4])) errors.push("TAB-05: confronto prodotti senza dati coerenti");
+            }
+            if (["LOG-07","LOG-11","LOG-17"].includes(model.id)) {
+              const m = q.prompt.match(/maggiore di (\d+).*minore di (\d+)/);
+              const options = q.data?.options || [];
+              const valid = options.filter(x => Number(x) > Number(m?.[1]) && Number(x) < Number(m?.[2]) && Number(x) % 2 === 0);
+              if (!m || valid.length !== 1 || String(valid[0]) !== String(q.answer)) errors.push(model.id + ": scelta multipla con più o nessuna risposta valida");
+            }
+            if (model.id === "LOG-01") {
+              const m = q.prompt.match(/e (\d+)\?/);
+              if (!m || Number(m[1]) % 2 !== 1 || String(q.answer) !== m[1]) errors.push("LOG-01: il numero intruso non è dispari");
+            }
             if (root.childElementCount) visualKinds[q.visual?.kind || "inferred"] = (visualKinds[q.visual?.kind || "inferred"] || 0) + 1;
           } catch (e) { errors.push(model.id + ": errore visual " + String(e)); }
           questions.push(q);
