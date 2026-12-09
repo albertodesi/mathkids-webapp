@@ -31,9 +31,13 @@ Web app leggera per esercitarsi in matematica nella scuola primaria, con un prof
 - `js/visuals.js`: sistema separato di template visivi; sceglie una rappresentazione in base a modello, area e consegna e la renderizza senza dipendenze esterne.
 
 ### Template visivi
-Il renderer è organizzato per famiglie riutilizzabili: schieramenti e gruppi, linea dei numeri/righello, schema parti-totale, grafici a colonne, pittogrammi, monete, orologio interattivo, figure geometriche/simmetria, macchine input-output, sequenze e percorsi su griglia. I modelli possono specificare un visual esplicito; in assenza di questo il renderer applica una regola di inferenza basata su area e argomento. Le rappresentazioni sono un supporto didattico e vanno controllate per coerenza con il singolo esercizio.
+Il renderer è organizzato per famiglie riutilizzabili: schieramenti e gruppi, linea dei numeri/righello, schema parti-totale, grafici a colonne, pittogrammi, monete, orologio interattivo, figure geometriche/simmetria, macchine input-output, sequenze e percorsi su griglia. I modelli del catalogo usano visual espliciti quando sono disponibili dati coerenti con la consegna; il renderer non inventa un visual per i modelli catalogati privi di parametri espliciti. L'inferenza generica resta limitata agli esercizi non associati a un modello del catalogo. Le rappresentazioni sono un supporto didattico e vanno controllate per coerenza con il singolo esercizio.
 
 Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia di esercizio e, quando proviene dal catalogo, un identificativo stabile del modello didattico. Include inoltre risposta attesa, suggerimento, spiegazione e passaggi di soluzione. Le domande sono formulate in modo originale: le fonti orientano la scelta degli ambiti, delle competenze e delle tipologie, non sono una banca dati da cui vengono copiati gli esercizi. La guida INVALSI di classe II (a.s. 2020/21) e la prova di matematica per seconde pubblicata dall'I.C. Pascoli nel 2025 sono usate per osservare ambiti, processi e formati dei quesiti; non implica che MathKids replichi le prove o ne costituisca una simulazione ufficiale.
+
+
+## Review qualità
+- [Review approfondita di modelli, consegne, logiche e visual (9 dicembre 2026)](docs/review-completa-esercizi-2026-12-09.md). Include il registro dei 176 modelli, i campionamenti automatici, i difetti corretti e le attività didattiche ancora aperte.
 
 ## Riferimenti didattici
 - [INVALSI – Guida alla lettura della prova di Matematica, classe II primaria, a.s. 2020/21](https://www.invalsi.it/wp-content/uploads/2024/09/2.-Guida-alla-lettura-Prova-di-Matematica-classe-II-primaria-Fascicolo-1-Guida_alla_lettura_MAT_G02_MS2021.pdf)
