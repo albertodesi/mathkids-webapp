@@ -107,6 +107,47 @@ for (const area of areas) {
 const missingModels = ids.filter(id => !observedModels.has(id));
 if (missingModels.length) failures.push({ message: "Modelli non raggiunti dal generatore", missingModels });
 
+// Regression checks on models whose answer or wording previously had edge-case defects.
+const regressionModels = ["TAB-05","LOG-01","LOG-04","LOG-07","LOG-11","LOG-17","MIS-04","MIS-09","MIS-10","MIS-11","MIS-12","MIS-15","MIS-16","MIS-20","REL-04","REL-08","REL-14"];
+for (const id of regressionModels) {
+  const model = engine.taskModels.find(m => m.id === id);
+  for (const level of model.levels) {
+    for (let i = 0; i < 80; i++) {
+      const q = engine.generateModel(id, level);
+      if (id === "TAB-05") {
+        const m = q.prompt.match(/maggiore: (\d+) × (\d+) oppure (\d+) × (\d+)/);
+        if (!m || Number(q.answer) !== Number(m[3]) * Number(m[4])) fail("TAB-05: confronto senza dati o soluzione incoerente", q);
+      }
+      if (id === "LOG-01") {
+        const m = q.prompt.match(/e (\d+)\?/);
+        if (!m || Number(m[1]) % 2 !== 1 || q.answer !== m[1]) fail("LOG-01: l'intruso deve essere l'unico dispari", q);
+      }
+      if (["LOG-04","LOG-07","LOG-11","LOG-17"].includes(id)) {
+        const m = q.prompt.match(/maggiore di (\d+).*minore di (\d+)/);
+        const valid = (q.data?.options || []).filter(x => Number(x) > Number(m?.[1]) && Number(x) < Number(m?.[2]) && Number(x) % 2 === 0);
+        if (!m || valid.length !== 1 || String(valid[0]) !== q.answer) fail(id + ": la scelta multipla deve avere una sola risposta valida", q);
+      }
+      if (["MIS-04","MIS-11","MIS-15","MIS-20"].includes(id) && /\b1 monete\b/.test(q.prompt)) fail(id + ": accordo singolare/plurale errato", q);
+      if (["MIS-10","MIS-16"].includes(id) && /\b1 settimane\b/.test(q.prompt)) fail(id + ": accordo settimana/settimane errato", q);
+      if (id === "MIS-09" && /\b1 (litri|millilitri)\b/.test(q.prompt + " " + (q.data?.options || []).join(" "))) fail("MIS-09: accordo litro/litri errato", q);
+      if (id === "MIS-12" && /più possibile/i.test(q.prompt)) fail("MIS-12: formulazione italiana innaturale", q);
+      if (id === "MIS-20") {
+        const m = q.prompt.match(/Hai (\d+) monet[ae] da 2 euro e (\d+) monet[ae] da 1 euro/);
+        if (!m || Number(q.answer) !== Number(m[1]) * 2 + Number(m[2])) fail("MIS-20: testo e risposta non coerenti", q);
+      }
+      if (id === "REL-04") {
+        const m = q.prompt.match(/(\d+) → ___/);
+        if (!m || Number(q.answer) !== Number(m[1]) * 2) fail("REL-04: raddoppio non coerente con l'ingresso", q);
+      }
+      if (["REL-08","REL-14"].includes(id)) {
+        const step = q.prompt.match(/Regola: aggiungi (\d+)/);
+        const last = q.prompt.match(/ingresso (\d+) → ___/);
+        if (!step || !last || Number(q.answer) !== Number(step[1]) + Number(last[1])) fail(id + ": tabella ingresso/uscita incoerente", q);
+      }
+    }
+  }
+}
+
 const bankRuns = [];
 for (let run = 0; run < 5; run++) {
   const bank = engine.generateSet(1000);
