@@ -1,5 +1,8 @@
 # Verifica pedagogica del catalogo MathKids
 
+> **Aggiornamento 9 dicembre 2026:** il catalogo è stato ampliato a 176 modelli (22 per area) e 407 abbinamenti modello/livello. Le sezioni che riportano 128 o 160 modelli descrivono revisioni storiche, non il catalogo corrente. Per esiti, difetti corretti, campionamenti e registro completo si veda la [review approfondita del 9 dicembre 2026](review-completa-esercizi-2026-12-09.md). La review automatica non equivale a validazione con docenti e alunni.
+
+
 **Data:** 30 novembre 2026  
 **Destinazione:** esercitazione autonoma, prevalentemente per la classe seconda primaria.  
 **Esito:** revisione progettuale e controllo automatico superati con riserve; non è una certificazione pedagogica né una validazione sperimentale.
