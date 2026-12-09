@@ -124,14 +124,8 @@ for (const id of regressionModels) {
         if (!m || !a || Number(a[1]) !== Number(m[3]) || Number(a[2]) !== Number(m[1]) || Number(a[3]) !== Number(m[2])) fail("TAB-20: famiglia moltiplicazione/divisione incoerente", q);
       }
       if (id === "DAT-01") {
-        const m = q.prompt.match(/mele (\d+); pere (\d+); banane (\d+); arance (\d+)/);
-        if (!m) fail("DAT-01: dati tabellari non leggibili", q);
-        else {
-          const values = m.slice(1).map(Number), names = ["mele","pere","banane","arance"];
-          if (q.prompt.includes("più spesso") && q.answer !== names[values.indexOf(Math.max(...values))]) fail("DAT-01: categoria più frequente errata o ambigua", q);
-          if (q.prompt.includes("meno volte") && q.answer !== names[values.indexOf(Math.min(...values))]) fail("DAT-01: categoria meno frequente errata o ambigua", q);
-          if (q.prompt.includes("Quante preferenze in tutto") && Number(q.answer) !== values.reduce((x,y)=>x+y,0)) fail("DAT-01: totale delle frequenze errato", q);
-        }
+        const m = q.prompt.match(/(\d+) preferenze per il blu, (\d+) per il rosso e (\d+) per il verde/);
+        if (!m || Number(q.answer) !== Number(m[1]) + Number(m[2]) + Number(m[3])) fail("DAT-01: totale delle frequenze errato", q);
       }
       if (id === "DAT-13") {
         const m = q.prompt.match(/mostra (\d+) preferenze per il calcio e (\d+) per il nuoto/);
