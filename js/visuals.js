@@ -74,6 +74,11 @@
   if(v.kind==="pictogram-scale"){const count=clamp(v.count||3,1,8),value=v.value||2,row=$("div","visual-row");row.append($("b","","★ = "+value));for(let j=0;j<count;j++)row.append(chip("★"));board.append(row);say("Ogni stella vale "+value+". Conta le stelle e usa il loro valore.");done();return;}
   if(v.kind==="pictogram"){(vals.length?vals:[2,4,3]).slice(0,4).forEach((x,i)=>{const row=$("div","visual-row");row.append($("b","",["A","B","C","D"][i]));for(let j=0;j<clamp(x,1,8);j++)row.append(chip("●"));board.append(row);});say("Ogni simbolo rappresenta una quantità.");done();return;}
   if(v.kind==="money"){(vals.length?vals:[2,1,1]).forEach(x=>{const coin=chip(x+" €");coin.style.cssText+=";border-radius:50%;width:58px;height:58px;background:#ffe39a;border-color:#d5a83f;font-size:14px";board.append(coin);});say("Raggruppa le monete e somma i loro valori.");done();return;}
+  if(v.kind==="time-interval"){
+   const fmt=(h,m)=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+   board.append(card("INIZIO · "+fmt(v.startHour,v.startMinute)),card("→"),card("FINE · "+fmt(v.endHour,v.endMinute)));
+   say("Confronta l'orario di inizio con quello di fine per trovare quanto tempo è passato.");done();return;
+  }
   if(v.kind==="clock"){
    let h=clamp(v.hour||9,0,23)%12,m=clamp(v.minute||0,0,59);const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 200 180");svg.setAttribute("width","190");svg.setAttribute("height","170");svg.setAttribute("role","img");svg.setAttribute("aria-label","Orologio");
    const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,x])=>n.setAttribute(k,String(x)));return n;};svg.append(el("circle",{cx:100,cy:85,r:68,fill:"#fff",stroke:"#477aa8","stroke-width":4}));
@@ -96,6 +101,14 @@
   if(v.kind==="bar-model"){const a=n[0]||12,b=n[1]||6;board.append(card(a),card("+"),card(b),card("="),card(a+b));say("Le due parti si uniscono per formare il totale.");done();return;}
   if(v.kind==="steps"||v.kind==="strategy-cards"||v.kind==="data-cards"){(v.kind==="steps"?["1. Leggi","2. Scegli i dati","3. Calcola","4. Controlla"]:v.kind==="strategy-cards"?["Disegno","Scomposizione","Calcolo"]:["Dati utili","Dati non utili"]).forEach(x=>board.append(card(x)));say("Osserva le schede e scegli quelle utili alla consegna.");done();return;}
   if(v.kind==="line-types"){["Retta ─────","Curva 〰","Spezzata ／＼"].forEach(x=>board.append(card(x)));say("Osserva come cambia la direzione di ogni linea.");done();return;}
+  if(v.kind==="line-orientation"){
+   const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 330 105");svg.setAttribute("width","330");svg.setAttribute("height","105");svg.setAttribute("role","img");svg.setAttribute("aria-label","Esempi di linee verticali, orizzontali e oblique");
+   const line=(x1,y1,x2,y2)=>{const el=document.createElementNS(ns,"line");el.setAttribute("x1",x1);el.setAttribute("y1",y1);el.setAttribute("x2",x2);el.setAttribute("y2",y2);el.setAttribute("stroke","#477aa8");el.setAttribute("stroke-width","5");el.setAttribute("stroke-linecap","round");svg.append(el);};
+   line(40,12,40,68);line(120,40,190,40);line(255,68,295,12);
+   const label=(x,t)=>{const el=document.createElementNS(ns,"text");el.setAttribute("x",x);el.setAttribute("y","96");el.setAttribute("text-anchor","middle");el.setAttribute("font-size","11");el.setAttribute("fill","currentColor");el.textContent=t;svg.append(el);};
+   label(40,"Verticale");label(155,"Orizzontale");label(275,"Obliqua");
+   board.append(svg);say("Confronta le tre direzioni: dall'alto in basso, da sinistra a destra e in diagonale.");done();return;
+  }
   if(["perimeter-grid","coordinate-grid","route-grid"].includes(v.kind)){const g=$("div","mk-v-grid"),a=n[0]||3,b=n[1]||2,cSteps=n[2]||0,marked=new Set();if(v.kind==="coordinate-grid")marked.add((b-1)*6+(a-1));if(v.kind==="route-grid"){let r=5,c=0;marked.add(r*6+c);for(let i=0;i<a&&c<5;i++){c++;marked.add(r*6+c);}for(let i=0;i<b&&r>0;i++){r--;marked.add(r*6+c);}for(let i=0;i<cSteps&&c>0;i++){c--;marked.add(r*6+c);}}if(v.kind==="perimeter-grid"){for(let r=0;r<Math.min(b,6);r++)for(let c=0;c<Math.min(a,6);c++)if(r===0||r===b-1||c===0||c===a-1)marked.add(r*6+c);}for(let i=0;i<36;i++){const c=$("button","mk-v-square");c.type="button";if(marked.has(i))c.style.background="#ffad8b";c.addEventListener("click",()=>c.style.background="#ff7548");g.append(c);}board.append(g);say(v.kind==="coordinate-grid"?"La casella evidenziata indica la posizione sulla griglia.":v.kind==="route-grid"?"Il percorso evidenzia gli spostamenti richiesti.":"Il bordo colorato rappresenta il contorno da misurare.");done();return;}
   if(v.kind==="tangram"){const small=n[0]||2,large=n[1]||1;for(let i=0;i<small+large;i++)board.append(card(i<small?"▲":"△"));say("Osserva "+small+" triangoli piccoli e "+large+" triangoli grandi; poi conta tutte le parti.");done();return;}
   if(v.kind==="balance-scale"){const a=n[0]||3,b=n[1]||2;board.append(card("● ".repeat(Math.min(a,8))),card("⚖"),card("● ".repeat(Math.min(b,8))));say("Confronta il numero di cubetti uguali sui due piatti.");done();return;}
