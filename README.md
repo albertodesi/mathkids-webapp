@@ -38,6 +38,7 @@ Ogni esercizio contiene area, dominio, argomento, competenza, livello, famiglia 
 
 ## Review qualità
 - [Review approfondita di modelli, consegne, logiche e visual (9 dicembre 2026)](docs/review-completa-esercizi-2026-12-09.md). Include il registro dei 176 modelli, i campionamenti automatici, i difetti corretti e le attività didattiche ancora aperte.
+- [Matrice dei 407 esempi modello/livello (CSV)](docs/review-matrice-407-modello-livello.csv). Include consegna, risposta, opzioni/dati, aiuto, spiegazione e visual campionato per ogni abbinamento.
 
 ## Riferimenti didattici
 - [INVALSI – Guida alla lettura della prova di Matematica, classe II primaria, a.s. 2020/21](https://www.invalsi.it/wp-content/uploads/2024/09/2.-Guida-alla-lettura-Prova-di-Matematica-classe-II-primaria-Fascicolo-1-Guida_alla_lettura_MAT_G02_MS2021.pdf)
