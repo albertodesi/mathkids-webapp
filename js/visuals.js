@@ -76,7 +76,7 @@
   if(v.kind==="money"){(vals.length?vals:[2,1,1]).forEach(x=>{const coin=chip(x+" €");coin.style.cssText+=";border-radius:50%;width:58px;height:58px;background:#ffe39a;border-color:#d5a83f;font-size:14px";board.append(coin);});say("Raggruppa le monete e somma i loro valori.");done();return;}
   if(v.kind==="time-interval"){
    const fmt=(h,m)=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
-   board.append(card("INIZIO · "+fmt(v.startHour,v.startMinute)),card("→"),card("FINE · "+fmt(v.endHour,v.endMinute)));
+   board.append($("span","mk-v-card","INIZIO · "+fmt(v.startHour,v.startMinute)),$("span","mk-v-card","→"),$("span","mk-v-card","FINE · "+fmt(v.endHour,v.endMinute)));
    say("Confronta l'orario di inizio con quello di fine per trovare quanto tempo è passato.");done();return;
   }
   if(v.kind==="clock"){
