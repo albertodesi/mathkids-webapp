@@ -176,7 +176,7 @@
    ])}
    if(L===2){a=rnd(3,9);return pick([
     tf(area,"deduzione","Valutare più indizi",L,"Il numero "+(a*2)+" è pari e maggiore di "+(a*2-1)+".",true,["Controlla separatamente le due condizioni."],"Verifica se è pari e se è maggiore.","Entrambe le condizioni sono vere."),
-    mc(area,"intervalli","Ragionare con intervalli",L,"Penso a un numero maggiore di "+a+" e minore di "+(a+4)+". Quale potrebbe essere?",String(a+2),[String(a),String(a+4),String(a+5)],["Escludi gli estremi."],"Deve essere strettamente compreso tra i due numeri.",""+(a+2)+" è compreso tra "+a+" e "+(a+4)+"."),
+    mc(area,"intervalli","Ragionare con intervalli",L,"Quale numero si trova esattamente a metà tra "+a+" e "+(a+4)+"?",String(a+2),[String(a),String(a+4),String(a+5)],["Trova la distanza tra i due estremi e dividila in due parti uguali."],"Il numero cercato deve essere alla stessa distanza dai due estremi.",""+(a+2)+" è a metà tra "+a+" e "+(a+4)+"."),
     tf(area,"contraddizione","Riconoscere una contraddizione",L,"Il numero "+(a*2+1)+" è pari.",false,["Un numero pari si divide in due gruppi uguali."],"Osserva la cifra delle unità.","Un numero che termina con 1, 3, 5, 7 o 9 è dispari.")
    ])}
    n=rnd(2,7);return pick([
@@ -189,7 +189,7 @@
   if(area==="dati"){
    const categories=["mele","pere","banane","arance"];
    if(L===0){
-    const counts=categories.map(()=>rnd(1,8)), max=Math.max(...counts), min=Math.min(...counts), imax=counts.indexOf(max), imin=counts.indexOf(min);
+    let counts; do { counts=categories.map(()=>rnd(1,8)); } while(new Set(counts).size<categories.length); const max=Math.max(...counts), min=Math.min(...counts), imax=counts.indexOf(max), imin=counts.indexOf(min);
     return pick([
      mc(area,"lettura-tabella","Leggere una tabella di frequenza",L,"In una tabella delle preferenze: "+categories.map((x,i)=>x+" "+counts[i]).join("; ")+". Quale frutto è stato scelto più spesso?",categories[imax],categories.filter(x=>x!==categories[imax]),["Confronta i numeri associati a ogni frutto.","Cerca il valore più grande."],"La frequenza più alta indica la scelta più numerosa.","Il valore maggiore è "+max+": "+categories[imax]+" è la scelta più frequente."),
      mc(area,"lettura-tabella","Confrontare quantità in una tabella",L,"Osserva i dati: "+categories.map((x,i)=>x+" "+counts[i]).join("; ")+". Quale frutto è stato scelto meno volte?",categories[imin],categories.filter(x=>x!==categories[imin]),["Confronta tutte le quantità.","Cerca il numero più piccolo."],"Individua la quantità minore.","Il valore minore è "+min+": "+categories[imin]+"."),
@@ -665,7 +665,8 @@
   if(["TAB-01","TAB-08","TAB-15","TAB-21"].includes(model.id)){const rows=nums[0]||3;const cols=model.id==="TAB-08"?Math.floor((nums[1]||12)/rows):(nums[1]||4);q.visual={kind:"array",rows:Math.min(10,rows),cols:Math.max(1,Math.min(10,cols))};}
   else if(model.id==="GEO-03") {const m=q.prompt.match(/Vai (\d+) caselle a destra e poi (\d+) caselle in alto/);q.visual={kind:"grid-path",right:Number(m?.[1]||2),up:Number(m?.[2]||2)};}
   else if(model.area==="dati"&&["DAT-01","DAT-02","DAT-03","DAT-04","DAT-07","DAT-13"].includes(model.id))q.visual={kind:"bars",values:nums.slice(0,4).map((v,i)=>({label:["A","B","C","D"][i],value:v}))};
-  else if(model.id==="MIS-02"||model.id==="MIS-13"||model.id==="MIS-21") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
+  else if(model.id==="MIS-13") {const t=[...q.prompt.matchAll(/(\d{1,2}):(\d{2})/g)];if(t.length===2)q.visual={kind:"time-interval",startHour:Number(t[0][1]),startMinute:Number(t[0][2]),endHour:Number(t[1][1]),endMinute:Number(t[1][2])};}
+   else if(model.id==="MIS-02"||model.id==="MIS-21") {const m=q.prompt.match(/(\d{1,2}):(\d{2})/);if(m)q.visual={kind:"clock",hour:Number(m[1]),minute:Number(m[2])};}
   else if(model.id==="MIS-03")q.visual={kind:"measure-compare",options:q.data?.options||[],answer:q.answer};
    else if(model.id==="MIS-07")q.visual={kind:"ruler",values:nums.slice(0,2)};
    else if(model.id==="DAT-08")q.visual={kind:"data-table",rows:nums[1]||2,perRow:nums[0]||3};
@@ -674,7 +675,7 @@
    else if(model.id==="CAL-21")q.visual={kind:"operation-chain"};
    else if(model.id==="TAB-21")q.visual={kind:"array"};
    else if(model.id==="GEO-21")q.visual={kind:"route-grid"};
-   else if(model.id==="GEO-22")q.visual={kind:"line-types"};
+   else if(model.id==="GEO-22")q.visual={kind:"line-orientation"};
    else if(model.id==="MIS-22")q.visual={kind:"money",values:nums.slice(0,2)};
    else if(model.id==="LOG-21")q.visual={kind:"sequence",values:nums.slice(0,5)};
    else if(model.id==="DAT-21")q.visual={kind:"pictogram-scale",value:nums[0],count:nums[1]};
