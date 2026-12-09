@@ -108,12 +108,20 @@ const missingModels = ids.filter(id => !observedModels.has(id));
 if (missingModels.length) failures.push({ message: "Modelli non raggiunti dal generatore", missingModels });
 
 // Regression checks on models whose answer or wording previously had edge-case defects.
-const regressionModels = ["TAB-05","TAB-20","LOG-01","LOG-04","LOG-07","LOG-11","LOG-17","MIS-04","MIS-09","MIS-10","MIS-11","MIS-12","MIS-15","MIS-16","MIS-20","REL-04","REL-08","REL-14","DAT-01","DAT-13"];
+const regressionModels = ["CAL-08","TAB-05","TAB-20","LOG-01","LOG-04","LOG-07","LOG-11","LOG-17","MIS-04","MIS-09","MIS-10","MIS-11","MIS-12","MIS-15","MIS-16","MIS-20","REL-04","REL-08","REL-14","DAT-01","DAT-13"];
 for (const id of regressionModels) {
   const model = engine.taskModels.find(m => m.id === id);
   for (const level of model.levels) {
     for (let i = 0; i < 80; i++) {
       const q = engine.generateModel(id, level);
+      if (id === "CAL-08") {
+        const m = q.prompt.match(/Stima (\d+) \+ (\d+) arrotondando ciascun addendo alla decina più vicina/);
+        if (!m) fail("CAL-08: consegna non esplicita sul doppio arrotondamento", q);
+        else {
+          const rounded = Math.round(Number(m[1]) / 10) * 10 + Math.round(Number(m[2]) / 10) * 10;
+          if (Number(q.answer) !== rounded) fail("CAL-08: stima non coerente con l'arrotondamento dei due addendi", q);
+        }
+      }
       if (id === "TAB-05") {
         const m = q.prompt.match(/maggiore: (\d+) × (\d+) oppure (\d+) × (\d+)/);
         if (!m || Number(q.answer) !== Number(m[3]) * Number(m[4])) fail("TAB-05: confronto senza dati o soluzione incoerente", q);
